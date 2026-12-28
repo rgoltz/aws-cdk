@@ -1311,10 +1311,12 @@ export class FargateComputeEnvironment extends ManagedComputeEnvironmentBase imp
       computeResources: {
         ...baseProperties.computeResources as CfnComputeEnvironment.ComputeResourcesProperty,
         type: this.spot ? 'FARGATE_SPOT' : 'FARGATE',
+        // Updates do not fail with this property, but `true` can replace the compute environment, although Fargate has no AMI to update
         ...(isUpdateSupportEnabled ? { updateToLatestImageVersion: undefined } : {}),
       },
-      // Batch rejects every update of a Fargate compute environment if the template contains one of these properties,
-      // see https://github.com/aws/aws-cdk/issues/27054
+      // Batch rejects every update of a Fargate compute environment if `replaceComputeEnvironment` is `false` or an
+      // update policy is set. An explicit `true` is kept, because updates work with it.
+      // See https://github.com/aws/aws-cdk/issues/27054
       ...(isUpdateSupportEnabled ? {
         replaceComputeEnvironment: this.replaceComputeEnvironment || undefined,
         updatePolicy: undefined,
@@ -1327,6 +1329,7 @@ export class FargateComputeEnvironment extends ManagedComputeEnvironmentBase imp
       ...(props.terminateOnUpdate !== undefined ? ['terminateOnUpdate'] : []),
       ...(props.updateTimeout !== undefined ? ['updateTimeout'] : []),
     ];
+    // `replaceComputeEnvironment: true` alone is not enough, an update policy makes updates fail as well
     if (this.replaceComputeEnvironment && updatePolicyProperties.length === 0) {
       return;
     }
