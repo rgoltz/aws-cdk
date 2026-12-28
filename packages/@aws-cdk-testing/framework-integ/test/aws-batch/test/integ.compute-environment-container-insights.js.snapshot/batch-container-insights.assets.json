@@ -1,0 +1,20 @@
+{
+  "version": "56.0.0",
+  "files": {
+    "01e57ac30362fdbf89b9649b5460d2a7ff425f488b4ce0e92906836d490b86d9": {
+      "displayName": "batch-container-insights Template",
+      "source": {
+        "path": "batch-container-insights.template.json",
+        "packaging": "file"
+      },
+      "destinations": {
+        "current_account-current_region-06282ef0": {
+          "bucketName": "cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}",
+          "objectKey": "01e57ac30362fdbf89b9649b5460d2a7ff425f488b4ce0e92906836d490b86d9.json",
+          "assumeRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-file-publishing-role-${AWS::AccountId}-${AWS::Region}"
+        }
+      }
+    }
+  },
+  "dockerImages": {}
+}

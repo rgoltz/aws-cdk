@@ -1,0 +1,34 @@
+{
+  "version": "56.0.0",
+  "files": {
+    "f28cdacf60331bf38fca8eb9f28ee21c88e94b91d79fc0fdca0ea8bef50a5ae4": {
+      "source": {
+        "path": "asset.f28cdacf60331bf38fca8eb9f28ee21c88e94b91d79fc0fdca0ea8bef50a5ae4.bundle",
+        "packaging": "zip",
+        "symlinks": "FOLLOW_INTERNAL_REJECT_EXTERNAL"
+      },
+      "destinations": {
+        "current_account-current_region-41c22eb6": {
+          "bucketName": "cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}",
+          "objectKey": "f28cdacf60331bf38fca8eb9f28ee21c88e94b91d79fc0fdca0ea8bef50a5ae4.zip",
+          "assumeRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-file-publishing-role-${AWS::AccountId}-${AWS::Region}"
+        }
+      }
+    },
+    "d954b849a8bfcbfbcf978c79fb513d3f60bf9e06ceb119c79c7bdbb9bfb7fdd8": {
+      "displayName": "BatchContainerInsightsTestDefaultTestDeployAssert868F28CE Template",
+      "source": {
+        "path": "BatchContainerInsightsTestDefaultTestDeployAssert868F28CE.template.json",
+        "packaging": "file"
+      },
+      "destinations": {
+        "current_account-current_region-18c3803c": {
+          "bucketName": "cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}",
+          "objectKey": "d954b849a8bfcbfbcf978c79fb513d3f60bf9e06ceb119c79c7bdbb9bfb7fdd8.json",
+          "assumeRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-file-publishing-role-${AWS::AccountId}-${AWS::Region}"
+        }
+      }
+    }
+  },
+  "dockerImages": {}
+}
