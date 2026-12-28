@@ -1,9 +1,10 @@
 import { capitalizePropertyNames } from './utils';
 import { Match, Template } from '../../assertions';
+import { ContainerInsights } from '../../aws-ecs';
 import { Role, ServicePrincipal } from '../../aws-iam';
 import { Stack } from '../../core';
 import type { CfnComputeEnvironmentProps } from '../lib/';
-import { ContainerInsights, UnmanagedComputeEnvironment } from '../lib/';
+import { UnmanagedComputeEnvironment } from '../lib/';
 
 const defaultExpectedProps: CfnComputeEnvironmentProps = {
   type: 'unmanaged',

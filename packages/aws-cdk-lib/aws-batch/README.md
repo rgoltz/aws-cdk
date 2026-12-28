@@ -290,7 +290,7 @@ declare const vpc: ec2.IVpc;
 
 new batch.FargateComputeEnvironment(this, 'MonitoredComputeEnv', {
   vpc,
-  containerInsights: batch.ContainerInsights.ENHANCED,
+  containerInsights: ecs.ContainerInsights.ENHANCED,
 });
 ```
 

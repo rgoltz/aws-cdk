@@ -2,12 +2,13 @@ import { KubectlV31Layer } from '@aws-cdk/lambda-layer-kubectl-v31';
 import { capitalizePropertyNames } from './utils';
 import { Match, Template } from '../../assertions';
 import * as ec2 from '../../aws-ec2';
+import { ContainerInsights } from '../../aws-ecs';
 import * as eks from '../../aws-eks';
 import { ArnPrincipal, Role, ServicePrincipal } from '../../aws-iam';
 import { Stack, Duration, Tags, CfnParameter, App, Validations } from '../../core';
 import * as cxapi from '../../cx-api';
 import type { CfnComputeEnvironmentProps, ManagedEc2EcsComputeEnvironmentProps, ManagedEc2EksComputeEnvironmentProps } from '../lib';
-import { AllocationStrategy, ManagedEc2EcsComputeEnvironment, ManagedEc2EksComputeEnvironment, FargateComputeEnvironment, EcsMachineImageType, EksMachineImageType, DefaultInstanceClass, ContainerInsights } from '../lib';
+import { AllocationStrategy, ManagedEc2EcsComputeEnvironment, ManagedEc2EksComputeEnvironment, FargateComputeEnvironment, EcsMachineImageType, EksMachineImageType, DefaultInstanceClass } from '../lib';
 
 const defaultExpectedEcsProps: CfnComputeEnvironmentProps = {
   type: 'managed',
@@ -1490,6 +1491,19 @@ describe.each([ManagedEc2EcsComputeEnvironment, FargateComputeEnvironment])('con
     // THEN
     Template.fromStack(stack).hasResourceProperties('AWS::Batch::ComputeEnvironment', {
       EcsSettings: { ContainerInsights: expected },
+    });
+  });
+
+  test('passes a containerInsights token through unchanged', () => {
+    // GIVEN
+    const parameter = new CfnParameter(stack, 'Insights');
+
+    // WHEN
+    new ComputeEnvironment(stack, 'MyCE', { vpc, containerInsights: parameter.valueAsString as ContainerInsights });
+
+    // THEN
+    Template.fromStack(stack).hasResourceProperties('AWS::Batch::ComputeEnvironment', {
+      EcsSettings: { ContainerInsights: { Ref: 'Insights' } },
     });
   });
 
