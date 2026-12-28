@@ -282,7 +282,7 @@ that is, Batch will not scale them up and down as needed.
 ### Monitoring with Container Insights
 
 Batch runs Jobs of EC2, Fargate and unmanaged `ComputeEnvironment`s on an Amazon ECS cluster that it creates for you.
-Use `containerInsights` to configure [CloudWatch Container Insights](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/ContainerInsights.html)
+Use `containerInsights` to configure [CloudWatch Container Insights](https://docs.aws.amazon.com/batch/latest/userguide/cloudwatch-container-insights.html)
 for this cluster:
 
 ```ts
@@ -294,16 +294,17 @@ new batch.FargateComputeEnvironment(this, 'MonitoredComputeEnv', {
 });
 ```
 
-`ENABLED` collects metrics per cluster and task definition family. `ENHANCED` additionally collects metrics per task and container.
-CloudWatch charges apply to the collected metrics.
+`ENABLED` collects cluster-level metrics. `ENHANCED` additionally collects metrics per task and container.
+CloudWatch charges Container Insights metrics as custom metrics.
 
 If you don't set `containerInsights`, the cluster uses the Amazon ECS `containerInsights` account setting that is in effect when the
-`ComputeEnvironment` is created. Use `DISABLED` to turn Container Insights off regardless of that account setting.
+`ComputeEnvironment` is created (see [Default behavior](https://docs.aws.amazon.com/batch/latest/userguide/cloudwatch-container-insights-default-behavior.html)). Use `DISABLED` to turn Container Insights off regardless of that account setting.
 
 Once `containerInsights` has been set, you can't go back to the unset state. Removing the property from your code, or rolling back
 the deployment that set it for the first time, sets it to `DISABLED`, even if the account setting turns Container Insights on.
 
-After an update of a `ManagedEc2EcsComputeEnvironment`, it can take a few minutes after the deployment until Batch applies the new value to the cluster.
+If you provide your own `serviceRole`, it needs the `ecs:UpdateCluster` permission, otherwise the `ComputeEnvironment` becomes `INVALID`.
+The `service-role/AWSBatchServiceRole` managed policy includes this permission.
 
 Container Insights is not supported by Batch for `ManagedEc2EksComputeEnvironment`s.
 

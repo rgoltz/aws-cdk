@@ -45,7 +45,9 @@ export interface UnmanagedComputeEnvironmentProps extends ComputeEnvironmentProp
    * Removing this property after it has been set turns Container Insights off. It does not go back
    * to the account setting.
    *
-   * @see https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-properties-batch-computeenvironment-ecssettings.html
+   * If you provide your own `serviceRole`, it needs the `ecs:UpdateCluster` permission.
+   *
+   * @see https://docs.aws.amazon.com/batch/latest/userguide/cloudwatch-container-insights.html
    *
    * @default - Batch does not manage the setting, the cluster uses the Amazon ECS `containerInsights` account
    * setting that is in effect when the Compute Environment is created

@@ -7,11 +7,11 @@ import type { ComputeEnvironmentReference, IComputeEnvironmentRef } from '../../
 /**
  * The CloudWatch Container Insights setting for the Amazon ECS cluster of a ComputeEnvironment
  *
- * @see https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/ContainerInsights.html
+ * @see https://docs.aws.amazon.com/batch/latest/userguide/cloudwatch-container-insights.html
  */
 export enum ContainerInsights {
   /**
-   * Collect metrics at the cluster and task definition family level
+   * Collect cluster-level metrics for CPU, memory, network and disk utilization
    */
   ENABLED = 'ENABLED',
 
