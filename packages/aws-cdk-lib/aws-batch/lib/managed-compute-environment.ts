@@ -7,7 +7,7 @@ import type * as eks from '../../aws-eks';
 import * as iam from '../../aws-iam';
 import type { IRole } from '../../aws-iam';
 import type { Duration, ITaggable } from '../../core';
-import { ArnFormat, FeatureFlags, Lazy, Resource, Stack, TagManager, TagType, Token, ValidationError } from '../../core';
+import { Annotations, ArnFormat, FeatureFlags, Lazy, Resource, Stack, TagManager, TagType, Token, ValidationError } from '../../core';
 import { memoizedGetter } from '../../core/lib/helpers-internal';
 import { addConstructMetadata, MethodMetadata } from '../../core/lib/metadata-resource';
 import { lit } from '../../core/lib/private/literal-string';
@@ -139,7 +139,9 @@ export interface ManagedComputeEnvironmentProps extends ComputeEnvironmentProps 
    * @see https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-batch-computeenvironment.html#cfn-batch-computeenvironment-replacecomputeenvironment
    * @see https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-continueupdaterollback.html
    *
-   * @default false
+   * @default - `false`. Not set for a `FargateComputeEnvironment` if the
+   * `@aws-cdk/aws-batch:fargateOmitUnsupportedUpdateProperties` feature flag is enabled, because
+   * Batch rejects updates of Fargate compute environments with this value.
    */
   readonly replaceComputeEnvironment?: boolean;
 
@@ -1286,15 +1288,42 @@ export class FargateComputeEnvironment extends ManagedComputeEnvironmentBase imp
     // Enhanced CDK Analytics Telemetry
     addConstructMetadata(this, props);
 
+    const omitUnsupportedProperties = FeatureFlags.of(this).isEnabled(cxapi.BATCH_FARGATE_OMIT_UNSUPPORTED_UPDATE_PROPERTIES);
+    if (omitUnsupportedProperties) {
+      this.warnAboutIgnoredProperties(props);
+    }
+
     const { subnetIds } = props.vpc.selectSubnets(props.vpcSubnets);
+    const baseProperties = baseManagedResourceProperties(this, subnetIds);
     this.resource = new CfnComputeEnvironment(this, 'Resource', {
-      ...baseManagedResourceProperties(this, subnetIds),
+      ...baseProperties,
       computeEnvironmentName: props.computeEnvironmentName,
       computeResources: {
-        ...baseManagedResourceProperties(this, subnetIds).computeResources as CfnComputeEnvironment.ComputeResourcesProperty,
+        ...baseProperties.computeResources as CfnComputeEnvironment.ComputeResourcesProperty,
         type: this.spot ? 'FARGATE_SPOT' : 'FARGATE',
+        ...(omitUnsupportedProperties ? { updateToLatestImageVersion: undefined } : {}),
       },
+      // Batch rejects every update of a Fargate compute environment if one of these is sent
+      ...(omitUnsupportedProperties ? {
+        replaceComputeEnvironment: this.replaceComputeEnvironment || undefined,
+        updatePolicy: undefined,
+      } : {}),
     });
+  }
+
+  private warnAboutIgnoredProperties(props: FargateComputeEnvironmentProps) {
+    const ignored = [
+      ...(props.replaceComputeEnvironment === false ? ['replaceComputeEnvironment: false'] : []),
+      ...(props.terminateOnUpdate !== undefined ? ['terminateOnUpdate'] : []),
+      ...(props.updateTimeout !== undefined ? ['updateTimeout'] : []),
+      ...(props.updateToLatestImageVersion !== undefined ? ['updateToLatestImageVersion'] : []),
+    ];
+    if (ignored.length > 0) {
+      Annotations.of(this).addWarningV2(
+        '@aws-cdk/aws-batch:fargateUpdatePropertiesIgnored',
+        `The following properties are not supported by Fargate compute environments and are ignored: ${ignored.join(', ')}. Remove them from the 'FargateComputeEnvironment'.`,
+      );
+    }
   }
 }
 

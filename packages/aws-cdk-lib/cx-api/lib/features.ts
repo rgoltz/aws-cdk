@@ -166,6 +166,7 @@ export const STEPFUNCTIONS_TASKS_EVALUATE_EXPRESSION_DEDICATED_FUNCTION = '@aws-
 export const IAM_IMPORTED_USER_AND_GROUP_STACK_SAFE_DEFAULT_POLICY_NAME = '@aws-cdk/aws-iam:importedUserAndGroupStackSafeDefaultPolicyName';
 export const STEPFUNCTIONS_TASKS_CALL_AWS_SERVICE_CROSS_REGION_DEDICATED_FUNCTION = '@aws-cdk/aws-stepfunctions-tasks:callAwsServiceCrossRegionDedicatedFunction';
 export const EVENTS_TARGETS_AWS_API_DEDICATED_FUNCTION = '@aws-cdk/aws-events-targets:awsApiDedicatedFunction';
+export const BATCH_FARGATE_OMIT_UNSUPPORTED_UPDATE_PROPERTIES = '@aws-cdk/aws-batch:fargateOmitUnsupportedUpdateProperties';
 
 export const FLAGS: Record<string, FlagInfo> = {
   //////////////////////////////////////////////////////////////////////
@@ -2113,6 +2114,32 @@ export const FLAGS: Record<string, FlagInfo> = {
     recommendedValue: true,
     unconfiguredBehavesLike: { v2: true },
     compatibilityWithOldBehaviorMd: 'Disable the feature flag to keep sharing one function and role between the AwsApi targets in a stack.',
+  },
+
+  //////////////////////////////////////////////////////////////////////
+  [BATCH_FARGATE_OMIT_UNSUPPORTED_UPDATE_PROPERTIES]: {
+    type: FlagType.BugFix,
+    summary: 'Omit update properties that prevent Fargate Batch compute environments from being updated',
+    detailsMd: `
+      AWS Batch rejects every update of a Fargate compute environment whose template contains
+      \`ReplaceComputeEnvironment: false\` or an \`UpdatePolicy\`, even if only \`MaxvCpus\` changes. The
+      deployment fails with \`The following parameters can't be updated for Fargate compute environment\`
+      and the stack ends in \`UPDATE_ROLLBACK_FAILED\`. \`UpdateToLatestImageVersion: true\` causes the
+      compute environment to be replaced on every update, although Fargate does not use AMIs.
+
+      When this flag is enabled, \`FargateComputeEnvironment\` does not render these properties. Explicitly
+      configured values are ignored with a warning, except for \`replaceComputeEnvironment: true\`.
+
+      When this flag is disabled, \`ReplaceComputeEnvironment\` is \`false\` by default and the other
+      properties are rendered as configured.
+
+      Enabling this flag on an existing stack updates its Fargate compute environments in place. If another
+      resource fails in the same deployment, the rollback restores the old properties and fails as well.
+      Deploy this change on its own.`,
+    introducedIn: { v2: 'V2NEXT' },
+    recommendedValue: true,
+    unconfiguredBehavesLike: { v2: false },
+    compatibilityWithOldBehaviorMd: 'Set `replaceComputeEnvironment: true` and do not set `terminateOnUpdate`, `updateTimeout` or `updateToLatestImageVersion` on a `FargateComputeEnvironment` to make it updatable without this flag.',
   },
 };
 

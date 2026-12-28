@@ -1,0 +1,14 @@
+{
+  "version": "56.0.0",
+  "testCases": {
+    "BatchFargateUpdatePropertiesTest/DefaultTest": {
+      "stacks": [
+        "batch-fargate-update-properties"
+      ],
+      "assertionStack": "BatchFargateUpdatePropertiesTest/DefaultTest/DeployAssert",
+      "assertionStackName": "BatchFargateUpdatePropertiesTestDefaultTestDeployAssertBFDF3F40"
+    }
+  },
+  "enableLookups": true,
+  "minimumCliVersion": "2.1152.0"
+}

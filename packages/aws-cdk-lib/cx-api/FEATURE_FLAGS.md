@@ -126,6 +126,7 @@ Flags come in three types:
 | [@aws-cdk/aws-events-targets:awsApiDedicatedFunction](#aws-cdkaws-events-targetsawsapidedicatedfunction) | When enabled, each AwsApi event rule target gets its own Lambda function and execution role | 2.279.0 | fix |
 | [@aws-cdk/aws-s3-deployment:modernResource](#aws-cdkaws-s3-deploymentmodernresource) | Use the new BucketDeployment resource | 2.279.0 | temporary |
 | [@aws-cdk/aws-stepfunctions-tasks:callAwsServiceCrossRegionDedicatedFunction](#aws-cdkaws-stepfunctions-taskscallawsservicecrossregiondedicatedfunction) | When enabled, each CallAwsServiceCrossRegion task gets its own Lambda function and execution role | 2.279.0 | fix |
+| [@aws-cdk/aws-batch:fargateOmitUnsupportedUpdateProperties](#aws-cdkaws-batchfargateomitunsupportedupdateproperties) | Omit update properties that prevent Fargate Batch compute environments from being updated | V2NEXT | fix |
 
 <!-- END table -->
 
@@ -146,6 +147,7 @@ The following json shows the current recommended set of flags, as `cdk init` wou
     "@aws-cdk/aws-appsync:useArnForSourceApiAssociationIdentifier": true,
     "@aws-cdk/aws-autoscaling:generateLaunchTemplateInsteadOfLaunchConfig": true,
     "@aws-cdk/aws-batch:defaultToAL2023": true,
+    "@aws-cdk/aws-batch:fargateOmitUnsupportedUpdateProperties": true,
     "@aws-cdk/aws-cloudfront:defaultFunctionRuntimeV2_0": true,
     "@aws-cdk/aws-cloudfront:defaultViewerProtocolPolicyRedirectToHttps": true,
     "@aws-cdk/aws-cloudwatch-actions:changeLambdaPermissionLogicalIdForLambdaAction": true,
@@ -2780,6 +2782,37 @@ deployment, so let running executions finish first.
 | 2.279.0 | `true` | `true` |
 
 **Compatibility with old behavior:** Disable the feature flag to keep sharing one function between the CallAwsServiceCrossRegion tasks in a stack.
+
+
+### @aws-cdk/aws-batch:fargateOmitUnsupportedUpdateProperties
+
+*Omit update properties that prevent Fargate Batch compute environments from being updated*
+
+Flag type: Backwards incompatible bugfix
+
+AWS Batch rejects every update of a Fargate compute environment whose template contains
+`ReplaceComputeEnvironment: false` or an `UpdatePolicy`, even if only `MaxvCpus` changes. The
+deployment fails with `The following parameters can't be updated for Fargate compute environment`
+and the stack ends in `UPDATE_ROLLBACK_FAILED`. `UpdateToLatestImageVersion: true` causes the
+compute environment to be replaced on every update, although Fargate does not use AMIs.
+
+When this flag is enabled, `FargateComputeEnvironment` does not render these properties. Explicitly
+configured values are ignored with a warning, except for `replaceComputeEnvironment: true`.
+
+When this flag is disabled, `ReplaceComputeEnvironment` is `false` by default and the other
+properties are rendered as configured.
+
+Enabling this flag on an existing stack updates its Fargate compute environments in place. If another
+resource fails in the same deployment, the rollback restores the old properties and fails as well.
+Deploy this change on its own.
+
+
+| Since | Unset behaves like | Recommended value |
+| ----- | ----- | ----- |
+| (not in v1) |  |  |
+| V2NEXT | `false` | `true` |
+
+**Compatibility with old behavior:** Set `replaceComputeEnvironment: true` and do not set `terminateOnUpdate`, `updateTimeout` or `updateToLatestImageVersion` on a `FargateComputeEnvironment` to make it updatable without this flag.
 
 
 <!-- END details -->

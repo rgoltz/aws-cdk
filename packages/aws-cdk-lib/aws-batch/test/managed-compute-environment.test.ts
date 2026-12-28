@@ -1,6 +1,6 @@
 import { KubectlV31Layer } from '@aws-cdk/lambda-layer-kubectl-v31';
 import { capitalizePropertyNames } from './utils';
-import { Match, Template } from '../../assertions';
+import { Annotations, Match, Template } from '../../assertions';
 import * as ec2 from '../../aws-ec2';
 import * as eks from '../../aws-eks';
 import { ArnPrincipal, Role, ServicePrincipal } from '../../aws-iam';
@@ -1461,6 +1461,95 @@ describe('FargateComputeEnvironment', () => {
     // THEN
     Template.fromStack(stack).hasResourceProperties('AWS::Batch::ComputeEnvironment', {
       ComputeEnvironmentName: 'maxPropsFargateCE',
+    });
+  });
+
+  describe('with fargateOmitUnsupportedUpdateProperties feature flag', () => {
+    const FLAG = cxapi.BATCH_FARGATE_OMIT_UNSUPPORTED_UPDATE_PROPERTIES;
+    const WARNING_ID = '@aws-cdk/aws-batch:fargateUpdatePropertiesIgnored';
+
+    function newStack(flagEnabled: boolean) {
+      stack = new Stack(new App({ context: { [FLAG]: flagEnabled } }));
+      vpc = new ec2.Vpc(stack, 'vpc');
+    }
+
+    test('omits the update properties by default when enabled', () => {
+      newStack(true);
+      new FargateComputeEnvironment(stack, 'MyCE', { vpc });
+
+      Template.fromStack(stack).hasResourceProperties('AWS::Batch::ComputeEnvironment', {
+        ReplaceComputeEnvironment: Match.absent(),
+        UpdatePolicy: Match.absent(),
+        ComputeResources: {
+          Type: 'FARGATE',
+          MaxvCpus: 256,
+          UpdateToLatestImageVersion: Match.absent(),
+        },
+      });
+      Annotations.fromStack(stack).hasNoWarning('/Default/MyCE', Match.stringLikeRegexp('Fargate compute environments'));
+    });
+
+    test('ignores unsupported properties with a warning when enabled', () => {
+      newStack(true);
+      new FargateComputeEnvironment(stack, 'MyCE', {
+        vpc,
+        replaceComputeEnvironment: false,
+        terminateOnUpdate: false,
+        updateTimeout: Duration.minutes(30),
+        updateToLatestImageVersion: true,
+      });
+
+      Template.fromStack(stack).hasResourceProperties('AWS::Batch::ComputeEnvironment', {
+        ReplaceComputeEnvironment: Match.absent(),
+        UpdatePolicy: Match.absent(),
+        ComputeResources: { UpdateToLatestImageVersion: Match.absent() },
+      });
+      Annotations.fromStack(stack).hasWarning('/Default/MyCE',
+        `The following properties are not supported by Fargate compute environments and are ignored: replaceComputeEnvironment: false, terminateOnUpdate, updateTimeout, updateToLatestImageVersion. Remove them from the 'FargateComputeEnvironment'. [ack: ${WARNING_ID}]`,
+      );
+    });
+
+    test('respects replaceComputeEnvironment: true without a warning when enabled', () => {
+      newStack(true);
+      new FargateComputeEnvironment(stack, 'MyCE', { vpc, replaceComputeEnvironment: true });
+
+      Template.fromStack(stack).hasResourceProperties('AWS::Batch::ComputeEnvironment', {
+        ReplaceComputeEnvironment: true,
+      });
+      Annotations.fromStack(stack).hasNoWarning('/Default/MyCE', Match.stringLikeRegexp('Fargate compute environments'));
+    });
+
+    test('renders the update properties when disabled', () => {
+      newStack(false);
+      new FargateComputeEnvironment(stack, 'MyCE', {
+        vpc,
+        terminateOnUpdate: true,
+        updateTimeout: Duration.minutes(30),
+        updateToLatestImageVersion: true,
+      });
+
+      Template.fromStack(stack).hasResourceProperties('AWS::Batch::ComputeEnvironment', {
+        ReplaceComputeEnvironment: false,
+        UpdatePolicy: { TerminateJobsOnUpdate: true, JobExecutionTimeoutMinutes: 30 },
+        ComputeResources: { UpdateToLatestImageVersion: true },
+      });
+      Annotations.fromStack(stack).hasNoWarning('/Default/MyCE', Match.stringLikeRegexp('Fargate compute environments'));
+    });
+
+    test('does not affect EC2 compute environments when enabled', () => {
+      newStack(true);
+      new ManagedEc2EcsComputeEnvironment(stack, 'MyCE', {
+        vpc,
+        terminateOnUpdate: true,
+        updateTimeout: Duration.minutes(30),
+        updateToLatestImageVersion: true,
+      });
+
+      Template.fromStack(stack).hasResourceProperties('AWS::Batch::ComputeEnvironment', {
+        ReplaceComputeEnvironment: false,
+        UpdatePolicy: { TerminateJobsOnUpdate: true, JobExecutionTimeoutMinutes: 30 },
+        ComputeResources: { UpdateToLatestImageVersion: true },
+      });
     });
   });
 

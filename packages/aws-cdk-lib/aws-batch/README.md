@@ -50,8 +50,6 @@ and only applies to `ManagedEc2EcsComputeEnvironment`s.
 The following code configures a Compute Environment to only use spot instances that
 are at most 20% the price of the on-demand instance price:
 
-_Note_: For `FargateComputeEnvironment`, while the `FargateComputeEnvironmentProps` interface includes properties like `replaceComputeEnvironment`, `terminateOnUpdate`, `updateTimeout`, and `updateToLatestImageVersion`, these specific properties are **not applicable** when configuring AWS Batch Fargate compute environments. They primarily apply to EC2-based compute environments. Please refer to the official [AWS Batch UpdateComputeEnvironment API documentation](https://docs.aws.amazon.com/batch/latest/APIReference/API_UpdateComputeEnvironment.html) and [User Guide](https://docs.aws.amazon.com/batch/latest/userguide/updating-compute-environments.html) for details on updating Fargate compute environments.
-
 ```ts
 const vpc = new ec2.Vpc(this, 'VPC');
 new batch.ManagedEc2EcsComputeEnvironment(this, 'myEc2ComputeEnv', {
@@ -62,6 +60,30 @@ new batch.ManagedEc2EcsComputeEnvironment(this, 'myEc2ComputeEnv', {
 ```
 
 For stateful or otherwise non-interruption-tolerant workflows, omit `spot` or set it to `false` to only provision on-demand instances.
+
+#### Updating Fargate Compute Environments
+
+The properties `replaceComputeEnvironment`, `terminateOnUpdate`, `updateTimeout`, and `updateToLatestImageVersion`
+control infrastructure updates of EC2-based compute environments and are **not applicable** to a `FargateComputeEnvironment`.
+Batch rejects updates of a Fargate compute environment, such as a change of `maxvCpus`, if `replaceComputeEnvironment` is
+`false` or if `terminateOnUpdate` or `updateTimeout` are set.
+
+Enable the `@aws-cdk/aws-batch:fargateOmitUnsupportedUpdateProperties` feature flag to keep these properties out of the template.
+New projects have it enabled by default. For an existing stack, deploy this change on its own: if another resource fails in the
+same deployment, the rollback of the compute environment fails as well.
+
+Without the feature flag, set `replaceComputeEnvironment` to `true` and leave the other three properties unset:
+
+```ts
+const vpc = new ec2.Vpc(this, 'VPC');
+new batch.FargateComputeEnvironment(this, 'myFargateComputeEnv', {
+  vpc,
+  replaceComputeEnvironment: true,
+});
+```
+
+Batch still updates most properties in place. Only changes that need a new compute environment, such as switching `spot`, replace it.
+See the [AWS Batch User Guide](https://docs.aws.amazon.com/batch/latest/userguide/updating-compute-environments.html) for details.
 
 #### Choosing Your Instance Types
 

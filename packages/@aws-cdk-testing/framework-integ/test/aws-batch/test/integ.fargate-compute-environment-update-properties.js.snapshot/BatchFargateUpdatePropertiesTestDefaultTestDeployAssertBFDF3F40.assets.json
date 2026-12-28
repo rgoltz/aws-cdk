@@ -1,0 +1,34 @@
+{
+  "version": "56.0.0",
+  "files": {
+    "4ab36dd5ef9709d1930ee490a829e8c299b23b6a3162aee5e134a52d0ee083ec": {
+      "source": {
+        "path": "asset.4ab36dd5ef9709d1930ee490a829e8c299b23b6a3162aee5e134a52d0ee083ec.bundle",
+        "packaging": "zip",
+        "symlinks": "FOLLOW_INTERNAL_REJECT_EXTERNAL"
+      },
+      "destinations": {
+        "current_account-current_region-106e7469": {
+          "bucketName": "cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}",
+          "objectKey": "4ab36dd5ef9709d1930ee490a829e8c299b23b6a3162aee5e134a52d0ee083ec.zip",
+          "assumeRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-file-publishing-role-${AWS::AccountId}-${AWS::Region}"
+        }
+      }
+    },
+    "e35a3e25f6c0acad55e919156d8687e5226f08ac929ea7722b5ab8dc2cdf465c": {
+      "displayName": "BatchFargateUpdatePropertiesTestDefaultTestDeployAssertBFDF3F40 Template",
+      "source": {
+        "path": "BatchFargateUpdatePropertiesTestDefaultTestDeployAssertBFDF3F40.template.json",
+        "packaging": "file"
+      },
+      "destinations": {
+        "current_account-current_region-2c4448cc": {
+          "bucketName": "cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}",
+          "objectKey": "e35a3e25f6c0acad55e919156d8687e5226f08ac929ea7722b5ab8dc2cdf465c.json",
+          "assumeRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-file-publishing-role-${AWS::AccountId}-${AWS::Region}"
+        }
+      }
+    }
+  },
+  "dockerImages": {}
+}

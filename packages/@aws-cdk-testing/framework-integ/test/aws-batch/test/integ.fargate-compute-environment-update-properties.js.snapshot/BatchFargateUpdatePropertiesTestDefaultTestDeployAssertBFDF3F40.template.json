@@ -1,0 +1,194 @@
+{
+ "Resources": {
+  "AwsApiCallBatchdescribeComputeEnvironmentsd0d78ea6b05c53c3adbd36b224c42dc5": {
+   "Type": "Custom::DeployAssert@SdkCallBatchdescribeComputeEnvironments",
+   "Properties": {
+    "ServiceToken": {
+     "Fn::GetAtt": [
+      "SingletonFunction1488541a7b23466481b69b4408076b81HandlerCD40AE9F",
+      "Arn"
+     ]
+    },
+    "service": "Batch",
+    "api": "describeComputeEnvironments",
+    "expected": "{\"$ObjectLike\":{\"computeEnvironments\":[{\"status\":\"VALID\",\"computeResources\":{\"type\":\"FARGATE\",\"maxvCpus\":8}}]}}",
+    "parameters": {
+     "computeEnvironments": {
+      "Fn::Join": [
+       "",
+       [
+        "[\"",
+        {
+         "Fn::ImportValue": "batch-fargate-update-properties:ExportsOutputFnGetAttDefaultProps2969938AComputeEnvironmentArn0F3328EC"
+        },
+        "\"]"
+       ]
+      ]
+     }
+    },
+    "flattenResponse": "false",
+    "salt": "1798445747464"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete"
+  },
+  "SingletonFunction1488541a7b23466481b69b4408076b81Role37ABCE73": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Version": "2012-10-17",
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ]
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Sub": "arn:${AWS::Partition}:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+     }
+    ],
+    "Policies": [
+     {
+      "PolicyName": "Inline",
+      "PolicyDocument": {
+       "Version": "2012-10-17",
+       "Statement": [
+        {
+         "Action": [
+          "batch:DescribeComputeEnvironments"
+         ],
+         "Effect": "Allow",
+         "Resource": [
+          "*"
+         ]
+        },
+        {
+         "Action": [
+          "batch:DescribeComputeEnvironments"
+         ],
+         "Effect": "Allow",
+         "Resource": [
+          "*"
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "SingletonFunction1488541a7b23466481b69b4408076b81HandlerCD40AE9F": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Runtime": "nodejs24.x",
+    "Code": {
+     "S3Bucket": {
+      "Fn::Sub": "cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}"
+     },
+     "S3Key": "4ab36dd5ef9709d1930ee490a829e8c299b23b6a3162aee5e134a52d0ee083ec.zip"
+    },
+    "Timeout": 120,
+    "Handler": "index.handler",
+    "Role": {
+     "Fn::GetAtt": [
+      "SingletonFunction1488541a7b23466481b69b4408076b81Role37ABCE73",
+      "Arn"
+     ]
+    },
+    "LoggingConfig": {
+     "LogFormat": "JSON",
+     "ApplicationLogLevel": "FATAL"
+    }
+   }
+  },
+  "AwsApiCallBatchdescribeComputeEnvironmentsc9262f6d1a310435b11d97aba9ca669e": {
+   "Type": "Custom::DeployAssert@SdkCallBatchdescribeComputeEnvironments",
+   "Properties": {
+    "ServiceToken": {
+     "Fn::GetAtt": [
+      "SingletonFunction1488541a7b23466481b69b4408076b81HandlerCD40AE9F",
+      "Arn"
+     ]
+    },
+    "service": "Batch",
+    "api": "describeComputeEnvironments",
+    "expected": "{\"$ObjectLike\":{\"computeEnvironments\":[{\"status\":\"VALID\",\"computeResources\":{\"type\":\"FARGATE\",\"maxvCpus\":8}}]}}",
+    "parameters": {
+     "computeEnvironments": {
+      "Fn::Join": [
+       "",
+       [
+        "[\"",
+        {
+         "Fn::ImportValue": "batch-fargate-update-properties:ExportsOutputFnGetAttIgnoredPropsFD2925C0ComputeEnvironmentArnBDC5C64C"
+        },
+        "\"]"
+       ]
+      ]
+     }
+    },
+    "flattenResponse": "false",
+    "salt": "1798445747465"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete"
+  }
+ },
+ "Outputs": {
+  "AssertionResultsAwsApiCallBatchdescribeComputeEnvironmentsd0d78ea6b05c53c3adbd36b224c42dc5": {
+   "Value": {
+    "Fn::GetAtt": [
+     "AwsApiCallBatchdescribeComputeEnvironmentsd0d78ea6b05c53c3adbd36b224c42dc5",
+     "assertion"
+    ]
+   }
+  },
+  "AssertionResultsAwsApiCallBatchdescribeComputeEnvironmentsc9262f6d1a310435b11d97aba9ca669e": {
+   "Value": {
+    "Fn::GetAtt": [
+     "AwsApiCallBatchdescribeComputeEnvironmentsc9262f6d1a310435b11d97aba9ca669e",
+     "assertion"
+    ]
+   }
+  }
+ },
+ "Parameters": {
+  "BootstrapVersion": {
+   "Type": "AWS::SSM::Parameter::Value<String>",
+   "Default": "/cdk-bootstrap/hnb659fds/version",
+   "Description": "Version of the CDK Bootstrap resources in this environment, automatically retrieved from SSM Parameter Store. [cdk:skip]"
+  }
+ },
+ "Rules": {
+  "CheckBootstrapVersion": {
+   "Assertions": [
+    {
+     "Assert": {
+      "Fn::Not": [
+       {
+        "Fn::Contains": [
+         [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+         ],
+         {
+          "Ref": "BootstrapVersion"
+         }
+        ]
+       }
+      ]
+     },
+     "AssertDescription": "CDK bootstrap stack version 6 required. Please run 'cdk bootstrap' with a recent version of the CDK CLI."
+    }
+   ]
+  }
+ }
+}
