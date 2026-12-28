@@ -1,6 +1,6 @@
 import type { Construct } from 'constructs';
 import { CfnComputeEnvironment } from './batch.generated';
-import type { IComputeEnvironment, ComputeEnvironmentProps } from './compute-environment-base';
+import type { IComputeEnvironment, ComputeEnvironmentProps, ContainerInsights } from './compute-environment-base';
 import { ComputeEnvironmentBase } from './compute-environment-base';
 import { ManagedPolicy, Role, ServicePrincipal } from '../../aws-iam';
 import { ArnFormat, Stack } from '../../core';
@@ -38,6 +38,19 @@ export interface UnmanagedComputeEnvironmentProps extends ComputeEnvironmentProp
    * @default 0
    */
   readonly unmanagedvCpus?: number;
+
+  /**
+   * The CloudWatch Container Insights setting for the Amazon ECS cluster that Batch creates for this Compute Environment.
+   *
+   * Removing this property after it has been set turns Container Insights off. It does not go back
+   * to the account setting.
+   *
+   * @see https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-properties-batch-computeenvironment-ecssettings.html
+   *
+   * @default - Batch does not manage the setting, the cluster uses the Amazon ECS `containerInsights` account
+   * setting that is in effect when the Compute Environment is created
+   */
+  readonly containerInsights?: ContainerInsights;
 }
 
 /**
@@ -98,6 +111,7 @@ export class UnmanagedComputeEnvironment extends ComputeEnvironmentBase implemen
       state: this.enabled ? 'ENABLED' : 'DISABLED',
       computeEnvironmentName: props?.computeEnvironmentName,
       unmanagedvCpus: this.unmanagedvCPUs,
+      ecsSettings: props?.containerInsights !== undefined ? { containerInsights: props.containerInsights } : undefined,
       serviceRole: props?.serviceRole?.roleArn
       ?? new Role(this, 'BatchServiceRole', {
         managedPolicies: [

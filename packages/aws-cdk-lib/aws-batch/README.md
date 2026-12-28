@@ -279,6 +279,34 @@ Tags.of(tagCE).add('super', 'salamander');
 Unmanaged `ComputeEnvironment`s do not support `maxvCpus` or `minvCpus` because you must provision and manage the instances yourself;
 that is, Batch will not scale them up and down as needed.
 
+### Monitoring with Container Insights
+
+Batch runs Jobs of EC2, Fargate and unmanaged `ComputeEnvironment`s on an Amazon ECS cluster that it creates for you.
+Use `containerInsights` to configure [CloudWatch Container Insights](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/ContainerInsights.html)
+for this cluster:
+
+```ts
+declare const vpc: ec2.IVpc;
+
+new batch.FargateComputeEnvironment(this, 'MonitoredComputeEnv', {
+  vpc,
+  containerInsights: batch.ContainerInsights.ENHANCED,
+});
+```
+
+`ENABLED` collects metrics per cluster and task definition family. `ENHANCED` additionally collects metrics per task and container.
+CloudWatch charges apply to the collected metrics.
+
+If you don't set `containerInsights`, the cluster uses the Amazon ECS `containerInsights` account setting that is in effect when the
+`ComputeEnvironment` is created. Use `DISABLED` to turn Container Insights off regardless of that account setting.
+
+Once `containerInsights` has been set, you can't go back to the unset state. Removing the property from your code, or rolling back
+the deployment that set it for the first time, sets it to `DISABLED`, even if the account setting turns Container Insights on.
+
+After an update of a `ManagedEc2EcsComputeEnvironment`, it can take a few minutes after the deployment until Batch applies the new value to the cluster.
+
+Container Insights is not supported by Batch for `ManagedEc2EksComputeEnvironment`s.
+
 ### Sharing a ComputeEnvironment between multiple JobQueues
 
 Multiple `JobQueue`s can share the same `ComputeEnvironment`.

@@ -1,6 +1,6 @@
 import type { Construct, IConstruct } from 'constructs';
 import { CfnComputeEnvironment } from './batch.generated';
-import type { IComputeEnvironment, ComputeEnvironmentProps } from './compute-environment-base';
+import type { IComputeEnvironment, ComputeEnvironmentProps, ContainerInsights } from './compute-environment-base';
 import { ComputeEnvironmentBase } from './compute-environment-base';
 import * as ec2 from '../../aws-ec2';
 import type * as eks from '../../aws-eks';
@@ -548,6 +548,19 @@ export interface ManagedEc2ComputeEnvironmentProps extends ManagedComputeEnviron
  */
 export interface ManagedEc2EcsComputeEnvironmentProps extends ManagedEc2ComputeEnvironmentProps {
   /**
+   * The CloudWatch Container Insights setting for the Amazon ECS cluster that Batch creates for this Compute Environment.
+   *
+   * Removing this property after it has been set turns Container Insights off. It does not go back
+   * to the account setting.
+   *
+   * @see https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-properties-batch-computeenvironment-ecssettings.html
+   *
+   * @default - Batch does not manage the setting, the cluster uses the Amazon ECS `containerInsights` account
+   * setting that is in effect when the Compute Environment is created
+   */
+  readonly containerInsights?: ContainerInsights;
+
+  /**
    * Use batch's default instance types.
    * A simpler way to choose up-to-date instance classes based on region
    * instead of specifying exact instance classes.
@@ -841,6 +854,7 @@ export class ManagedEc2EcsComputeEnvironment extends ManagedEc2ComputeEnvironmen
     this.resource = new CfnComputeEnvironment(this, 'Resource', {
       ...baseManagedResourceProperties(this, subnetIds),
       computeEnvironmentName: props.computeEnvironmentName,
+      ecsSettings: props.containerInsights !== undefined ? { containerInsights: props.containerInsights } : undefined,
       computeResources: {
         ...baseManagedResourceProperties(this, subnetIds).computeResources as CfnComputeEnvironment.ComputeResourcesProperty,
         minvCpus: this.minvCpus,
@@ -1227,7 +1241,20 @@ export interface IFargateComputeEnvironment extends IManagedComputeEnvironment {
 /**
  * Props for a FargateComputeEnvironment
  */
-export interface FargateComputeEnvironmentProps extends ManagedComputeEnvironmentProps { }
+export interface FargateComputeEnvironmentProps extends ManagedComputeEnvironmentProps {
+  /**
+   * The CloudWatch Container Insights setting for the Amazon ECS cluster that Batch creates for this Compute Environment.
+   *
+   * Removing this property after it has been set turns Container Insights off. It does not go back
+   * to the account setting.
+   *
+   * @see https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-properties-batch-computeenvironment-ecssettings.html
+   *
+   * @default - Batch does not manage the setting, the cluster uses the Amazon ECS `containerInsights` account
+   * setting that is in effect when the Compute Environment is created
+   */
+  readonly containerInsights?: ContainerInsights;
+}
 
 /**
  * A ManagedComputeEnvironment that uses ECS orchestration on Fargate instances.
@@ -1290,6 +1317,7 @@ export class FargateComputeEnvironment extends ManagedComputeEnvironmentBase imp
     this.resource = new CfnComputeEnvironment(this, 'Resource', {
       ...baseManagedResourceProperties(this, subnetIds),
       computeEnvironmentName: props.computeEnvironmentName,
+      ecsSettings: props.containerInsights !== undefined ? { containerInsights: props.containerInsights } : undefined,
       computeResources: {
         ...baseManagedResourceProperties(this, subnetIds).computeResources as CfnComputeEnvironment.ComputeResourcesProperty,
         type: this.spot ? 'FARGATE_SPOT' : 'FARGATE',

@@ -5,6 +5,29 @@ import { Resource } from '../../core';
 import type { ComputeEnvironmentReference, IComputeEnvironmentRef } from '../../interfaces/generated/aws-batch-interfaces.generated';
 
 /**
+ * The CloudWatch Container Insights setting for the Amazon ECS cluster of a ComputeEnvironment
+ *
+ * @see https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/ContainerInsights.html
+ */
+export enum ContainerInsights {
+  /**
+   * Collect metrics at the cluster and task definition family level
+   */
+  ENABLED = 'ENABLED',
+
+  /**
+   * Container Insights with enhanced observability, which additionally collects metrics
+   * at the task and container level
+   */
+  ENHANCED = 'ENHANCED',
+
+  /**
+   * Turn Container Insights off, even if the Amazon ECS account setting turns it on
+   */
+  DISABLED = 'DISABLED',
+}
+
+/**
  * Represents a ComputeEnvironment
  */
 export interface IComputeEnvironment extends IResource, IComputeEnvironmentRef {

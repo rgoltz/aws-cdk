@@ -1,9 +1,9 @@
 import { capitalizePropertyNames } from './utils';
-import { Template } from '../../assertions';
+import { Match, Template } from '../../assertions';
 import { Role, ServicePrincipal } from '../../aws-iam';
 import { Stack } from '../../core';
 import type { CfnComputeEnvironmentProps } from '../lib/';
-import { UnmanagedComputeEnvironment } from '../lib/';
+import { ContainerInsights, UnmanagedComputeEnvironment } from '../lib/';
 
 const defaultExpectedProps: CfnComputeEnvironmentProps = {
   type: 'unmanaged',
@@ -101,5 +101,36 @@ test('respects unmanagedvCpus', () => {
   Template.fromStack(stack).hasResourceProperties('AWS::Batch::ComputeEnvironment', {
     ...pascalCaseExpectedProps,
     UnmanagedvCpus: 256,
+  });
+});
+
+test.each([
+  [ContainerInsights.ENABLED, 'ENABLED'],
+  [ContainerInsights.ENHANCED, 'ENHANCED'],
+  [ContainerInsights.DISABLED, 'DISABLED'],
+])('respects containerInsights %s', (containerInsights, expected) => {
+  // GIVEN
+  stack = new Stack();
+
+  // WHEN
+  new UnmanagedComputeEnvironment(stack, 'MyCE', { containerInsights });
+
+  // THEN
+  Template.fromStack(stack).hasResourceProperties('AWS::Batch::ComputeEnvironment', {
+    ...pascalCaseExpectedProps,
+    EcsSettings: { ContainerInsights: expected },
+  });
+});
+
+test('does not render EcsSettings when containerInsights is not set', () => {
+  // GIVEN
+  stack = new Stack();
+
+  // WHEN
+  new UnmanagedComputeEnvironment(stack, 'MyCE');
+
+  // THEN
+  Template.fromStack(stack).hasResourceProperties('AWS::Batch::ComputeEnvironment', {
+    EcsSettings: Match.absent(),
   });
 });

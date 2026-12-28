@@ -7,7 +7,7 @@ import { ArnPrincipal, Role, ServicePrincipal } from '../../aws-iam';
 import { Stack, Duration, Tags, CfnParameter, App, Validations } from '../../core';
 import * as cxapi from '../../cx-api';
 import type { CfnComputeEnvironmentProps, ManagedEc2EcsComputeEnvironmentProps, ManagedEc2EksComputeEnvironmentProps } from '../lib';
-import { AllocationStrategy, ManagedEc2EcsComputeEnvironment, ManagedEc2EksComputeEnvironment, FargateComputeEnvironment, EcsMachineImageType, EksMachineImageType, DefaultInstanceClass } from '../lib';
+import { AllocationStrategy, ManagedEc2EcsComputeEnvironment, ManagedEc2EksComputeEnvironment, FargateComputeEnvironment, EcsMachineImageType, EksMachineImageType, DefaultInstanceClass, ContainerInsights } from '../lib';
 
 const defaultExpectedEcsProps: CfnComputeEnvironmentProps = {
   type: 'managed',
@@ -1470,5 +1470,36 @@ describe('FargateComputeEnvironment', () => {
 
     // THEN
     expect(ce.computeEnvironmentArn).toEqual('arn:aws:batch:us-east-1:123456789012:compute-environment/ce-name');
+  });
+});
+
+describe.each([ManagedEc2EcsComputeEnvironment, FargateComputeEnvironment])('containerInsights on %p', (ComputeEnvironment) => {
+  beforeEach(() => {
+    stack = new Stack();
+    vpc = new ec2.Vpc(stack, 'vpc');
+  });
+
+  test.each([
+    [ContainerInsights.ENABLED, 'ENABLED'],
+    [ContainerInsights.ENHANCED, 'ENHANCED'],
+    [ContainerInsights.DISABLED, 'DISABLED'],
+  ])('respects containerInsights %s', (containerInsights, expected) => {
+    // WHEN
+    new ComputeEnvironment(stack, 'MyCE', { vpc, containerInsights });
+
+    // THEN
+    Template.fromStack(stack).hasResourceProperties('AWS::Batch::ComputeEnvironment', {
+      EcsSettings: { ContainerInsights: expected },
+    });
+  });
+
+  test('does not render EcsSettings when containerInsights is not set', () => {
+    // WHEN
+    new ComputeEnvironment(stack, 'MyCE', { vpc });
+
+    // THEN
+    Template.fromStack(stack).hasResourceProperties('AWS::Batch::ComputeEnvironment', {
+      EcsSettings: Match.absent(),
+    });
   });
 });
