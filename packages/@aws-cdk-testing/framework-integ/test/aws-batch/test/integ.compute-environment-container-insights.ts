@@ -12,6 +12,8 @@ const stack = new Stack(app, 'batch-container-insights');
 
 const vpc = new ec2.Vpc(stack, 'Vpc', { maxAzs: 2, natGateways: 0, restrictDefaultSecurityGroup: false });
 
+// Unmanaged compute environments are left out on purpose. With Container Insights set, deleting the stack
+// sometimes fails with "Cannot delete, resource is being modified", which would make this test flaky.
 const expected = [
   {
     computeEnvironment: new ManagedEc2EcsComputeEnvironment(stack, 'Ec2Enabled', {
