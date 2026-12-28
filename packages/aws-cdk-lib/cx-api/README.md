@@ -795,20 +795,20 @@ _cdk.json_
 }
 ```
 
-* `@aws-cdk/aws-batch:fargateOmitUnsupportedUpdateProperties`
+* `@aws-cdk/aws-batch:enableFargateComputeEnvironmentUpdates`
 
-When enabled, `FargateComputeEnvironment` does not render `ReplaceComputeEnvironment: false`, `UpdatePolicy`
-and `UpdateToLatestImageVersion`. AWS Batch rejects every update of a Fargate compute environment that contains
-one of the first two, and the last one causes an unnecessary replacement.
+When enabled, stack updates that change a `FargateComputeEnvironment`, for example its `maxvCpus`, work.
 
-When disabled, `ReplaceComputeEnvironment` is `false` by default and the other properties are rendered as configured.
+When disabled or not set, AWS Batch rejects these updates by default, because the CDK sets `ReplaceComputeEnvironment` to `false` by default.
+AWS Batch does not accept this value, or an `UpdatePolicy`, for Fargate. With the flag, the CDK no longer writes these two
+properties and `UpdateToLatestImageVersion` to the template of a `FargateComputeEnvironment`.
 
 _cdk.json_
 
 ```json
 {
   "context": {
-    "@aws-cdk/aws-batch:fargateOmitUnsupportedUpdateProperties": true
+    "@aws-cdk/aws-batch:enableFargateComputeEnvironmentUpdates": true
   }
 }
 ```

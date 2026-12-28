@@ -63,18 +63,20 @@ For stateful or otherwise non-interruption-tolerant workflows, omit `spot` or se
 
 #### Updating Fargate Compute Environments
 
-The properties `replaceComputeEnvironment`, `terminateOnUpdate`, `updateTimeout`, and `updateToLatestImageVersion`
-apply to EC2-based compute environments and are
-[not applicable to Fargate compute environments](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-batch-computeenvironment.html#cfn-batch-computeenvironment-replacecomputeenvironment).
-If `replaceComputeEnvironment` is `false`, or if `terminateOnUpdate` or `updateTimeout` are set, Batch
-[rejects every update](https://github.com/aws/aws-cdk/issues/27054) of a `FargateComputeEnvironment`, such as a change of `maxvCpus`.
-The CDK emits a warning during synthesis if this applies to one of your compute environments.
+To be able to update a `FargateComputeEnvironment` after its first deployment, for example to change `maxvCpus`, enable the
+`@aws-cdk/aws-batch:enableFargateComputeEnvironmentUpdates` feature flag. New projects created with `cdk init` have it enabled.
 
-Enable the `@aws-cdk/aws-batch:fargateOmitUnsupportedUpdateProperties` feature flag to keep these properties out of the template.
-It is part of the recommended flags for new projects. In an existing project, deploy this change on its own: if another resource
-fails in the same deployment, the rollback of the compute environment fails as well.
+Without the feature flag, [these updates fail by default](https://github.com/aws/aws-cdk/issues/27054), and the CDK emits a warning during synthesis.
+The reason is that Batch does not accept updates of a Fargate compute environment if `replaceComputeEnvironment` is `false`, which is
+the default, or if `terminateOnUpdate` or `updateTimeout` are set. Like `updateToLatestImageVersion`, these properties are meant for
+EC2-based compute environments and are
+[not applicable to Fargate](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-batch-computeenvironment.html#cfn-batch-computeenvironment-replacecomputeenvironment).
+With the feature flag, the CDK does not write them to the template.
 
-Without the feature flag, set `replaceComputeEnvironment` to `true` and leave the other three properties unset:
+If you enable the feature flag in an existing project, deploy this change on its own: if another resource fails in the same
+deployment, the rollback of the compute environment fails as well.
+
+If you do not want to enable the feature flag, set `replaceComputeEnvironment` to `true` and do not set the other three properties:
 
 ```ts
 const vpc = new ec2.Vpc(this, 'VPC');

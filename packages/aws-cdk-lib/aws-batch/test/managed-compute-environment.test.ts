@@ -1464,12 +1464,12 @@ describe('FargateComputeEnvironment', () => {
     });
   });
 
-  describe('fargateOmitUnsupportedUpdateProperties feature flag', () => {
-    const FLAG = cxapi.BATCH_FARGATE_OMIT_UNSUPPORTED_UPDATE_PROPERTIES;
+  describe('enableFargateComputeEnvironmentUpdates feature flag', () => {
+    const FLAG = cxapi.BATCH_ENABLE_FARGATE_COMPUTE_ENVIRONMENT_UPDATES;
     const warning = (properties: string) =>
-      `The following properties are not supported by Fargate compute environments and are ignored: ${properties}. Remove them from the 'FargateComputeEnvironment'. [ack: @aws-cdk/aws-batch:fargateUpdatePropertiesIgnored]`;
-    const anyIgnoredPropertiesWarning = Match.stringLikeRegexp('not supported by Fargate compute environments');
-    const failingUpdatesWarning = Match.stringLikeRegexp('AWS Batch will reject every update');
+      `The following properties do not apply to Fargate compute environments and are ignored: ${properties}. Remove them from the 'FargateComputeEnvironment'. [ack: @aws-cdk/aws-batch:fargateComputeEnvironmentPropertiesIgnored]`;
+    const anyIgnoredPropertiesWarning = Match.stringLikeRegexp('do not apply to Fargate compute environments');
+    const failingUpdatesWarning = Match.stringLikeRegexp('Updates of this Fargate compute environment will fail');
 
     function newStack(context?: Record<string, any>) {
       stack = new Stack(new App({ context }));
@@ -1482,7 +1482,7 @@ describe('FargateComputeEnvironment', () => {
       test.each([
         [false, 'FARGATE'],
         [true, 'FARGATE_SPOT'],
-      ])('omits the update properties by default with spot: %s', (spot, type) => {
+      ])('does not render the update properties by default with spot: %s', (spot, type) => {
         new FargateComputeEnvironment(stack, 'MyCE', { vpc, spot });
 
         Template.fromStack(stack).hasResourceProperties('AWS::Batch::ComputeEnvironment', {
@@ -1584,10 +1584,10 @@ describe('FargateComputeEnvironment', () => {
         new FargateComputeEnvironment(stack, 'MyCE', { vpc, ...props });
 
         Annotations.fromStack(stack).hasWarning('/Default/MyCE',
-          'AWS Batch will reject every update of this Fargate compute environment, because its template contains properties that are not supported for Fargate. ' +
-          `Enable the '${FLAG}' feature flag, or ${alternative}. ` +
-          'For an existing stack, deploy this change on its own, because its rollback fails if another resource fails in the same deployment. ' +
-          '[ack: @aws-cdk/aws-batch:fargateUpdatesFail]',
+          'Updates of this Fargate compute environment will fail, because its template contains properties that AWS Batch does not accept for Fargate. ' +
+          `To make updates work, enable the '${FLAG}' feature flag, or ${alternative}. ` +
+          'In an existing stack, deploy this change on its own: if another resource fails in the same deployment, the rollback fails as well. ' +
+          '[ack: @aws-cdk/aws-batch:fargateComputeEnvironmentUpdatesFail]',
         );
       });
 

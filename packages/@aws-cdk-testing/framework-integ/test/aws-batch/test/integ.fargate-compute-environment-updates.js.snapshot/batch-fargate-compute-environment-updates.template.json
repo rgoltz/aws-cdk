@@ -10,7 +10,7 @@
     "Tags": [
      {
       "Key": "Name",
-      "Value": "batch-fargate-update-properties/Vpc"
+      "Value": "batch-fargate-compute-environment-updates/Vpc"
      }
     ]
    }
@@ -39,7 +39,7 @@
      },
      {
       "Key": "Name",
-      "Value": "batch-fargate-update-properties/Vpc/PublicSubnet1"
+      "Value": "batch-fargate-compute-environment-updates/Vpc/PublicSubnet1"
      }
     ],
     "VpcId": {
@@ -53,7 +53,7 @@
     "Tags": [
      {
       "Key": "Name",
-      "Value": "batch-fargate-update-properties/Vpc/PublicSubnet1"
+      "Value": "batch-fargate-compute-environment-updates/Vpc/PublicSubnet1"
      }
     ],
     "VpcId": {
@@ -111,7 +111,7 @@
      },
      {
       "Key": "Name",
-      "Value": "batch-fargate-update-properties/Vpc/PublicSubnet2"
+      "Value": "batch-fargate-compute-environment-updates/Vpc/PublicSubnet2"
      }
     ],
     "VpcId": {
@@ -125,7 +125,7 @@
     "Tags": [
      {
       "Key": "Name",
-      "Value": "batch-fargate-update-properties/Vpc/PublicSubnet2"
+      "Value": "batch-fargate-compute-environment-updates/Vpc/PublicSubnet2"
      }
     ],
     "VpcId": {
@@ -183,7 +183,7 @@
      },
      {
       "Key": "Name",
-      "Value": "batch-fargate-update-properties/Vpc/IsolatedSubnet1"
+      "Value": "batch-fargate-compute-environment-updates/Vpc/IsolatedSubnet1"
      }
     ],
     "VpcId": {
@@ -197,7 +197,7 @@
     "Tags": [
      {
       "Key": "Name",
-      "Value": "batch-fargate-update-properties/Vpc/IsolatedSubnet1"
+      "Value": "batch-fargate-compute-environment-updates/Vpc/IsolatedSubnet1"
      }
     ],
     "VpcId": {
@@ -240,7 +240,7 @@
      },
      {
       "Key": "Name",
-      "Value": "batch-fargate-update-properties/Vpc/IsolatedSubnet2"
+      "Value": "batch-fargate-compute-environment-updates/Vpc/IsolatedSubnet2"
      }
     ],
     "VpcId": {
@@ -254,7 +254,7 @@
     "Tags": [
      {
       "Key": "Name",
-      "Value": "batch-fargate-update-properties/Vpc/IsolatedSubnet2"
+      "Value": "batch-fargate-compute-environment-updates/Vpc/IsolatedSubnet2"
      }
     ],
     "VpcId": {
@@ -279,7 +279,7 @@
     "Tags": [
      {
       "Key": "Name",
-      "Value": "batch-fargate-update-properties/Vpc"
+      "Value": "batch-fargate-compute-environment-updates/Vpc"
      }
     ]
    }
@@ -298,7 +298,7 @@
   "DefaultPropsSecurityGroup64ECFC05": {
    "Type": "AWS::EC2::SecurityGroup",
    "Properties": {
-    "GroupDescription": "batch-fargate-update-properties/DefaultProps/SecurityGroup",
+    "GroupDescription": "batch-fargate-compute-environment-updates/DefaultProps/SecurityGroup",
     "SecurityGroupEgress": [
      {
       "CidrIp": "0.0.0.0/0",
@@ -343,7 +343,7 @@
   "IgnoredPropsSecurityGroupC57235B0": {
    "Type": "AWS::EC2::SecurityGroup",
    "Properties": {
-    "GroupDescription": "batch-fargate-update-properties/IgnoredProps/SecurityGroup",
+    "GroupDescription": "batch-fargate-compute-environment-updates/IgnoredProps/SecurityGroup",
     "SecurityGroupEgress": [
      {
       "CidrIp": "0.0.0.0/0",
@@ -401,7 +401,7 @@
     ]
    },
    "Export": {
-    "Name": "batch-fargate-update-properties:ExportsOutputFnGetAttDefaultProps2969938AComputeEnvironmentArn0F3328EC"
+    "Name": "batch-fargate-compute-environment-updates:ExportsOutputFnGetAttDefaultProps2969938AComputeEnvironmentArn0F3328EC"
    }
   },
   "ExportsOutputFnGetAttIgnoredPropsFD2925C0ComputeEnvironmentArnBDC5C64C": {
@@ -412,7 +412,7 @@
     ]
    },
    "Export": {
-    "Name": "batch-fargate-update-properties:ExportsOutputFnGetAttIgnoredPropsFD2925C0ComputeEnvironmentArnBDC5C64C"
+    "Name": "batch-fargate-compute-environment-updates:ExportsOutputFnGetAttIgnoredPropsFD2925C0ComputeEnvironmentArnBDC5C64C"
    }
   }
  }

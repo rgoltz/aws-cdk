@@ -1,16 +1,16 @@
 {
   "version": "56.0.0",
   "files": {
-    "3b76aaa5ac03dc4da9d3a864e0d6cbab3899c904846bc4bcf6d20f2ff22ba217": {
-      "displayName": "batch-fargate-update-properties Template",
+    "00d9ab9a806e36fbac5e7ba4df406aa15f0473939636b613f38d8fc784db39d7": {
+      "displayName": "batch-fargate-compute-environment-updates Template",
       "source": {
-        "path": "batch-fargate-update-properties.template.json",
+        "path": "batch-fargate-compute-environment-updates.template.json",
         "packaging": "file"
       },
       "destinations": {
-        "current_account-current_region-00564110": {
+        "current_account-current_region-5bfec923": {
           "bucketName": "cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}",
-          "objectKey": "3b76aaa5ac03dc4da9d3a864e0d6cbab3899c904846bc4bcf6d20f2ff22ba217.json",
+          "objectKey": "00d9ab9a806e36fbac5e7ba4df406aa15f0473939636b613f38d8fc784db39d7.json",
           "assumeRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-file-publishing-role-${AWS::AccountId}-${AWS::Region}"
         }
       }

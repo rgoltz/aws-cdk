@@ -1,5 +1,5 @@
 {
-  "/BatchFargateUpdatePropertiesTest/DefaultTest/DeployAssert": [
+  "/BatchFargateComputeEnvironmentUpdatesTest/DefaultTest/DeployAssert": [
     {
       "type": "aws:cdk:warning",
       "data": "No cross-stack-reference strength configured, defaulting to \"strong\". We recommend you set feature flag \"@aws-cdk/core:defaultCrossStackReferences\" to \"both\", then deploy everywhere, then set it to \"weak\". Alternatively, set it to \"strong\" explicitly to lock in the current producer-protecting behavior. (See: https://github.com/aws/aws-cdk/blob/main/packages/aws-cdk-lib/README.md#reference-strength) [ack: @aws-cdk/core:crossStackReferencesDefaultStrong]",
@@ -16,7 +16,7 @@
         "synthesize (/home/user/aws-cdk/packages/aws-cdk-lib/core/lib/private/synthesis.js:72:36)",
         "App.synth (/home/user/aws-cdk/packages/aws-cdk-lib/core/lib/stage.js:230:96)",
         "App.synth (/home/user/aws-cdk/packages/aws-cdk-lib/core/lib/app.js:234:27)",
-        "Object.<anonymous> (/home/user/aws-cdk/packages/@aws-cdk-testing/framework-integ/test/aws-batch/test/integ.fargate-compute-environment-update-properties.js:98:5)",
+        "Object.<anonymous> (/home/user/aws-cdk/packages/@aws-cdk-testing/framework-integ/test/aws-batch/test/integ.fargate-compute-environment-updates.js:99:5)",
         "Module._compile (node:internal/modules/cjs/loader:1781:14)",
         "Object..js (node:internal/modules/cjs/loader:1913:10)",
         "Module.load (node:internal/modules/cjs/loader:1505:32)",
@@ -28,40 +28,40 @@
     },
     {
       "type": "aws:cdk:templateFile",
-      "data": "BatchFargateUpdatePropertiesTestDefaultTestDeployAssertBFDF3F40.template.json"
+      "data": "BatchFargateComputeEnvironmentUpdatesTestDefaultTestDeployAssert97E99EEE.template.json"
     }
   ],
-  "/BatchFargateUpdatePropertiesTest/DefaultTest/DeployAssert/BootstrapVersion": [
+  "/BatchFargateComputeEnvironmentUpdatesTest/DefaultTest/DeployAssert/BootstrapVersion": [
     {
       "type": "aws:cdk:logicalId",
       "data": "BootstrapVersion"
     }
   ],
-  "/BatchFargateUpdatePropertiesTest/DefaultTest/DeployAssert/CheckBootstrapVersion": [
+  "/BatchFargateComputeEnvironmentUpdatesTest/DefaultTest/DeployAssert/CheckBootstrapVersion": [
     {
       "type": "aws:cdk:logicalId",
       "data": "CheckBootstrapVersion"
     }
   ],
-  "/BatchFargateUpdatePropertiesTest/DefaultTest/DeployAssert/AwsApiCallCloudFormationupdateStack70d143e3dacd63e2f235e5bbbe9a7065/Default": [
+  "/BatchFargateComputeEnvironmentUpdatesTest/DefaultTest/DeployAssert/AwsApiCallCloudFormationupdateStackec46010c2af73931fdf91ac6ba8d2333/Default": [
     {
       "type": "aws:cdk:analytics:construct",
       "data": "*"
     }
   ],
-  "/BatchFargateUpdatePropertiesTest/DefaultTest/DeployAssert/SingletonFunction1488541a7b23466481b69b4408076b81/Role": [
+  "/BatchFargateComputeEnvironmentUpdatesTest/DefaultTest/DeployAssert/SingletonFunction1488541a7b23466481b69b4408076b81/Role": [
     {
       "type": "aws:cdk:logicalId",
       "data": "SingletonFunction1488541a7b23466481b69b4408076b81Role37ABCE73"
     }
   ],
-  "/BatchFargateUpdatePropertiesTest/DefaultTest/DeployAssert/SingletonFunction1488541a7b23466481b69b4408076b81/Handler": [
+  "/BatchFargateComputeEnvironmentUpdatesTest/DefaultTest/DeployAssert/SingletonFunction1488541a7b23466481b69b4408076b81/Handler": [
     {
       "type": "aws:cdk:logicalId",
       "data": "SingletonFunction1488541a7b23466481b69b4408076b81HandlerCD40AE9F"
     }
   ],
-  "/BatchFargateUpdatePropertiesTest/DefaultTest/DeployAssert/AwsApiCallCloudFormationdescribeStacksc8d78da768d3dc12dcec6440ed81a645/Default": [
+  "/BatchFargateComputeEnvironmentUpdatesTest/DefaultTest/DeployAssert/AwsApiCallCloudFormationdescribeStackseb37d2631cd7a64db344d3003040b8b5/Default": [
     {
       "type": "aws:cdk:analytics:construct",
       "data": "*"
@@ -75,37 +75,37 @@
       "data": "*"
     }
   ],
-  "/BatchFargateUpdatePropertiesTest/DefaultTest/DeployAssert/AwsApiCallCloudFormationdescribeStacksc8d78da768d3dc12dcec6440ed81a645/AssertionResults": [
+  "/BatchFargateComputeEnvironmentUpdatesTest/DefaultTest/DeployAssert/AwsApiCallCloudFormationdescribeStackseb37d2631cd7a64db344d3003040b8b5/AssertionResults": [
     {
       "type": "aws:cdk:logicalId",
-      "data": "AssertionResultsAwsApiCallCloudFormationdescribeStacksc8d78da768d3dc12dcec6440ed81a645"
+      "data": "AssertionResultsAwsApiCallCloudFormationdescribeStackseb37d2631cd7a64db344d3003040b8b5"
     }
   ],
-  "/BatchFargateUpdatePropertiesTest/DefaultTest/DeployAssert/SingletonFunction76b3e830a873425f8453eddd85c86925/Role": [
+  "/BatchFargateComputeEnvironmentUpdatesTest/DefaultTest/DeployAssert/SingletonFunction76b3e830a873425f8453eddd85c86925/Role": [
     {
       "type": "aws:cdk:logicalId",
       "data": "SingletonFunction76b3e830a873425f8453eddd85c86925Role918961BB"
     }
   ],
-  "/BatchFargateUpdatePropertiesTest/DefaultTest/DeployAssert/SingletonFunction76b3e830a873425f8453eddd85c86925/Handler": [
+  "/BatchFargateComputeEnvironmentUpdatesTest/DefaultTest/DeployAssert/SingletonFunction76b3e830a873425f8453eddd85c86925/Handler": [
     {
       "type": "aws:cdk:logicalId",
       "data": "SingletonFunction76b3e830a873425f8453eddd85c86925Handler81461ECE"
     }
   ],
-  "/BatchFargateUpdatePropertiesTest/DefaultTest/DeployAssert/SingletonFunction5c1898e096fb4e3e95d5f6c67f3ce41a/Role": [
+  "/BatchFargateComputeEnvironmentUpdatesTest/DefaultTest/DeployAssert/SingletonFunction5c1898e096fb4e3e95d5f6c67f3ce41a/Role": [
     {
       "type": "aws:cdk:logicalId",
       "data": "SingletonFunction5c1898e096fb4e3e95d5f6c67f3ce41aRoleB84BD8CE"
     }
   ],
-  "/BatchFargateUpdatePropertiesTest/DefaultTest/DeployAssert/SingletonFunction5c1898e096fb4e3e95d5f6c67f3ce41a/Handler": [
+  "/BatchFargateComputeEnvironmentUpdatesTest/DefaultTest/DeployAssert/SingletonFunction5c1898e096fb4e3e95d5f6c67f3ce41a/Handler": [
     {
       "type": "aws:cdk:logicalId",
       "data": "SingletonFunction5c1898e096fb4e3e95d5f6c67f3ce41aHandlerADF3E6EA"
     }
   ],
-  "/BatchFargateUpdatePropertiesTest/DefaultTest/DeployAssert/AwsApiCallBatchdescribeComputeEnvironments6bd031c06a3aabba32b9c43e91881ad7/Default": [
+  "/BatchFargateComputeEnvironmentUpdatesTest/DefaultTest/DeployAssert/AwsApiCallBatchdescribeComputeEnvironments6bd031c06a3aabba32b9c43e91881ad7/Default": [
     {
       "type": "aws:cdk:analytics:construct",
       "data": "*"
@@ -119,52 +119,52 @@
       "data": "*"
     }
   ],
-  "/BatchFargateUpdatePropertiesTest/DefaultTest/DeployAssert/AwsApiCallBatchdescribeComputeEnvironments6bd031c06a3aabba32b9c43e91881ad7/AssertionResults": [
+  "/BatchFargateComputeEnvironmentUpdatesTest/DefaultTest/DeployAssert/AwsApiCallBatchdescribeComputeEnvironments6bd031c06a3aabba32b9c43e91881ad7/AssertionResults": [
     {
       "type": "aws:cdk:logicalId",
       "data": "AssertionResultsAwsApiCallBatchdescribeComputeEnvironments6bd031c06a3aabba32b9c43e91881ad7"
     }
   ],
-  "/BatchFargateUpdatePropertiesTest/DefaultTest/DeployAssert/AwsApiCallCloudFormationupdateStack70d143e3dacd63e2f235e5bbbe9a7065/Default/Default": [
+  "/BatchFargateComputeEnvironmentUpdatesTest/DefaultTest/DeployAssert/AwsApiCallCloudFormationupdateStackec46010c2af73931fdf91ac6ba8d2333/Default/Default": [
     {
       "type": "aws:cdk:logicalId",
-      "data": "AwsApiCallCloudFormationupdateStack70d143e3dacd63e2f235e5bbbe9a7065"
+      "data": "AwsApiCallCloudFormationupdateStackec46010c2af73931fdf91ac6ba8d2333"
     }
   ],
-  "/BatchFargateUpdatePropertiesTest/DefaultTest/DeployAssert/AwsApiCallCloudFormationdescribeStacksc8d78da768d3dc12dcec6440ed81a645/Default/Default": [
+  "/BatchFargateComputeEnvironmentUpdatesTest/DefaultTest/DeployAssert/AwsApiCallCloudFormationdescribeStackseb37d2631cd7a64db344d3003040b8b5/Default/Default": [
     {
       "type": "aws:cdk:logicalId",
-      "data": "AwsApiCallCloudFormationdescribeStacksc8d78da768d3dc12dcec6440ed81a645"
+      "data": "AwsApiCallCloudFormationdescribeStackseb37d2631cd7a64db344d3003040b8b5"
     }
   ],
-  "/BatchFargateUpdatePropertiesTest/DefaultTest/DeployAssert/AwsApiCallCloudFormationdescribeStacksc8d78da768d3dc12dcec6440ed81a645/WaitFor/Role": [
+  "/BatchFargateComputeEnvironmentUpdatesTest/DefaultTest/DeployAssert/AwsApiCallCloudFormationdescribeStackseb37d2631cd7a64db344d3003040b8b5/WaitFor/Role": [
     {
       "type": "aws:cdk:logicalId",
-      "data": "AwsApiCallCloudFormationdescribeStacksc8d78da768d3dc12dcec6440ed81a645WaitForRoleF9C23892"
+      "data": "AwsApiCallCloudFormationdescribeStackseb37d2631cd7a64db344d3003040b8b5WaitForRole5857EEAA"
     }
   ],
-  "/BatchFargateUpdatePropertiesTest/DefaultTest/DeployAssert/AwsApiCallCloudFormationdescribeStacksc8d78da768d3dc12dcec6440ed81a645/WaitFor/Resource": [
+  "/BatchFargateComputeEnvironmentUpdatesTest/DefaultTest/DeployAssert/AwsApiCallCloudFormationdescribeStackseb37d2631cd7a64db344d3003040b8b5/WaitFor/Resource": [
     {
       "type": "aws:cdk:logicalId",
-      "data": "AwsApiCallCloudFormationdescribeStacksc8d78da768d3dc12dcec6440ed81a645WaitForEA8E8F64"
+      "data": "AwsApiCallCloudFormationdescribeStackseb37d2631cd7a64db344d3003040b8b5WaitFor34CD0A0C"
     }
   ],
-  "/BatchFargateUpdatePropertiesTest/DefaultTest/DeployAssert/AwsApiCallBatchdescribeComputeEnvironments6bd031c06a3aabba32b9c43e91881ad7/Default/Default": [
+  "/BatchFargateComputeEnvironmentUpdatesTest/DefaultTest/DeployAssert/AwsApiCallBatchdescribeComputeEnvironments6bd031c06a3aabba32b9c43e91881ad7/Default/Default": [
     {
       "type": "aws:cdk:logicalId",
       "data": "AwsApiCallBatchdescribeComputeEnvironments6bd031c06a3aabba32b9c43e91881ad7"
     }
   ],
-  "/BatchFargateUpdatePropertiesTest/DefaultTest/DeployAssert/AwsApiCallCloudFormationdescribeStacksc8d78da768d3dc12dcec6440ed81a645/WaitFor/IsCompleteProvider/Invoke": [
+  "/BatchFargateComputeEnvironmentUpdatesTest/DefaultTest/DeployAssert/AwsApiCallCloudFormationdescribeStackseb37d2631cd7a64db344d3003040b8b5/WaitFor/IsCompleteProvider/Invoke": [
     {
       "type": "aws:cdk:logicalId",
-      "data": "AwsApiCallCloudFormationdescribeStacksc8d78da768d3dc12dcec6440ed81a645WaitForIsCompleteProviderInvoke4C7B4192"
+      "data": "AwsApiCallCloudFormationdescribeStackseb37d2631cd7a64db344d3003040b8b5WaitForIsCompleteProviderInvokeE71194B2"
     }
   ],
-  "/BatchFargateUpdatePropertiesTest/DefaultTest/DeployAssert/AwsApiCallCloudFormationdescribeStacksc8d78da768d3dc12dcec6440ed81a645/WaitFor/TimeoutProvider/Invoke": [
+  "/BatchFargateComputeEnvironmentUpdatesTest/DefaultTest/DeployAssert/AwsApiCallCloudFormationdescribeStackseb37d2631cd7a64db344d3003040b8b5/WaitFor/TimeoutProvider/Invoke": [
     {
       "type": "aws:cdk:logicalId",
-      "data": "AwsApiCallCloudFormationdescribeStacksc8d78da768d3dc12dcec6440ed81a645WaitForTimeoutProviderInvoke28A843C7"
+      "data": "AwsApiCallCloudFormationdescribeStackseb37d2631cd7a64db344d3003040b8b5WaitForTimeoutProviderInvoke6797988B"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "/batch-fargate-update-properties": [
+  "/batch-fargate-compute-environment-updates": [
     {
       "type": "aws:cdk:acknowledged-rules",
       "data": {
@@ -10,16 +10,16 @@
         "    at Stack._silenceLiteralAzWarning (/home/user/aws-cdk/packages/aws-cdk-lib/core/lib/stack.js:1438:49)",
         "    at get availabilityZones (/home/user/aws-cdk/packages/aws-cdk-lib/core/lib/stack.js:831:18)",
         "    at new Vpc (/home/user/aws-cdk/packages/aws-cdk-lib/aws-ec2/lib/vpc.js:783:48)",
-        "    at <anonymous> (/home/user/aws-cdk/packages/@aws-cdk-testing/framework-integ/test/aws-batch/test/integ.fargate-compute-environment-update-properties.js:52:13)",
+        "    at <anonymous> (/home/user/aws-cdk/packages/@aws-cdk-testing/framework-integ/test/aws-batch/test/integ.fargate-compute-environment-updates.js:52:13)",
         "    ...node internals..."
       ]
     },
     {
       "type": "aws:cdk:templateFile",
-      "data": "batch-fargate-update-properties.template.json"
+      "data": "batch-fargate-compute-environment-updates.template.json"
     }
   ],
-  "/batch-fargate-update-properties/Vpc": [
+  "/batch-fargate-compute-environment-updates/Vpc": [
     {
       "type": "aws:cdk:analytics:construct",
       "data": {
@@ -28,13 +28,13 @@
       }
     }
   ],
-  "/batch-fargate-update-properties/MaxvCpus": [
+  "/batch-fargate-compute-environment-updates/MaxvCpus": [
     {
       "type": "aws:cdk:logicalId",
       "data": "MaxvCpus"
     }
   ],
-  "/batch-fargate-update-properties/DefaultProps": [
+  "/batch-fargate-compute-environment-updates/DefaultProps": [
     {
       "type": "aws:cdk:analytics:construct",
       "data": {
@@ -46,7 +46,7 @@
       }
     }
   ],
-  "/batch-fargate-update-properties/IgnoredProps": [
+  "/batch-fargate-compute-environment-updates/IgnoredProps": [
     {
       "type": "aws:cdk:analytics:construct",
       "data": {
@@ -63,14 +63,14 @@
     },
     {
       "type": "aws:cdk:warning",
-      "data": "The following properties are not supported by Fargate compute environments and are ignored: replaceComputeEnvironment: false, terminateOnUpdate, updateTimeout, updateToLatestImageVersion. Remove them from the 'FargateComputeEnvironment'. [ack: @aws-cdk/aws-batch:fargateUpdatePropertiesIgnored]",
+      "data": "The following properties do not apply to Fargate compute environments and are ignored: replaceComputeEnvironment: false, terminateOnUpdate, updateTimeout, updateToLatestImageVersion. Remove them from the 'FargateComputeEnvironment'. [ack: @aws-cdk/aws-batch:fargateComputeEnvironmentPropertiesIgnored]",
       "trace": [
         "Annotations.addMessage (/home/user/aws-cdk/packages/aws-cdk-lib/core/lib/annotations.js:279:29)",
         "Annotations.addWarningV2 (/home/user/aws-cdk/packages/aws-cdk-lib/core/lib/annotations.js:145:18)",
-        "PropertyInjectable.warnAboutIgnoredProperties (/home/user/aws-cdk/packages/aws-cdk-lib/aws-batch/lib/managed-compute-environment.js:683:47)",
+        "PropertyInjectable.warnAboutIgnoredProperties (/home/user/aws-cdk/packages/aws-cdk-lib/aws-batch/lib/managed-compute-environment.js:702:47)",
         "new FargateComputeEnvironment (/home/user/aws-cdk/packages/aws-cdk-lib/aws-batch/lib/managed-compute-environment.js:655:22)",
         "new FargateComputeEnvironment (/home/user/aws-cdk/packages/aws-cdk-lib/core/lib/prop-injectable.js:32:13)",
-        "Object.<anonymous> (/home/user/aws-cdk/packages/@aws-cdk-testing/framework-integ/test/aws-batch/test/integ.fargate-compute-environment-update-properties.js:60:22)",
+        "Object.<anonymous> (/home/user/aws-cdk/packages/@aws-cdk-testing/framework-integ/test/aws-batch/test/integ.fargate-compute-environment-updates.js:61:22)",
         "Module._compile (node:internal/modules/cjs/loader:1781:14)",
         "Object..js (node:internal/modules/cjs/loader:1913:10)",
         "Module.load (node:internal/modules/cjs/loader:1505:32)",
@@ -81,13 +81,13 @@
       ]
     }
   ],
-  "/batch-fargate-update-properties/Vpc/Resource": [
+  "/batch-fargate-compute-environment-updates/Vpc/Resource": [
     {
       "type": "aws:cdk:logicalId",
       "data": "Vpc8378EB38"
     }
   ],
-  "/batch-fargate-update-properties/Vpc/PublicSubnet1": [
+  "/batch-fargate-compute-environment-updates/Vpc/PublicSubnet1": [
     {
       "type": "aws:cdk:analytics:construct",
       "data": {
@@ -115,7 +115,7 @@
       "data": {}
     }
   ],
-  "/batch-fargate-update-properties/Vpc/PublicSubnet2": [
+  "/batch-fargate-compute-environment-updates/Vpc/PublicSubnet2": [
     {
       "type": "aws:cdk:analytics:construct",
       "data": {
@@ -143,7 +143,7 @@
       "data": {}
     }
   ],
-  "/batch-fargate-update-properties/Vpc/IsolatedSubnet1": [
+  "/batch-fargate-compute-environment-updates/Vpc/IsolatedSubnet1": [
     {
       "type": "aws:cdk:analytics:construct",
       "data": {
@@ -167,7 +167,7 @@
       }
     }
   ],
-  "/batch-fargate-update-properties/Vpc/IsolatedSubnet2": [
+  "/batch-fargate-compute-environment-updates/Vpc/IsolatedSubnet2": [
     {
       "type": "aws:cdk:analytics:construct",
       "data": {
@@ -191,19 +191,19 @@
       }
     }
   ],
-  "/batch-fargate-update-properties/Vpc/IGW": [
+  "/batch-fargate-compute-environment-updates/Vpc/IGW": [
     {
       "type": "aws:cdk:logicalId",
       "data": "VpcIGWD7BA715C"
     }
   ],
-  "/batch-fargate-update-properties/Vpc/VPCGW": [
+  "/batch-fargate-compute-environment-updates/Vpc/VPCGW": [
     {
       "type": "aws:cdk:logicalId",
       "data": "VpcVPCGWBF912B6E"
     }
   ],
-  "/batch-fargate-update-properties/DefaultProps/SecurityGroup": [
+  "/batch-fargate-compute-environment-updates/DefaultProps/SecurityGroup": [
     {
       "type": "aws:cdk:analytics:construct",
       "data": {
@@ -211,13 +211,13 @@
       }
     }
   ],
-  "/batch-fargate-update-properties/DefaultProps/Resource": [
+  "/batch-fargate-compute-environment-updates/DefaultProps/Resource": [
     {
       "type": "aws:cdk:logicalId",
       "data": "DefaultProps2969938A"
     }
   ],
-  "/batch-fargate-update-properties/IgnoredProps/SecurityGroup": [
+  "/batch-fargate-compute-environment-updates/IgnoredProps/SecurityGroup": [
     {
       "type": "aws:cdk:analytics:construct",
       "data": {
@@ -225,115 +225,115 @@
       }
     }
   ],
-  "/batch-fargate-update-properties/IgnoredProps/Resource": [
+  "/batch-fargate-compute-environment-updates/IgnoredProps/Resource": [
     {
       "type": "aws:cdk:logicalId",
       "data": "IgnoredPropsFD2925C0"
     }
   ],
-  "/batch-fargate-update-properties/Exports/Output{\"Fn::GetAtt\":[\"DefaultProps2969938A\",\"ComputeEnvironmentArn\"]}": [
+  "/batch-fargate-compute-environment-updates/Exports/Output{\"Fn::GetAtt\":[\"DefaultProps2969938A\",\"ComputeEnvironmentArn\"]}": [
     {
       "type": "aws:cdk:logicalId",
       "data": "ExportsOutputFnGetAttDefaultProps2969938AComputeEnvironmentArn0F3328EC"
     }
   ],
-  "/batch-fargate-update-properties/Exports/Output{\"Fn::GetAtt\":[\"IgnoredPropsFD2925C0\",\"ComputeEnvironmentArn\"]}": [
+  "/batch-fargate-compute-environment-updates/Exports/Output{\"Fn::GetAtt\":[\"IgnoredPropsFD2925C0\",\"ComputeEnvironmentArn\"]}": [
     {
       "type": "aws:cdk:logicalId",
       "data": "ExportsOutputFnGetAttIgnoredPropsFD2925C0ComputeEnvironmentArnBDC5C64C"
     }
   ],
-  "/batch-fargate-update-properties/Vpc/PublicSubnet1/Subnet": [
+  "/batch-fargate-compute-environment-updates/Vpc/PublicSubnet1/Subnet": [
     {
       "type": "aws:cdk:logicalId",
       "data": "VpcPublicSubnet1Subnet5C2D37C4"
     }
   ],
-  "/batch-fargate-update-properties/Vpc/PublicSubnet1/RouteTable": [
+  "/batch-fargate-compute-environment-updates/Vpc/PublicSubnet1/RouteTable": [
     {
       "type": "aws:cdk:logicalId",
       "data": "VpcPublicSubnet1RouteTable6C95E38E"
     }
   ],
-  "/batch-fargate-update-properties/Vpc/PublicSubnet1/RouteTableAssociation": [
+  "/batch-fargate-compute-environment-updates/Vpc/PublicSubnet1/RouteTableAssociation": [
     {
       "type": "aws:cdk:logicalId",
       "data": "VpcPublicSubnet1RouteTableAssociation97140677"
     }
   ],
-  "/batch-fargate-update-properties/Vpc/PublicSubnet1/DefaultRoute": [
+  "/batch-fargate-compute-environment-updates/Vpc/PublicSubnet1/DefaultRoute": [
     {
       "type": "aws:cdk:logicalId",
       "data": "VpcPublicSubnet1DefaultRoute3DA9E72A"
     }
   ],
-  "/batch-fargate-update-properties/Vpc/PublicSubnet2/Subnet": [
+  "/batch-fargate-compute-environment-updates/Vpc/PublicSubnet2/Subnet": [
     {
       "type": "aws:cdk:logicalId",
       "data": "VpcPublicSubnet2Subnet691E08A3"
     }
   ],
-  "/batch-fargate-update-properties/Vpc/PublicSubnet2/RouteTable": [
+  "/batch-fargate-compute-environment-updates/Vpc/PublicSubnet2/RouteTable": [
     {
       "type": "aws:cdk:logicalId",
       "data": "VpcPublicSubnet2RouteTable94F7E489"
     }
   ],
-  "/batch-fargate-update-properties/Vpc/PublicSubnet2/RouteTableAssociation": [
+  "/batch-fargate-compute-environment-updates/Vpc/PublicSubnet2/RouteTableAssociation": [
     {
       "type": "aws:cdk:logicalId",
       "data": "VpcPublicSubnet2RouteTableAssociationDD5762D8"
     }
   ],
-  "/batch-fargate-update-properties/Vpc/PublicSubnet2/DefaultRoute": [
+  "/batch-fargate-compute-environment-updates/Vpc/PublicSubnet2/DefaultRoute": [
     {
       "type": "aws:cdk:logicalId",
       "data": "VpcPublicSubnet2DefaultRoute97F91067"
     }
   ],
-  "/batch-fargate-update-properties/Vpc/IsolatedSubnet1/Subnet": [
+  "/batch-fargate-compute-environment-updates/Vpc/IsolatedSubnet1/Subnet": [
     {
       "type": "aws:cdk:logicalId",
       "data": "VpcIsolatedSubnet1SubnetE48C5737"
     }
   ],
-  "/batch-fargate-update-properties/Vpc/IsolatedSubnet1/RouteTable": [
+  "/batch-fargate-compute-environment-updates/Vpc/IsolatedSubnet1/RouteTable": [
     {
       "type": "aws:cdk:logicalId",
       "data": "VpcIsolatedSubnet1RouteTable4771E3E5"
     }
   ],
-  "/batch-fargate-update-properties/Vpc/IsolatedSubnet1/RouteTableAssociation": [
+  "/batch-fargate-compute-environment-updates/Vpc/IsolatedSubnet1/RouteTableAssociation": [
     {
       "type": "aws:cdk:logicalId",
       "data": "VpcIsolatedSubnet1RouteTableAssociationD300FCBB"
     }
   ],
-  "/batch-fargate-update-properties/Vpc/IsolatedSubnet2/Subnet": [
+  "/batch-fargate-compute-environment-updates/Vpc/IsolatedSubnet2/Subnet": [
     {
       "type": "aws:cdk:logicalId",
       "data": "VpcIsolatedSubnet2Subnet16364B91"
     }
   ],
-  "/batch-fargate-update-properties/Vpc/IsolatedSubnet2/RouteTable": [
+  "/batch-fargate-compute-environment-updates/Vpc/IsolatedSubnet2/RouteTable": [
     {
       "type": "aws:cdk:logicalId",
       "data": "VpcIsolatedSubnet2RouteTable1D30AF7D"
     }
   ],
-  "/batch-fargate-update-properties/Vpc/IsolatedSubnet2/RouteTableAssociation": [
+  "/batch-fargate-compute-environment-updates/Vpc/IsolatedSubnet2/RouteTableAssociation": [
     {
       "type": "aws:cdk:logicalId",
       "data": "VpcIsolatedSubnet2RouteTableAssociationF7B18CCA"
     }
   ],
-  "/batch-fargate-update-properties/DefaultProps/SecurityGroup/Resource": [
+  "/batch-fargate-compute-environment-updates/DefaultProps/SecurityGroup/Resource": [
     {
       "type": "aws:cdk:logicalId",
       "data": "DefaultPropsSecurityGroup64ECFC05"
     }
   ],
-  "/batch-fargate-update-properties/IgnoredProps/SecurityGroup/Resource": [
+  "/batch-fargate-compute-environment-updates/IgnoredProps/SecurityGroup/Resource": [
     {
       "type": "aws:cdk:logicalId",
       "data": "IgnoredPropsSecurityGroupC57235B0"

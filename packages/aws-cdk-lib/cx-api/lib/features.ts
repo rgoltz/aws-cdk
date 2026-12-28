@@ -166,7 +166,7 @@ export const STEPFUNCTIONS_TASKS_EVALUATE_EXPRESSION_DEDICATED_FUNCTION = '@aws-
 export const IAM_IMPORTED_USER_AND_GROUP_STACK_SAFE_DEFAULT_POLICY_NAME = '@aws-cdk/aws-iam:importedUserAndGroupStackSafeDefaultPolicyName';
 export const STEPFUNCTIONS_TASKS_CALL_AWS_SERVICE_CROSS_REGION_DEDICATED_FUNCTION = '@aws-cdk/aws-stepfunctions-tasks:callAwsServiceCrossRegionDedicatedFunction';
 export const EVENTS_TARGETS_AWS_API_DEDICATED_FUNCTION = '@aws-cdk/aws-events-targets:awsApiDedicatedFunction';
-export const BATCH_FARGATE_OMIT_UNSUPPORTED_UPDATE_PROPERTIES = '@aws-cdk/aws-batch:fargateOmitUnsupportedUpdateProperties';
+export const BATCH_ENABLE_FARGATE_COMPUTE_ENVIRONMENT_UPDATES = '@aws-cdk/aws-batch:enableFargateComputeEnvironmentUpdates';
 
 export const FLAGS: Record<string, FlagInfo> = {
   //////////////////////////////////////////////////////////////////////
@@ -2117,29 +2117,29 @@ export const FLAGS: Record<string, FlagInfo> = {
   },
 
   //////////////////////////////////////////////////////////////////////
-  [BATCH_FARGATE_OMIT_UNSUPPORTED_UPDATE_PROPERTIES]: {
+  [BATCH_ENABLE_FARGATE_COMPUTE_ENVIRONMENT_UPDATES]: {
     type: FlagType.BugFix,
-    summary: 'Omit update properties that prevent Fargate Batch compute environments from being updated',
+    summary: 'Make updates of Fargate Batch compute environments work',
     detailsMd: `
-      AWS Batch rejects every update of a Fargate compute environment whose template contains
-      \`ReplaceComputeEnvironment: false\` or an \`UpdatePolicy\`, even if only \`MaxvCpus\` changes. The
-      deployment fails with \`The following parameters can't be updated for Fargate compute environment\`
-      and the stack ends in \`UPDATE_ROLLBACK_FAILED\`. \`UpdateToLatestImageVersion: true\` causes the
-      compute environment to be replaced on every update, although Fargate does not use AMIs.
+      When this flag is enabled, stack updates that change a \`FargateComputeEnvironment\`, for example its
+      \`maxvCpus\`, work. This is the recommended setting.
 
-      When this flag is enabled, \`FargateComputeEnvironment\` does not render these properties. Explicitly
-      configured values are ignored with a warning, except for \`replaceComputeEnvironment: true\`.
+      When this flag is disabled or not set, these updates fail by default with \`The following parameters can't be
+      updated for Fargate compute environment\`, and the stack can end in \`UPDATE_ROLLBACK_FAILED\`. The CDK emits a warning
+      for each affected compute environment.
 
-      When this flag is disabled, \`ReplaceComputeEnvironment\` is \`false\` by default and the other
-      properties are rendered as configured. A warning is emitted if AWS Batch would reject updates.
+      The updates fail because AWS Batch does not accept \`ReplaceComputeEnvironment: false\`, which the CDK sets by
+      default, or an \`UpdatePolicy\` for Fargate. With this flag, the CDK no longer writes these two properties and
+      \`UpdateToLatestImageVersion\`, which causes unnecessary replacements, to the template. If you set one of them
+      explicitly, it is ignored with a warning. \`replaceComputeEnvironment: true\` is still written to the template.
 
-      Enabling this flag on an existing stack updates its Fargate compute environments in place. If another
-      resource fails in the same deployment, the rollback restores the old properties and fails as well.
-      Deploy this change on its own.`,
+      Enabling this flag on an existing stack updates its Fargate compute environments in place. Deploy this
+      change on its own: if another resource fails in the same deployment, the rollback restores the old
+      properties and fails as well.`,
     introducedIn: { v2: 'V2NEXT' },
     recommendedValue: true,
     unconfiguredBehavesLike: { v2: false },
-    compatibilityWithOldBehaviorMd: 'Disable the feature flag to render the properties again. For a single compute environment, set them on the underlying `CfnComputeEnvironment` with an escape hatch.',
+    compatibilityWithOldBehaviorMd: 'Disable the feature flag to write the properties to the template again. For a single compute environment, set them on the underlying `CfnComputeEnvironment` with an escape hatch.',
   },
 };
 

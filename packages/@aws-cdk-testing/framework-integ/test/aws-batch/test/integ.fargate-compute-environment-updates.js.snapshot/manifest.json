@@ -1,28 +1,28 @@
 {
   "version": "56.0.0",
   "artifacts": {
-    "batch-fargate-update-properties.assets": {
+    "batch-fargate-compute-environment-updates.assets": {
       "type": "cdk:asset-manifest",
       "properties": {
-        "file": "batch-fargate-update-properties.assets.json",
+        "file": "batch-fargate-compute-environment-updates.assets.json",
         "requiresBootstrapStackVersion": 6,
         "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
       }
     },
-    "batch-fargate-update-properties": {
+    "batch-fargate-compute-environment-updates": {
       "type": "aws:cloudformation:stack",
       "environment": "aws://unknown-account/unknown-region",
       "properties": {
-        "templateFile": "batch-fargate-update-properties.template.json",
+        "templateFile": "batch-fargate-compute-environment-updates.template.json",
         "terminationProtection": false,
         "validateOnSynth": false,
         "assumeRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-deploy-role-${AWS::AccountId}-${AWS::Region}",
         "cloudFormationExecutionRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-cfn-exec-role-${AWS::AccountId}-${AWS::Region}",
-        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/3b76aaa5ac03dc4da9d3a864e0d6cbab3899c904846bc4bcf6d20f2ff22ba217.json",
+        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/00d9ab9a806e36fbac5e7ba4df406aa15f0473939636b613f38d8fc784db39d7.json",
         "requiresBootstrapStackVersion": 6,
         "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version",
         "additionalDependencies": [
-          "batch-fargate-update-properties.assets"
+          "batch-fargate-compute-environment-updates.assets"
         ],
         "lookupRole": {
           "arn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-lookup-role-${AWS::AccountId}-${AWS::Region}",
@@ -31,33 +31,33 @@
         }
       },
       "dependencies": [
-        "batch-fargate-update-properties.assets"
+        "batch-fargate-compute-environment-updates.assets"
       ],
-      "additionalMetadataFile": "batch-fargate-update-properties.metadata.json",
-      "displayName": "batch-fargate-update-properties"
+      "additionalMetadataFile": "batch-fargate-compute-environment-updates.metadata.json",
+      "displayName": "batch-fargate-compute-environment-updates"
     },
-    "BatchFargateUpdatePropertiesTestDefaultTestDeployAssertBFDF3F40.assets": {
+    "BatchFargateComputeEnvironmentUpdatesTestDefaultTestDeployAssert97E99EEE.assets": {
       "type": "cdk:asset-manifest",
       "properties": {
-        "file": "BatchFargateUpdatePropertiesTestDefaultTestDeployAssertBFDF3F40.assets.json",
+        "file": "BatchFargateComputeEnvironmentUpdatesTestDefaultTestDeployAssert97E99EEE.assets.json",
         "requiresBootstrapStackVersion": 6,
         "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
       }
     },
-    "BatchFargateUpdatePropertiesTestDefaultTestDeployAssertBFDF3F40": {
+    "BatchFargateComputeEnvironmentUpdatesTestDefaultTestDeployAssert97E99EEE": {
       "type": "aws:cloudformation:stack",
       "environment": "aws://unknown-account/unknown-region",
       "properties": {
-        "templateFile": "BatchFargateUpdatePropertiesTestDefaultTestDeployAssertBFDF3F40.template.json",
+        "templateFile": "BatchFargateComputeEnvironmentUpdatesTestDefaultTestDeployAssert97E99EEE.template.json",
         "terminationProtection": false,
         "validateOnSynth": false,
         "assumeRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-deploy-role-${AWS::AccountId}-${AWS::Region}",
         "cloudFormationExecutionRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-cfn-exec-role-${AWS::AccountId}-${AWS::Region}",
-        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/4ea42ffb2c90a1e64942e970d60c6c8319e55d6ea6161890dbe275d9d7243c31.json",
+        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/00e7bd3082bd58987679bd7a76953a46544a74be2cbc0282cf9535684ba3b1a2.json",
         "requiresBootstrapStackVersion": 6,
         "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version",
         "additionalDependencies": [
-          "BatchFargateUpdatePropertiesTestDefaultTestDeployAssertBFDF3F40.assets"
+          "BatchFargateComputeEnvironmentUpdatesTestDefaultTestDeployAssert97E99EEE.assets"
         ],
         "lookupRole": {
           "arn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-lookup-role-${AWS::AccountId}-${AWS::Region}",
@@ -66,11 +66,11 @@
         }
       },
       "dependencies": [
-        "batch-fargate-update-properties",
-        "BatchFargateUpdatePropertiesTestDefaultTestDeployAssertBFDF3F40.assets"
+        "batch-fargate-compute-environment-updates",
+        "BatchFargateComputeEnvironmentUpdatesTestDefaultTestDeployAssert97E99EEE.assets"
       ],
-      "additionalMetadataFile": "BatchFargateUpdatePropertiesTestDefaultTestDeployAssertBFDF3F40.metadata.json",
-      "displayName": "BatchFargateUpdatePropertiesTest/DefaultTest/DeployAssert"
+      "additionalMetadataFile": "BatchFargateComputeEnvironmentUpdatesTestDefaultTestDeployAssert97E99EEE.metadata.json",
+      "displayName": "BatchFargateComputeEnvironmentUpdatesTest/DefaultTest/DeployAssert"
     },
     "Tree": {
       "type": "cdk:tree",
@@ -655,10 +655,10 @@
               "v2": true
             }
           },
-          "@aws-cdk/aws-batch:fargateOmitUnsupportedUpdateProperties": {
+          "@aws-cdk/aws-batch:enableFargateComputeEnvironmentUpdates": {
             "userValue": true,
             "recommendedValue": true,
-            "explanation": "Omit update properties that prevent Fargate Batch compute environments from being updated"
+            "explanation": "Make updates of Fargate Batch compute environments work"
           }
         }
       }

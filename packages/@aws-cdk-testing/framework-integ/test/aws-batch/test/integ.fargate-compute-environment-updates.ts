@@ -9,10 +9,10 @@ const UPDATED_MAX_VCPUS = 16;
 
 const app = new App({
   postCliContext: {
-    [cxapi.BATCH_FARGATE_OMIT_UNSUPPORTED_UPDATE_PROPERTIES]: true,
+    [cxapi.BATCH_ENABLE_FARGATE_COMPUTE_ENVIRONMENT_UPDATES]: true,
   },
 });
-const stack = new Stack(app, 'batch-fargate-update-properties', {
+const stack = new Stack(app, 'batch-fargate-compute-environment-updates', {
   // Keeps the bootstrap version parameter out of the template, so that the stack update below only has one parameter
   synthesizer: new DefaultStackSynthesizer({ generateBootstrapVersionRule: false }),
 });
@@ -26,6 +26,7 @@ const defaultProps = new FargateComputeEnvironment(stack, 'DefaultProps', {
   maxvCpus: maxvCpus.valueAsNumber,
 });
 
+// All of these properties would make the update fail or replace the compute environment, if they were in the template
 const ignoredProps = new FargateComputeEnvironment(stack, 'IgnoredProps', {
   vpc,
   vpcSubnets,
@@ -36,13 +37,13 @@ const ignoredProps = new FargateComputeEnvironment(stack, 'IgnoredProps', {
   updateToLatestImageVersion: true,
 });
 
-const test = new IntegTest(app, 'BatchFargateUpdatePropertiesTest', {
+const test = new IntegTest(app, 'BatchFargateComputeEnvironmentUpdatesTest', {
   testCases: [stack],
   // The assertions update the stack themselves
   stackUpdateWorkflow: false,
 });
 
-// Batch only rejects updates, not the creation, so change a property of the deployed compute environments
+// Creating a compute environment always works, only updates can fail, so change a property of the deployed ones
 const update = test.assertions.awsApiCall('CloudFormation', 'updateStack', {
   StackName: stack.stackName,
   UsePreviousTemplate: true,

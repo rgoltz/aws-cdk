@@ -139,8 +139,8 @@ export interface ManagedComputeEnvironmentProps extends ComputeEnvironmentProps 
    * @see https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-batch-computeenvironment.html#cfn-batch-computeenvironment-replacecomputeenvironment
    * @see https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-continueupdaterollback.html
    *
-   * @default - `false`, or not set for a `FargateComputeEnvironment` if the
-   * `@aws-cdk/aws-batch:fargateOmitUnsupportedUpdateProperties` feature flag is enabled
+   * @default - `false`. For a `FargateComputeEnvironment` with the `@aws-cdk/aws-batch:enableFargateComputeEnvironmentUpdates`
+   * feature flag enabled, the property is not set
    */
   readonly replaceComputeEnvironment?: boolean;
 
@@ -159,8 +159,8 @@ export interface ManagedComputeEnvironmentProps extends ComputeEnvironmentProps 
    * when an infrastructure update is triggered, any running jobs
    * will be allowed to run until `updateTimeout` has expired.
    *
-   * Not applicable to a `FargateComputeEnvironment`. Setting it prevents updates of the Compute Environment, unless
-   * the `@aws-cdk/aws-batch:fargateOmitUnsupportedUpdateProperties` feature flag is enabled, which ignores it.
+   * Not applicable to a `FargateComputeEnvironment`: updates of the Compute Environment fail if this property is set.
+   * With the `@aws-cdk/aws-batch:enableFargateComputeEnvironmentUpdates` feature flag enabled, the property is ignored.
    *
    * @see https://docs.aws.amazon.com/batch/latest/userguide/updating-compute-environments.html
    *
@@ -173,8 +173,8 @@ export interface ManagedComputeEnvironmentProps extends ComputeEnvironmentProps 
    * occurs. If this is enabled, any terminated jobs may be retried, depending on the job's
    * retry policy.
    *
-   * Not applicable to a `FargateComputeEnvironment`. Setting it prevents updates of the Compute Environment, unless
-   * the `@aws-cdk/aws-batch:fargateOmitUnsupportedUpdateProperties` feature flag is enabled, which ignores it.
+   * Not applicable to a `FargateComputeEnvironment`: updates of the Compute Environment fail if this property is set.
+   * With the `@aws-cdk/aws-batch:enableFargateComputeEnvironmentUpdates` feature flag enabled, the property is ignored.
    *
    * @see https://docs.aws.amazon.com/batch/latest/userguide/updating-compute-environments.html
    *
@@ -207,8 +207,8 @@ export interface ManagedComputeEnvironmentProps extends ComputeEnvironmentProps 
    *
    * If you specify a specific AMI, this property will be ignored.
    *
-   * Not applicable to a `FargateComputeEnvironment`. It is ignored there if the
-   * `@aws-cdk/aws-batch:fargateOmitUnsupportedUpdateProperties` feature flag is enabled.
+   * Not applicable to a `FargateComputeEnvironment`: updates can replace the Compute Environment if this property is `true`.
+   * With the `@aws-cdk/aws-batch:enableFargateComputeEnvironmentUpdates` feature flag enabled, the property is ignored.
    *
    * Note: the CDK will never set this value by default, `false` will set by CFN.
    * This is to avoid a deployment failure that occurs when this value is set.
@@ -1296,8 +1296,8 @@ export class FargateComputeEnvironment extends ManagedComputeEnvironmentBase imp
     // Enhanced CDK Analytics Telemetry
     addConstructMetadata(this, props);
 
-    const omitUnsupportedProperties = FeatureFlags.of(this).isEnabled(cxapi.BATCH_FARGATE_OMIT_UNSUPPORTED_UPDATE_PROPERTIES);
-    if (omitUnsupportedProperties) {
+    const isUpdateSupportEnabled = FeatureFlags.of(this).isEnabled(cxapi.BATCH_ENABLE_FARGATE_COMPUTE_ENVIRONMENT_UPDATES);
+    if (isUpdateSupportEnabled) {
       this.warnAboutIgnoredProperties(props);
     } else {
       this.warnAboutFailingUpdates(props);
@@ -1311,11 +1311,11 @@ export class FargateComputeEnvironment extends ManagedComputeEnvironmentBase imp
       computeResources: {
         ...baseProperties.computeResources as CfnComputeEnvironment.ComputeResourcesProperty,
         type: this.spot ? 'FARGATE_SPOT' : 'FARGATE',
-        ...(omitUnsupportedProperties ? { updateToLatestImageVersion: undefined } : {}),
+        ...(isUpdateSupportEnabled ? { updateToLatestImageVersion: undefined } : {}),
       },
-      // Batch rejects every update of a Fargate compute environment if one of these is sent,
+      // Batch rejects every update of a Fargate compute environment if the template contains one of these properties,
       // see https://github.com/aws/aws-cdk/issues/27054
-      ...(omitUnsupportedProperties ? {
+      ...(isUpdateSupportEnabled ? {
         replaceComputeEnvironment: this.replaceComputeEnvironment || undefined,
         updatePolicy: undefined,
       } : {}),
@@ -1336,10 +1336,10 @@ export class FargateComputeEnvironment extends ManagedComputeEnvironmentBase imp
       ...(updatePolicyProperties.length > 0 ? [`remove ${updatePolicyProperties.map((name) => `'${name}'`).join(' and ')}`] : []),
     ];
     Annotations.of(this).addWarningV2(
-      '@aws-cdk/aws-batch:fargateUpdatesFail',
-      'AWS Batch will reject every update of this Fargate compute environment, because its template contains properties that are not supported for Fargate. ' +
-      `Enable the '${cxapi.BATCH_FARGATE_OMIT_UNSUPPORTED_UPDATE_PROPERTIES}' feature flag, or ${alternatives.join(' and ')}. ` +
-      'For an existing stack, deploy this change on its own, because its rollback fails if another resource fails in the same deployment.',
+      '@aws-cdk/aws-batch:fargateComputeEnvironmentUpdatesFail',
+      'Updates of this Fargate compute environment will fail, because its template contains properties that AWS Batch does not accept for Fargate. ' +
+      `To make updates work, enable the '${cxapi.BATCH_ENABLE_FARGATE_COMPUTE_ENVIRONMENT_UPDATES}' feature flag, or ${alternatives.join(' and ')}. ` +
+      'In an existing stack, deploy this change on its own: if another resource fails in the same deployment, the rollback fails as well.',
     );
   }
 
@@ -1352,8 +1352,8 @@ export class FargateComputeEnvironment extends ManagedComputeEnvironmentBase imp
     ];
     if (ignored.length > 0) {
       Annotations.of(this).addWarningV2(
-        '@aws-cdk/aws-batch:fargateUpdatePropertiesIgnored',
-        `The following properties are not supported by Fargate compute environments and are ignored: ${ignored.join(', ')}. Remove them from the 'FargateComputeEnvironment'.`,
+        '@aws-cdk/aws-batch:fargateComputeEnvironmentPropertiesIgnored',
+        `The following properties do not apply to Fargate compute environments and are ignored: ${ignored.join(', ')}. Remove them from the 'FargateComputeEnvironment'.`,
       );
     }
   }
