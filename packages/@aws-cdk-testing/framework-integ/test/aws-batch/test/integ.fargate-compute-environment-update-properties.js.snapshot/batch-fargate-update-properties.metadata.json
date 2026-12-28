@@ -6,11 +6,11 @@
         "CloudFormation-Validate::W3010": "Literal AZs in template are the result of accessing stack.availabilityZones, this is expected and safe"
       },
       "trace": [
-        "    at Validations.acknowledge (/home/user/aws-cdk/packages/aws-cdk-lib/core/lib/validation/validations.js:106:18)",
-        "    at Stack._silenceLiteralAzWarning (/home/user/aws-cdk/packages/aws-cdk-lib/core/lib/stack.js:1305:47)",
-        "    at get availabilityZones (/home/user/aws-cdk/packages/aws-cdk-lib/core/lib/stack.js:725:18)",
-        "    at new Vpc (/home/user/aws-cdk/packages/aws-cdk-lib/aws-ec2/lib/vpc.js:732:48)",
-        "    at <anonymous> (/home/user/aws-cdk/packages/@aws-cdk-testing/framework-integ/test/aws-batch/test/integ.fargate-compute-environment-update-properties.js:47:13)",
+        "    at Validations.acknowledge (/home/user/aws-cdk/packages/aws-cdk-lib/core/lib/validation/validations.js:136:18)",
+        "    at Stack._silenceLiteralAzWarning (/home/user/aws-cdk/packages/aws-cdk-lib/core/lib/stack.js:1438:49)",
+        "    at get availabilityZones (/home/user/aws-cdk/packages/aws-cdk-lib/core/lib/stack.js:831:18)",
+        "    at new Vpc (/home/user/aws-cdk/packages/aws-cdk-lib/aws-ec2/lib/vpc.js:783:48)",
+        "    at <anonymous> (/home/user/aws-cdk/packages/@aws-cdk-testing/framework-integ/test/aws-batch/test/integ.fargate-compute-environment-update-properties.js:52:13)",
         "    ...node internals..."
       ]
     },
@@ -22,30 +22,55 @@
   "/batch-fargate-update-properties/Vpc": [
     {
       "type": "aws:cdk:analytics:construct",
-      "data": "*"
+      "data": {
+        "natGateways": "*",
+        "restrictDefaultSecurityGroup": false
+      }
+    }
+  ],
+  "/batch-fargate-update-properties/MaxvCpus": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "MaxvCpus"
     }
   ],
   "/batch-fargate-update-properties/DefaultProps": [
     {
       "type": "aws:cdk:analytics:construct",
-      "data": "*"
+      "data": {
+        "vpc": "*",
+        "vpcSubnets": {
+          "subnetType": "Public"
+        },
+        "maxvCpus": "*"
+      }
     }
   ],
   "/batch-fargate-update-properties/IgnoredProps": [
     {
       "type": "aws:cdk:analytics:construct",
-      "data": "*"
+      "data": {
+        "vpc": "*",
+        "vpcSubnets": {
+          "subnetType": "Public"
+        },
+        "maxvCpus": "*",
+        "replaceComputeEnvironment": false,
+        "terminateOnUpdate": true,
+        "updateTimeout": "*",
+        "updateToLatestImageVersion": true
+      }
     },
     {
       "type": "aws:cdk:warning",
       "data": "The following properties are not supported by Fargate compute environments and are ignored: replaceComputeEnvironment: false, terminateOnUpdate, updateTimeout, updateToLatestImageVersion. Remove them from the 'FargateComputeEnvironment'. [ack: @aws-cdk/aws-batch:fargateUpdatePropertiesIgnored]",
       "trace": [
-        "Annotations.addMessage (/home/user/aws-cdk/packages/aws-cdk-lib/core/lib/annotations.js:259:29)",
-        "Annotations.addWarningV2 (/home/user/aws-cdk/packages/aws-cdk-lib/core/lib/annotations.js:125:18)",
-        "PropertyInjectable.warnAboutIgnoredProperties (/home/user/aws-cdk/packages/aws-cdk-lib/aws-batch/lib/managed-compute-environment.js:626:45)",
-        "new FargateComputeEnvironment (/home/user/aws-cdk/packages/aws-cdk-lib/aws-batch/lib/managed-compute-environment.js:599:22)",
+        "Annotations.addMessage (/home/user/aws-cdk/packages/aws-cdk-lib/core/lib/annotations.js:279:29)",
+        "Annotations.addWarningV2 (/home/user/aws-cdk/packages/aws-cdk-lib/core/lib/annotations.js:145:18)",
+        "PropertyInjectable.warnAboutIgnoredProperties (/home/user/aws-cdk/packages/aws-cdk-lib/aws-batch/lib/managed-compute-environment.js:683:47)",
+        "new FargateComputeEnvironment (/home/user/aws-cdk/packages/aws-cdk-lib/aws-batch/lib/managed-compute-environment.js:655:22)",
         "new FargateComputeEnvironment (/home/user/aws-cdk/packages/aws-cdk-lib/core/lib/prop-injectable.js:32:13)",
-        "Object.<anonymous> (/home/user/aws-cdk/packages/@aws-cdk-testing/framework-integ/test/aws-batch/test/integ.fargate-compute-environment-update-properties.js:54:22)",
+        "Object.<anonymous> (/home/user/aws-cdk/packages/@aws-cdk-testing/framework-integ/test/aws-batch/test/integ.fargate-compute-environment-update-properties.js:60:22)",
         "Module._compile (node:internal/modules/cjs/loader:1781:14)",
         "Object..js (node:internal/modules/cjs/loader:1913:10)",
         "Module.load (node:internal/modules/cjs/loader:1505:32)",
@@ -54,18 +79,6 @@
         "Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)",
         "node:internal/main/run_main_module:36:49"
       ]
-    }
-  ],
-  "/batch-fargate-update-properties/BootstrapVersion": [
-    {
-      "type": "aws:cdk:logicalId",
-      "data": "BootstrapVersion"
-    }
-  ],
-  "/batch-fargate-update-properties/CheckBootstrapVersion": [
-    {
-      "type": "aws:cdk:logicalId",
-      "data": "CheckBootstrapVersion"
     }
   ],
   "/batch-fargate-update-properties/Vpc/Resource": [
@@ -77,49 +90,105 @@
   "/batch-fargate-update-properties/Vpc/PublicSubnet1": [
     {
       "type": "aws:cdk:analytics:construct",
-      "data": "*"
+      "data": {
+        "availabilityZone": "*",
+        "vpcId": "*",
+        "cidrBlock": "*",
+        "mapPublicIpOnLaunch": true,
+        "ipv6CidrBlock": "*",
+        "assignIpv6AddressOnCreation": "*"
+      }
     },
     {
       "type": "aws:cdk:analytics:construct",
-      "data": "*"
+      "data": {
+        "availabilityZone": "*",
+        "vpcId": "*",
+        "cidrBlock": "*",
+        "mapPublicIpOnLaunch": true,
+        "ipv6CidrBlock": "*",
+        "assignIpv6AddressOnCreation": "*"
+      }
     },
     {
       "type": "aws:cdk:analytics:method",
-      "data": "*"
+      "data": {}
     }
   ],
   "/batch-fargate-update-properties/Vpc/PublicSubnet2": [
     {
       "type": "aws:cdk:analytics:construct",
-      "data": "*"
+      "data": {
+        "availabilityZone": "*",
+        "vpcId": "*",
+        "cidrBlock": "*",
+        "mapPublicIpOnLaunch": true,
+        "ipv6CidrBlock": "*",
+        "assignIpv6AddressOnCreation": "*"
+      }
     },
     {
       "type": "aws:cdk:analytics:construct",
-      "data": "*"
+      "data": {
+        "availabilityZone": "*",
+        "vpcId": "*",
+        "cidrBlock": "*",
+        "mapPublicIpOnLaunch": true,
+        "ipv6CidrBlock": "*",
+        "assignIpv6AddressOnCreation": "*"
+      }
     },
     {
       "type": "aws:cdk:analytics:method",
-      "data": "*"
+      "data": {}
     }
   ],
   "/batch-fargate-update-properties/Vpc/IsolatedSubnet1": [
     {
       "type": "aws:cdk:analytics:construct",
-      "data": "*"
+      "data": {
+        "availabilityZone": "*",
+        "vpcId": "*",
+        "cidrBlock": "*",
+        "mapPublicIpOnLaunch": false,
+        "ipv6CidrBlock": "*",
+        "assignIpv6AddressOnCreation": "*"
+      }
     },
     {
       "type": "aws:cdk:analytics:construct",
-      "data": "*"
+      "data": {
+        "availabilityZone": "*",
+        "vpcId": "*",
+        "cidrBlock": "*",
+        "mapPublicIpOnLaunch": false,
+        "ipv6CidrBlock": "*",
+        "assignIpv6AddressOnCreation": "*"
+      }
     }
   ],
   "/batch-fargate-update-properties/Vpc/IsolatedSubnet2": [
     {
       "type": "aws:cdk:analytics:construct",
-      "data": "*"
+      "data": {
+        "availabilityZone": "*",
+        "vpcId": "*",
+        "cidrBlock": "*",
+        "mapPublicIpOnLaunch": false,
+        "ipv6CidrBlock": "*",
+        "assignIpv6AddressOnCreation": "*"
+      }
     },
     {
       "type": "aws:cdk:analytics:construct",
-      "data": "*"
+      "data": {
+        "availabilityZone": "*",
+        "vpcId": "*",
+        "cidrBlock": "*",
+        "mapPublicIpOnLaunch": false,
+        "ipv6CidrBlock": "*",
+        "assignIpv6AddressOnCreation": "*"
+      }
     }
   ],
   "/batch-fargate-update-properties/Vpc/IGW": [
@@ -137,7 +206,9 @@
   "/batch-fargate-update-properties/DefaultProps/SecurityGroup": [
     {
       "type": "aws:cdk:analytics:construct",
-      "data": "*"
+      "data": {
+        "vpc": "*"
+      }
     }
   ],
   "/batch-fargate-update-properties/DefaultProps/Resource": [
@@ -149,7 +220,9 @@
   "/batch-fargate-update-properties/IgnoredProps/SecurityGroup": [
     {
       "type": "aws:cdk:analytics:construct",
-      "data": "*"
+      "data": {
+        "vpc": "*"
+      }
     }
   ],
   "/batch-fargate-update-properties/IgnoredProps/Resource": [

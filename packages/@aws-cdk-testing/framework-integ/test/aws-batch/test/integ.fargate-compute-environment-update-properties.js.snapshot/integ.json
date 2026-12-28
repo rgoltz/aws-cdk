@@ -5,6 +5,7 @@
       "stacks": [
         "batch-fargate-update-properties"
       ],
+      "stackUpdateWorkflow": false,
       "assertionStack": "BatchFargateUpdatePropertiesTest/DefaultTest/DeployAssert",
       "assertionStackName": "BatchFargateUpdatePropertiesTestDefaultTestDeployAssertBFDF3F40"
     }

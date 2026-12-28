@@ -64,13 +64,15 @@ For stateful or otherwise non-interruption-tolerant workflows, omit `spot` or se
 #### Updating Fargate Compute Environments
 
 The properties `replaceComputeEnvironment`, `terminateOnUpdate`, `updateTimeout`, and `updateToLatestImageVersion`
-control infrastructure updates of EC2-based compute environments and are **not applicable** to a `FargateComputeEnvironment`.
-Batch rejects updates of a Fargate compute environment, such as a change of `maxvCpus`, if `replaceComputeEnvironment` is
-`false` or if `terminateOnUpdate` or `updateTimeout` are set.
+apply to EC2-based compute environments and are
+[not applicable to Fargate compute environments](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-batch-computeenvironment.html#cfn-batch-computeenvironment-replacecomputeenvironment).
+If `replaceComputeEnvironment` is `false`, or if `terminateOnUpdate` or `updateTimeout` are set, Batch
+[rejects every update](https://github.com/aws/aws-cdk/issues/27054) of a `FargateComputeEnvironment`, such as a change of `maxvCpus`.
+The CDK emits a warning during synthesis if this applies to one of your compute environments.
 
 Enable the `@aws-cdk/aws-batch:fargateOmitUnsupportedUpdateProperties` feature flag to keep these properties out of the template.
-New projects have it enabled by default. For an existing stack, deploy this change on its own: if another resource fails in the
-same deployment, the rollback of the compute environment fails as well.
+It is part of the recommended flags for new projects. In an existing project, deploy this change on its own: if another resource
+fails in the same deployment, the rollback of the compute environment fails as well.
 
 Without the feature flag, set `replaceComputeEnvironment` to `true` and leave the other three properties unset:
 
@@ -81,9 +83,6 @@ new batch.FargateComputeEnvironment(this, 'myFargateComputeEnv', {
   replaceComputeEnvironment: true,
 });
 ```
-
-Batch still updates most properties in place. Only changes that need a new compute environment, such as switching `spot`, replace it.
-See the [AWS Batch User Guide](https://docs.aws.amazon.com/batch/latest/userguide/updating-compute-environments.html) for details.
 
 #### Choosing Your Instance Types
 

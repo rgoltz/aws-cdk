@@ -12151,7 +12151,7 @@ var init_features = __esm({
         introducedIn: { v2: "V2NEXT" },
         recommendedValue: true,
         unconfiguredBehavesLike: { v2: false },
-        compatibilityWithOldBehaviorMd: "Set `replaceComputeEnvironment: true` and do not set `terminateOnUpdate`, `updateTimeout` or `updateToLatestImageVersion` on a `FargateComputeEnvironment` to make it updatable without this flag."
+        compatibilityWithOldBehaviorMd: "Disable the feature flag to render the properties again. For a single compute environment, set them on the underlying `CfnComputeEnvironment` with an escape hatch."
       }
     };
     CURRENT_MV = "v2";

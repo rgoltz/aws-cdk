@@ -2800,7 +2800,7 @@ When this flag is enabled, `FargateComputeEnvironment` does not render these pro
 configured values are ignored with a warning, except for `replaceComputeEnvironment: true`.
 
 When this flag is disabled, `ReplaceComputeEnvironment` is `false` by default and the other
-properties are rendered as configured.
+properties are rendered as configured. A warning is emitted if AWS Batch would reject updates.
 
 Enabling this flag on an existing stack updates its Fargate compute environments in place. If another
 resource fails in the same deployment, the rollback restores the old properties and fails as well.
@@ -2812,7 +2812,7 @@ Deploy this change on its own.
 | (not in v1) |  |  |
 | V2NEXT | `false` | `true` |
 
-**Compatibility with old behavior:** Set `replaceComputeEnvironment: true` and do not set `terminateOnUpdate`, `updateTimeout` or `updateToLatestImageVersion` on a `FargateComputeEnvironment` to make it updatable without this flag.
+**Compatibility with old behavior:** Disable the feature flag to render the properties again. For a single compute environment, set them on the underlying `CfnComputeEnvironment` with an escape hatch.
 
 
 <!-- END details -->

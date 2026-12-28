@@ -2131,7 +2131,7 @@ export const FLAGS: Record<string, FlagInfo> = {
       configured values are ignored with a warning, except for \`replaceComputeEnvironment: true\`.
 
       When this flag is disabled, \`ReplaceComputeEnvironment\` is \`false\` by default and the other
-      properties are rendered as configured.
+      properties are rendered as configured. A warning is emitted if AWS Batch would reject updates.
 
       Enabling this flag on an existing stack updates its Fargate compute environments in place. If another
       resource fails in the same deployment, the rollback restores the old properties and fails as well.
@@ -2139,7 +2139,7 @@ export const FLAGS: Record<string, FlagInfo> = {
     introducedIn: { v2: 'V2NEXT' },
     recommendedValue: true,
     unconfiguredBehavesLike: { v2: false },
-    compatibilityWithOldBehaviorMd: 'Set `replaceComputeEnvironment: true` and do not set `terminateOnUpdate`, `updateTimeout` or `updateToLatestImageVersion` on a `FargateComputeEnvironment` to make it updatable without this flag.',
+    compatibilityWithOldBehaviorMd: 'Disable the feature flag to render the properties again. For a single compute environment, set them on the underlying `CfnComputeEnvironment` with an escape hatch.',
   },
 };
 
