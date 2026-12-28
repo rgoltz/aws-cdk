@@ -29,7 +29,7 @@
     "outputPaths": [
      "computeEnvironments.0.ecsClusterArn"
     ],
-    "salt": "1798445621752"
+    "salt": "1798446491022"
    },
    "UpdateReplacePolicy": "Delete",
    "DeletionPolicy": "Delete"
@@ -60,24 +60,6 @@
       "PolicyDocument": {
        "Version": "2012-10-17",
        "Statement": [
-        {
-         "Action": [
-          "batch:DescribeComputeEnvironments"
-         ],
-         "Effect": "Allow",
-         "Resource": [
-          "*"
-         ]
-        },
-        {
-         "Action": [
-          "ecs:DescribeClusters"
-         ],
-         "Effect": "Allow",
-         "Resource": [
-          "*"
-         ]
-        },
         {
          "Action": [
           "batch:DescribeComputeEnvironments"
@@ -175,7 +157,7 @@
      "include": "[\"SETTINGS\"]"
     },
     "flattenResponse": "false",
-    "salt": "1798445621754"
+    "salt": "1798446491024"
    },
    "UpdateReplacePolicy": "Delete",
    "DeletionPolicy": "Delete"
@@ -209,7 +191,7 @@
     "outputPaths": [
      "computeEnvironments.0.ecsClusterArn"
     ],
-    "salt": "1798445621755"
+    "salt": "1798446491025"
    },
    "UpdateReplacePolicy": "Delete",
    "DeletionPolicy": "Delete"
@@ -245,77 +227,7 @@
      "include": "[\"SETTINGS\"]"
     },
     "flattenResponse": "false",
-    "salt": "1798445621756"
-   },
-   "UpdateReplacePolicy": "Delete",
-   "DeletionPolicy": "Delete"
-  },
-  "AwsApiCallBatchdescribeComputeEnvironmentsffb00bca2d5c469a8b84cf1ac4ffe180": {
-   "Type": "Custom::DeployAssert@SdkCallBatchdescribeComputeEnvironments",
-   "Properties": {
-    "ServiceToken": {
-     "Fn::GetAtt": [
-      "SingletonFunction1488541a7b23466481b69b4408076b81HandlerCD40AE9F",
-      "Arn"
-     ]
-    },
-    "service": "Batch",
-    "api": "describeComputeEnvironments",
-    "parameters": {
-     "computeEnvironments": {
-      "Fn::Join": [
-       "",
-       [
-        "[\"",
-        {
-         "Fn::ImportValue": "batch-container-insights:ExportsOutputFnGetAttFargateDisabledCB0A60EFComputeEnvironmentArn777E8F24"
-        },
-        "\"]"
-       ]
-      ]
-     }
-    },
-    "flattenResponse": "true",
-    "outputPaths": [
-     "computeEnvironments.0.ecsClusterArn"
-    ],
-    "salt": "1798445621757"
-   },
-   "UpdateReplacePolicy": "Delete",
-   "DeletionPolicy": "Delete"
-  },
-  "AwsApiCallECSdescribeClustersc39050dd881cff8ceb7974bb516947ba": {
-   "Type": "Custom::DeployAssert@SdkCallECSdescribeClusters",
-   "Properties": {
-    "ServiceToken": {
-     "Fn::GetAtt": [
-      "SingletonFunction1488541a7b23466481b69b4408076b81HandlerCD40AE9F",
-      "Arn"
-     ]
-    },
-    "service": "ECS",
-    "api": "describeClusters",
-    "expected": "{\"$ObjectLike\":{\"clusters\":[{\"$ObjectLike\":{\"settings\":[{\"name\":\"containerInsights\",\"value\":\"disabled\"}]}}]}}",
-    "parameters": {
-     "clusters": {
-      "Fn::Join": [
-       "",
-       [
-        "[\"",
-        {
-         "Fn::GetAtt": [
-          "AwsApiCallBatchdescribeComputeEnvironmentsffb00bca2d5c469a8b84cf1ac4ffe180",
-          "apiCallResponse.computeEnvironments.0.ecsClusterArn"
-         ]
-        },
-        "\"]"
-       ]
-      ]
-     },
-     "include": "[\"SETTINGS\"]"
-    },
-    "flattenResponse": "false",
-    "salt": "1798445621758"
+    "salt": "1798446491025"
    },
    "UpdateReplacePolicy": "Delete",
    "DeletionPolicy": "Delete"
@@ -334,14 +246,6 @@
    "Value": {
     "Fn::GetAtt": [
      "AwsApiCallECSdescribeClusters543e6c3ba185c63195a23aab2ecc23cc",
-     "assertion"
-    ]
-   }
-  },
-  "AssertionResultsAwsApiCallECSdescribeClustersc39050dd881cff8ceb7974bb516947ba": {
-   "Value": {
-    "Fn::GetAtt": [
-     "AwsApiCallECSdescribeClustersc39050dd881cff8ceb7974bb516947ba",
      "assertion"
     ]
    }

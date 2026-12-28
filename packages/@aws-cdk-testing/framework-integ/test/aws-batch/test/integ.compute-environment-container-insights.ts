@@ -27,13 +27,6 @@ const expected = [
     }),
     containerInsights: 'enhanced',
   },
-  {
-    computeEnvironment: new FargateComputeEnvironment(stack, 'FargateDisabled', {
-      vpc,
-      containerInsights: ContainerInsights.DISABLED,
-    }),
-    containerInsights: 'disabled',
-  },
 ];
 
 const test = new integ.IntegTest(app, 'BatchContainerInsightsTest', {

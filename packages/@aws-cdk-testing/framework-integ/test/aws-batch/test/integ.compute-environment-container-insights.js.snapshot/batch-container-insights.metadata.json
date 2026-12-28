@@ -51,14 +51,6 @@
       }
     }
   ],
-  "/batch-container-insights/FargateDisabled": [
-    {
-      "type": "aws:cdk:analytics:construct",
-      "data": {
-        "vpc": "*"
-      }
-    }
-  ],
   "/batch-container-insights/BootstrapVersion": [
     {
       "type": "aws:cdk:logicalId",
@@ -243,20 +235,6 @@
       "data": "FargateEnhanced823C3709"
     }
   ],
-  "/batch-container-insights/FargateDisabled/SecurityGroup": [
-    {
-      "type": "aws:cdk:analytics:construct",
-      "data": {
-        "vpc": "*"
-      }
-    }
-  ],
-  "/batch-container-insights/FargateDisabled/Resource": [
-    {
-      "type": "aws:cdk:logicalId",
-      "data": "FargateDisabledCB0A60EF"
-    }
-  ],
   "/batch-container-insights/Exports/Output{\"Fn::GetAtt\":[\"Ec2Enabled6087E92C\",\"ComputeEnvironmentArn\"]}": [
     {
       "type": "aws:cdk:logicalId",
@@ -267,12 +245,6 @@
     {
       "type": "aws:cdk:logicalId",
       "data": "ExportsOutputFnGetAttFargateEnhanced823C3709ComputeEnvironmentArn5A010516"
-    }
-  ],
-  "/batch-container-insights/Exports/Output{\"Fn::GetAtt\":[\"FargateDisabledCB0A60EF\",\"ComputeEnvironmentArn\"]}": [
-    {
-      "type": "aws:cdk:logicalId",
-      "data": "ExportsOutputFnGetAttFargateDisabledCB0A60EFComputeEnvironmentArn777E8F24"
     }
   ],
   "/batch-container-insights/Vpc/PublicSubnet1/Subnet": [
@@ -375,12 +347,6 @@
     {
       "type": "aws:cdk:logicalId",
       "data": "FargateEnhancedSecurityGroup04072581"
-    }
-  ],
-  "/batch-container-insights/FargateDisabled/SecurityGroup/Resource": [
-    {
-      "type": "aws:cdk:logicalId",
-      "data": "FargateDisabledSecurityGroup0D5814E0"
     }
   ]
 }

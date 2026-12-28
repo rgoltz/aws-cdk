@@ -442,54 +442,6 @@
     "Type": "managed",
     "UpdatePolicy": {}
    }
-  },
-  "FargateDisabledSecurityGroup0D5814E0": {
-   "Type": "AWS::EC2::SecurityGroup",
-   "Properties": {
-    "GroupDescription": "batch-container-insights/FargateDisabled/SecurityGroup",
-    "SecurityGroupEgress": [
-     {
-      "CidrIp": "0.0.0.0/0",
-      "Description": "Allow all outbound traffic by default",
-      "IpProtocol": "-1"
-     }
-    ],
-    "VpcId": {
-     "Ref": "Vpc8378EB38"
-    }
-   }
-  },
-  "FargateDisabledCB0A60EF": {
-   "Type": "AWS::Batch::ComputeEnvironment",
-   "Properties": {
-    "ComputeResources": {
-     "MaxvCpus": 256,
-     "SecurityGroupIds": [
-      {
-       "Fn::GetAtt": [
-        "FargateDisabledSecurityGroup0D5814E0",
-        "GroupId"
-       ]
-      }
-     ],
-     "Subnets": [
-      {
-       "Ref": "VpcIsolatedSubnet1SubnetE48C5737"
-      },
-      {
-       "Ref": "VpcIsolatedSubnet2Subnet16364B91"
-      }
-     ],
-     "Type": "FARGATE"
-    },
-    "EcsSettings": {
-     "ContainerInsights": "DISABLED"
-    },
-    "ReplaceComputeEnvironment": false,
-    "State": "ENABLED",
-    "Type": "managed",
-    "UpdatePolicy": {}
-   }
   }
  },
  "Outputs": {
@@ -513,17 +465,6 @@
    },
    "Export": {
     "Name": "batch-container-insights:ExportsOutputFnGetAttFargateEnhanced823C3709ComputeEnvironmentArn5A010516"
-   }
-  },
-  "ExportsOutputFnGetAttFargateDisabledCB0A60EFComputeEnvironmentArn777E8F24": {
-   "Value": {
-    "Fn::GetAtt": [
-     "FargateDisabledCB0A60EF",
-     "ComputeEnvironmentArn"
-    ]
-   },
-   "Export": {
-    "Name": "batch-container-insights:ExportsOutputFnGetAttFargateDisabledCB0A60EFComputeEnvironmentArn777E8F24"
    }
   }
  },
