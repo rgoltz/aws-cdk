@@ -1,0 +1,14 @@
+{
+  "version": "56.0.0",
+  "testCases": {
+    "NlbEc2ServiceCommandEntryPointTest/DefaultTest": {
+      "stacks": [
+        "aws-ecs-integ-nlb-ec2-cmd-entrypoint"
+      ],
+      "assertionStack": "NlbEc2ServiceCommandEntryPointTest/DefaultTest/DeployAssert",
+      "assertionStackName": "NlbEc2ServiceCommandEntryPointTestDefaultTestDeployAssert5FD499D7"
+    }
+  },
+  "enableLookups": true,
+  "minimumCliVersion": "2.1153.0"
+}

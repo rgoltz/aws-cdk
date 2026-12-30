@@ -1,5 +1,6 @@
 import type { Construct } from 'constructs';
 import type { ISecurityGroup, SubnetSelection } from '../../../aws-ec2';
+import type { HealthCheck } from '../../../aws-ecs';
 import { FargateService, FargateTaskDefinition } from '../../../aws-ecs';
 import { FeatureFlags, ValidationError } from '../../../core';
 import { lit } from '../../../core/lib/private/literal-string';
@@ -34,6 +35,19 @@ export interface NetworkLoadBalancedFargateServiceProps extends NetworkLoadBalan
    * @default - A new security group is created.
    */
   readonly securityGroups?: ISecurityGroup[];
+
+  /**
+   * The health check command and associated configuration parameters for the container.
+   *
+   * This is the container health check that Amazon ECS runs inside the task. It is
+   * independent of the target group health check of the load balancer.
+   *
+   * Only used together with `taskImageOptions`. If you provide a `taskDefinition`,
+   * configure the health check on its container instead.
+   *
+   * @default - no container health check
+   */
+  readonly healthCheck?: HealthCheck;
 }
 
 /**
@@ -87,10 +101,13 @@ export class NetworkLoadBalancedFargateService extends NetworkLoadBalancedServic
       const containerName = taskImageOptions.containerName ?? 'web';
       const container = this.taskDefinition.addContainer(containerName, {
         image: taskImageOptions.image,
+        healthCheck: props.healthCheck,
         logging: logDriver,
         environment: taskImageOptions.environment,
         secrets: taskImageOptions.secrets,
         dockerLabels: taskImageOptions.dockerLabels,
+        command: taskImageOptions.command,
+        entryPoint: taskImageOptions.entryPoint,
       });
       container.addPortMappings({
         containerPort: taskImageOptions.containerPort || 80,

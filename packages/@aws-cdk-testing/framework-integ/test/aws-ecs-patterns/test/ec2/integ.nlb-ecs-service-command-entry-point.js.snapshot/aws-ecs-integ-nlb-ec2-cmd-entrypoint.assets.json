@@ -1,0 +1,20 @@
+{
+  "version": "56.0.0",
+  "files": {
+    "c602aafba2c20f7202596e673e5e16d0d3acdf2d6de56d71e986db6cabf3ac57": {
+      "displayName": "aws-ecs-integ-nlb-ec2-cmd-entrypoint Template",
+      "source": {
+        "path": "aws-ecs-integ-nlb-ec2-cmd-entrypoint.template.json",
+        "packaging": "file"
+      },
+      "destinations": {
+        "current_account-current_region-8203279b": {
+          "bucketName": "cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}",
+          "objectKey": "c602aafba2c20f7202596e673e5e16d0d3acdf2d6de56d71e986db6cabf3ac57.json",
+          "assumeRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-file-publishing-role-${AWS::AccountId}-${AWS::Region}"
+        }
+      }
+    }
+  },
+  "dockerImages": {}
+}

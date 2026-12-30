@@ -578,6 +578,77 @@ describe('ApplicationLoadBalancedEc2Service', () => {
 });
 
 describe('NetworkLoadBalancedEc2Service', () => {
+  test('setting command and entryPoint for taskImageOptions', () => {
+    // GIVEN
+    const stack = new cdk.Stack();
+    acknowledgeTestValidationRules(stack);
+    const vpc = new ec2.Vpc(stack, 'VPC');
+    const cluster = new ecs.Cluster(stack, 'Cluster', { vpc });
+    cluster.addAsgCapacityProvider(new AsgCapacityProvider(stack, 'AutoScalingGroupProvider', {
+      autoScalingGroup: new AutoScalingGroup(stack, 'AutoScalingGroup', {
+        vpc,
+        instanceType: new ec2.InstanceType('t3.micro'),
+        machineImage: MachineImage.latestAmazonLinux2023(),
+      }),
+    }));
+
+    // WHEN
+    new ecsPatterns.NetworkLoadBalancedEc2Service(stack, 'Service', {
+      cluster,
+      memoryLimitMiB: 1024,
+      taskImageOptions: {
+        image: ecs.ContainerImage.fromRegistry('/aws/aws-example-app'),
+        entryPoint: ['sh', '-c'],
+        command: ['./app/bin/start.sh --foo'],
+      },
+    });
+
+    // THEN
+    Template.fromStack(stack).hasResourceProperties('AWS::ECS::TaskDefinition', {
+      ContainerDefinitions: [
+        Match.objectLike({
+          Image: '/aws/aws-example-app',
+          EntryPoint: ['sh', '-c'],
+          Command: ['./app/bin/start.sh --foo'],
+        }),
+      ],
+    });
+  });
+
+  test('command and entryPoint are not rendered by default', () => {
+    // GIVEN
+    const stack = new cdk.Stack();
+    acknowledgeTestValidationRules(stack);
+    const vpc = new ec2.Vpc(stack, 'VPC');
+    const cluster = new ecs.Cluster(stack, 'Cluster', { vpc });
+    cluster.addAsgCapacityProvider(new AsgCapacityProvider(stack, 'AutoScalingGroupProvider', {
+      autoScalingGroup: new AutoScalingGroup(stack, 'AutoScalingGroup', {
+        vpc,
+        instanceType: new ec2.InstanceType('t3.micro'),
+        machineImage: MachineImage.latestAmazonLinux2023(),
+      }),
+    }));
+
+    // WHEN
+    new ecsPatterns.NetworkLoadBalancedEc2Service(stack, 'Service', {
+      cluster,
+      memoryLimitMiB: 1024,
+      taskImageOptions: {
+        image: ecs.ContainerImage.fromRegistry('/aws/aws-example-app'),
+      },
+    });
+
+    // THEN
+    Template.fromStack(stack).hasResourceProperties('AWS::ECS::TaskDefinition', {
+      ContainerDefinitions: [
+        Match.objectLike({
+          EntryPoint: Match.absent(),
+          Command: Match.absent(),
+        }),
+      ],
+    });
+  });
+
   test('setting vpc and cluster throws error', () => {
     // GIVEN
     const stack = new cdk.Stack();

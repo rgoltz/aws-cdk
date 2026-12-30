@@ -171,6 +171,24 @@ const loadBalancedFargateService = new ecsPatterns.NetworkLoadBalancedFargateSer
 });
 ```
 
+You can override the entry point and the command of the container image via the `entryPoint` and `command` properties of `taskImageOptions`. For Fargate services, you can also define a container health check via the `healthCheck` property. Amazon ECS runs it inside the container, independently of the target group health check:
+
+```ts
+declare const cluster: ecs.Cluster;
+const loadBalancedFargateService = new ecsPatterns.NetworkLoadBalancedFargateService(this, 'Service', {
+  cluster,
+  taskImageOptions: {
+    image: ecs.ContainerImage.fromRegistry("amazon/amazon-ecs-sample"),
+    entryPoint: ['entry', 'point'],
+    command: ['command'],
+  },
+  healthCheck: {
+    command: ['CMD-SHELL', 'curl -f http://localhost/ || exit 1'],
+  },
+  minHealthyPercent: 100,
+});
+```
+
 The CDK will create a new Amazon ECS cluster if you specify a VPC and omit `cluster`. If you deploy multiple services the CDK will only create one cluster per VPC.
 
 If `cluster` and `vpc` are omitted, the CDK creates a new VPC with subnets in two Availability Zones and a cluster within this VPC.
