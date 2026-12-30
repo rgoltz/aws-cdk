@@ -101,7 +101,7 @@ export interface NetworkLoadBalancedServiceBaseProps {
 
   /**
    * The period of time, in seconds, that the Amazon ECS service scheduler ignores unhealthy
-   * Elastic Load Balancing target health checks after a task has first started.
+   * Elastic Load Balancing target health checks and container health checks after a task has first started.
    *
    * @default - defaults to 60 seconds if at least one load balancer is in-use and it is not already set
    */
@@ -229,7 +229,8 @@ export interface NetworkLoadBalancedServiceBaseProps {
    * The health check command and associated configuration parameters for the container.
    *
    * Amazon ECS runs this command inside the container, so the tools that it uses, like `curl`,
-   * must be part of the container image.
+   * must be part of the container image. Amazon ECS ignores a `HEALTHCHECK` in the Dockerfile,
+   * so you have to define the health check here.
    *
    * This is a different check than the health check of the target group, which the load balancer
    * runs from the outside and which you configure with `targetGroup.configureHealthCheck()`.
@@ -338,6 +339,8 @@ export interface NetworkLoadBalancedTaskImageOptions {
    * [docker run](https://docs.docker.com/engine/reference/commandline/run/).
    *
    * For more information about the Docker `ENTRYPOINT` parameter, see https://docs.docker.com/engine/reference/builder/#entrypoint.
+   *
+   * If you set `entryPoint`, the `CMD` of the container image is not used anymore. Set `command` as well if you still need it.
    *
    * @default - the entry point defined in the container image
    */
