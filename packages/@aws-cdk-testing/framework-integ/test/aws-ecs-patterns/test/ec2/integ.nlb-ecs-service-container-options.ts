@@ -14,7 +14,13 @@ const app = new cdk.App({
 });
 const stack = new cdk.Stack(app, 'aws-ecs-integ-nlb-ec2-container-options');
 
-const vpc = new ec2.Vpc(stack, 'Vpc', { maxAzs: 2, natGateways: 1, restrictDefaultSecurityGroup: false });
+// Public subnets only, so the test does not need a NAT gateway
+const vpc = new ec2.Vpc(stack, 'Vpc', {
+  maxAzs: 2,
+  natGateways: 0,
+  subnetConfiguration: [{ name: 'Public', subnetType: ec2.SubnetType.PUBLIC }],
+  restrictDefaultSecurityGroup: false,
+});
 const cluster = new ecs.Cluster(stack, 'Cluster', { vpc });
 const securityGroup = new ec2.SecurityGroup(stack, 'SecurityGroup', { vpc });
 securityGroup.addIngressRule(ec2.Peer.ipv4(vpc.vpcCidrBlock), ec2.Port.tcpRange(32768, 65535));
@@ -25,6 +31,8 @@ const provider = new ecs.AsgCapacityProvider(stack, 'CapacityProvider', {
     instanceType: new ec2.InstanceType('t3.micro'),
     machineImage: ecs.EcsOptimizedImage.amazonLinux2023(),
     securityGroup,
+    vpcSubnets: { subnetType: ec2.SubnetType.PUBLIC },
+    associatePublicIpAddress: true,
   }),
   // Protected instances would block the deletion of the stack
   enableManagedTerminationProtection: false,
@@ -49,7 +57,7 @@ const nlbEc2Service = new ecsPatterns.NetworkLoadBalancedEc2Service(stack, 'Serv
 });
 // Without the client IP, all traffic to the instances comes from inside the VPC
 nlbEc2Service.targetGroup.setAttribute('preserve_client_ip.enabled', 'false');
-// Delete the service first: stopping its task needs the NAT gateway and the capacity provider
+// Delete the service first: stopping its task needs the internet connection of the instance and the capacity provider
 nlbEc2Service.service.node.addDependency(vpc, cluster);
 
 const test = new integ.IntegTest(app, 'NlbEc2ServiceContainerOptionsTest', {
