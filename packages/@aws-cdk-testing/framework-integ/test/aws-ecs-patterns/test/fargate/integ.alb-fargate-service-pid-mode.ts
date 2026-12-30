@@ -13,7 +13,7 @@ const service = new ApplicationLoadBalancedFargateService(stack, 'Service', {
   cluster,
   memoryLimitMiB: 512,
   taskImageOptions: {
-    image: ContainerImage.fromRegistry('amazon/amazon-ecs-sample'),
+    image: ContainerImage.fromRegistry('public.ecr.aws/nginx/nginx:latest'),
   },
   minHealthyPercent: 100,
   openListener: false,
