@@ -231,6 +231,7 @@ export interface NetworkLoadBalancedServiceBaseProps {
    * Amazon ECS runs this command inside the container. This is a different check than the
    * health check of the target group, which the load balancer runs from the outside and which you
    * configure with `targetGroup.configureHealthCheck()`. Amazon ECS replaces a task if one of the two fails.
+   * The `healthCheckGracePeriod` applies to both checks.
    *
    * This property is ignored if you provide your own `taskDefinition`. In this case, set the
    * health check on the container of the task definition.
