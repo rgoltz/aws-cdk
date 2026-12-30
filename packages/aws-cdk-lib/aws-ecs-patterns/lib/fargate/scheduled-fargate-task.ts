@@ -105,6 +105,9 @@ export class ScheduledFargateTask extends ScheduledTaskBase {
     if (props.runtimePlatform) {
       Annotations.of(this).addWarningV2('@aws-cdk/aws-ecs-patterns:propertyIgnored', 'Property \'runtimePlatform\' is ignored.');
     }
+    if (props.pidMode || props.scheduledFargateTaskImageOptions?.pidMode) {
+      Annotations.of(this).addWarningV2('@aws-cdk/aws-ecs-patterns:propertyIgnored', 'Property \'pidMode\' is ignored, set it on your own task definition and pass that in \'scheduledFargateTaskDefinitionOptions\' instead.');
+    }
 
     // Use the EcsTask as the target of the EventRule
     this.task = new EcsTask( {

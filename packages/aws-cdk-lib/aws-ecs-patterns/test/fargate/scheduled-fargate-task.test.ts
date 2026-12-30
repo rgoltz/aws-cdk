@@ -700,3 +700,31 @@ test('Scheduled Fargate Task - with custom role', () => {
     ],
   });
 });
+
+test.each([
+  ['the construct props', { pidMode: ecs.PidMode.TASK }, {}],
+  ['the image options', {}, { pidMode: ecs.PidMode.TASK }],
+])('Scheduled Fargate Task - warns that pidMode is ignored when set in %s', (_, props, imageOptions) => {
+  // GIVEN
+  const stack = new cdk.Stack();
+  acknowledgeTestValidationRules(stack);
+  const vpc = new ec2.Vpc(stack, 'Vpc', { maxAzs: 1 });
+  const cluster = new ecs.Cluster(stack, 'EcsCluster', { vpc });
+
+  // WHEN
+  new ScheduledFargateTask(stack, 'ScheduledFargateTask', {
+    cluster,
+    scheduledFargateTaskImageOptions: {
+      image: ecs.ContainerImage.fromRegistry('henk'),
+      ...imageOptions,
+    },
+    schedule: events.Schedule.expression('rate(1 minute)'),
+    ...props,
+  });
+
+  // THEN
+  Annotations.fromStack(stack).hasWarning('/Default/ScheduledFargateTask', Match.stringLikeRegexp('Property \'pidMode\' is ignored'));
+  Template.fromStack(stack).hasResourceProperties('AWS::ECS::TaskDefinition', {
+    PidMode: Match.absent(),
+  });
+});
