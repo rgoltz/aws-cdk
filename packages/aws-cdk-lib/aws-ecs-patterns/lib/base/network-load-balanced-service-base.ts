@@ -2,7 +2,7 @@ import { Construct } from 'constructs';
 import type { IVpc } from '../../../aws-ec2';
 import type {
   BaseService, CloudMapOptions, ContainerImage, DeploymentController, DeploymentCircuitBreaker,
-  ICluster, LogDriver, PropagatedTagSource, Secret, CapacityProviderStrategy,
+  HealthCheck, ICluster, LogDriver, PropagatedTagSource, Secret, CapacityProviderStrategy,
 } from '../../../aws-ecs';
 import {
   AwsLogDriver, Cluster,
@@ -224,6 +224,20 @@ export interface NetworkLoadBalancedServiceBaseProps {
    * @default IpAddressType.IPV4
    */
   readonly ipAddressType?: IpAddressType;
+
+  /**
+   * The health check command and associated configuration parameters for the container.
+   *
+   * Amazon ECS runs this command inside the container. This is a different check than the
+   * health check of the target group, which the load balancer runs from the outside and which you
+   * configure with `targetGroup.configureHealthCheck()`. Amazon ECS replaces a task if one of the two fails.
+   *
+   * This property is ignored if you provide your own `taskDefinition`. In this case, set the
+   * health check on the container of the task definition.
+   *
+   * @default - no container health check
+   */
+  readonly healthCheck?: HealthCheck;
 }
 
 export interface NetworkLoadBalancedTaskImageOptions {

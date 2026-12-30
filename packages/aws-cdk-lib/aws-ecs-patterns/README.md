@@ -171,7 +171,7 @@ const loadBalancedFargateService = new ecsPatterns.NetworkLoadBalancedFargateSer
 });
 ```
 
-You can override the entry point and the command of the container image via the `entryPoint` and `command` properties of `taskImageOptions`. For Fargate services, you can also define a container health check via the `healthCheck` property. Amazon ECS runs it inside the container, independently of the target group health check:
+You can override the entry point and the command of the container image via the `entryPoint` and `command` properties of `taskImageOptions`. You can also define a container health check via the `healthCheck` property. Amazon ECS runs this command inside the container. It does not replace the health check of the target group, which the load balancer runs from the outside:
 
 ```ts
 declare const cluster: ecs.Cluster;

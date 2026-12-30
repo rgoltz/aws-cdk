@@ -12,7 +12,7 @@ const app = new cdk.App({
     '@aws-cdk/aws-elasticloadbalancingv2:networkLoadBalancerWithSecurityGroupByDefault': false,
   },
 });
-const stack = new cdk.Stack(app, 'aws-ecs-integ-nlb-ec2-cmd-entrypoint');
+const stack = new cdk.Stack(app, 'aws-ecs-integ-nlb-ec2-container-options');
 
 const vpc = new ec2.Vpc(stack, 'Vpc', { maxAzs: 2, natGateways: 1, restrictDefaultSecurityGroup: false });
 const cluster = new ecs.Cluster(stack, 'Cluster', { vpc });
@@ -40,6 +40,11 @@ const nlbEc2Service = new ecsPatterns.NetworkLoadBalancedEc2Service(stack, 'Serv
     entryPoint: ['/bin/sh', '-c'],
     command: [`echo "${pageContent}" > /usr/share/nginx/html/index.html && exec nginx -g "daemon off;"`],
   },
+  healthCheck: {
+    command: ['CMD-SHELL', 'curl -f http://localhost/ || exit 1'],
+    interval: cdk.Duration.seconds(10),
+    retries: 3,
+  },
   capacityProviderStrategies: [{ capacityProvider: provider.capacityProviderName, base: 1, weight: 1 }],
 });
 // Without the client IP, all traffic to the instances comes from inside the VPC
@@ -47,13 +52,26 @@ nlbEc2Service.targetGroup.setAttribute('preserve_client_ip.enabled', 'false');
 // Delete the service first: stopping its task needs the NAT gateway and the capacity provider
 nlbEc2Service.service.node.addDependency(vpc, cluster);
 
-const test = new integ.IntegTest(app, 'NlbEc2ServiceCommandEntryPointTest', {
+const test = new integ.IntegTest(app, 'NlbEc2ServiceContainerOptionsTest', {
   testCases: [stack],
 });
 
 // The page is written by the custom command
-test.assertions.httpApiCall(`http://${nlbEc2Service.loadBalancer.loadBalancerDnsName}`)
+const page = test.assertions.httpApiCall(`http://${nlbEc2Service.loadBalancer.loadBalancerDnsName}`)
   .expect(integ.ExpectedResult.objectLike({ status: 200, body: `${pageContent}\n` }))
   .waitForAssertions({ totalTimeout: cdk.Duration.minutes(5), interval: cdk.Duration.seconds(15) });
+
+// ECS reports HEALTHY only if a container health check is defined, otherwise UNKNOWN
+const listTasks = test.assertions.awsApiCall('ECS', 'listTasks', {
+  cluster: cluster.clusterArn,
+  serviceName: nlbEc2Service.service.serviceName,
+});
+const taskHealth = test.assertions.awsApiCall('ECS', 'describeTasks', {
+  cluster: cluster.clusterArn,
+  tasks: [listTasks.getAttString('taskArns.0')],
+}).expect(integ.ExpectedResult.objectLike({ tasks: [{ healthStatus: 'HEALTHY' }] }))
+  .waitForAssertions({ totalTimeout: cdk.Duration.minutes(5), interval: cdk.Duration.seconds(15) });
+
+page.next(listTasks).next(taskHealth);
 
 app.synth();

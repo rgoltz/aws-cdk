@@ -121,6 +121,7 @@ export class NetworkLoadBalancedEc2Service extends NetworkLoadBalancedServiceBas
       const containerName = taskImageOptions.containerName ?? 'web';
       const container = this.taskDefinition.addContainer(containerName, {
         image: taskImageOptions.image,
+        healthCheck: props.healthCheck,
         cpu: props.cpu,
         memoryLimitMiB: props.memoryLimitMiB,
         memoryReservationMiB: props.memoryReservationMiB,
