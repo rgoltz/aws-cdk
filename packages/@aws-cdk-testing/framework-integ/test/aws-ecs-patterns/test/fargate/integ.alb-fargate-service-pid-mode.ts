@@ -17,6 +17,7 @@ const service = new ApplicationLoadBalancedFargateService(stack, 'Service', {
   },
   minHealthyPercent: 100,
   openListener: false,
+  // pidMode requires an explicit operating system family
   runtimePlatform: {
     operatingSystemFamily: OperatingSystemFamily.LINUX,
   },
@@ -27,6 +28,7 @@ const test = new integ.IntegTest(app, 'AlbFargateServicePidModeTest', {
   testCases: [stack],
 });
 
+// Check that ECS registered the task definition with the shared process namespace
 test.assertions.awsApiCall('ECS', 'describeTaskDefinition', {
   taskDefinition: service.taskDefinition.taskDefinitionArn,
 }).expect(integ.ExpectedResult.objectLike({
