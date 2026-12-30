@@ -105,7 +105,7 @@ export class ScheduledFargateTask extends ScheduledTaskBase {
     if (props.runtimePlatform) {
       Annotations.of(this).addWarningV2('@aws-cdk/aws-ecs-patterns:propertyIgnored', 'Property \'runtimePlatform\' is ignored.');
     }
-    if (props.pidMode || props.scheduledFargateTaskImageOptions?.pidMode) {
+    if (props.pidMode !== undefined || props.scheduledFargateTaskImageOptions?.pidMode !== undefined) {
       Annotations.of(this).addWarningV2('@aws-cdk/aws-ecs-patterns:propertyIgnored', 'Property \'pidMode\' is ignored, set it on your own task definition and pass that in \'scheduledFargateTaskDefinitionOptions\' instead.');
     }
 

@@ -940,9 +940,14 @@ const applicationLoadBalancedFargateService = new ecsPatterns.ApplicationLoadBal
   },
   pidMode: ecs.PidMode.TASK,
 });
+
+// This container can see the processes of the application container
+applicationLoadBalancedFargateService.taskDefinition.addContainer('monitoring', {
+  image: ecs.ContainerImage.fromRegistry('my-monitoring-image'),
+});
 ```
 
-You can set `pidMode` in the same way on `NetworkLoadBalancedFargateService`, `ApplicationMultipleTargetGroupsFargateService`, `NetworkMultipleTargetGroupsFargateService`, and `QueueProcessingFargateService`. `ScheduledFargateTask` ignores it, so pass your own task definition there.
+You can set `pidMode` in the same way on `NetworkLoadBalancedFargateService`, `ApplicationMultipleTargetGroupsFargateService`, `NetworkMultipleTargetGroupsFargateService`, and `QueueProcessingFargateService`. If you pass your own `taskDefinition`, set `pidMode` there instead. `ScheduledFargateTask` ignores `pidMode` and shows a warning, so it also needs your own task definition.
 
 ### Customize Container Name for ScheduledFargateTask
 

@@ -18,11 +18,11 @@ const taskImageOptions = { image };
 type ServiceFactory = (scope: Construct, props: FargateServiceBaseProps) => Construct;
 
 const services: Array<[string, ServiceFactory]> = [
-  ['ApplicationLoadBalancedFargateService', (scope, props) => new ApplicationLoadBalancedFargateService(scope, 'Service', { taskImageOptions, ...props })],
-  ['ApplicationMultipleTargetGroupsFargateService', (scope, props) => new ApplicationMultipleTargetGroupsFargateService(scope, 'Service', { taskImageOptions, ...props })],
-  ['NetworkLoadBalancedFargateService', (scope, props) => new NetworkLoadBalancedFargateService(scope, 'Service', { taskImageOptions, ...props })],
-  ['NetworkMultipleTargetGroupsFargateService', (scope, props) => new NetworkMultipleTargetGroupsFargateService(scope, 'Service', { taskImageOptions, ...props })],
-  ['QueueProcessingFargateService', (scope, props) => new QueueProcessingFargateService(scope, 'Service', { image, ...props })],
+  ['ApplicationLoadBalancedFargateService', (scope, props) => new ApplicationLoadBalancedFargateService(scope, 'Service', { ...(props.taskDefinition ? {} : { taskImageOptions }), ...props })],
+  ['ApplicationMultipleTargetGroupsFargateService', (scope, props) => new ApplicationMultipleTargetGroupsFargateService(scope, 'Service', { ...(props.taskDefinition ? {} : { taskImageOptions }), ...props })],
+  ['NetworkLoadBalancedFargateService', (scope, props) => new NetworkLoadBalancedFargateService(scope, 'Service', { ...(props.taskDefinition ? {} : { taskImageOptions }), ...props })],
+  ['NetworkMultipleTargetGroupsFargateService', (scope, props) => new NetworkMultipleTargetGroupsFargateService(scope, 'Service', { ...(props.taskDefinition ? {} : { taskImageOptions }), ...props })],
+  ['QueueProcessingFargateService', (scope, props) => new QueueProcessingFargateService(scope, 'Service', { ...(props.taskDefinition ? {} : { image }), ...props })],
 ];
 
 describe.each(services)('pidMode on %s', (_, createService) => {
@@ -49,6 +49,19 @@ describe.each(services)('pidMode on %s', (_, createService) => {
     createService(stack, {});
 
     Template.fromStack(stack).hasResourceProperties('AWS::ECS::TaskDefinition', {
+      PidMode: Match.absent(),
+    });
+  });
+
+  test('is ignored if a task definition is provided', () => {
+    const taskDefinition = new ecs.FargateTaskDefinition(stack, 'TaskDef');
+    taskDefinition.addContainer('web', { image, portMappings: [{ containerPort: 80 }] });
+
+    createService(stack, { taskDefinition, pidMode: ecs.PidMode.TASK });
+
+    const template = Template.fromStack(stack);
+    template.resourceCountIs('AWS::ECS::TaskDefinition', 1);
+    template.hasResourceProperties('AWS::ECS::TaskDefinition', {
       PidMode: Match.absent(),
     });
   });
