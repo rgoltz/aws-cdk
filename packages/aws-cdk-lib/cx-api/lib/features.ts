@@ -2119,15 +2119,15 @@ export const FLAGS: Record<string, FlagInfo> = {
   //////////////////////////////////////////////////////////////////////
   [ECS_PATTERNS_USE_RUNTIME_PLATFORM_IN_SCHEDULED_FARGATE_TASK]: {
     type: FlagType.BugFix,
-    summary: 'When enabled, ScheduledFargateTask uses the runtimePlatform from scheduledFargateTaskImageOptions',
+    summary: 'When enabled, ScheduledFargateTask uses runtimePlatform for the task definition it creates',
     detailsMd: `
-      When this feature flag is enabled, \`ScheduledFargateTask\` passes
-      \`scheduledFargateTaskImageOptions.runtimePlatform\` to the task definition it creates, so the task runs on the
-      given CPU architecture and operating system.
+      When this feature flag is enabled, \`ScheduledFargateTask\` passes \`runtimePlatform\` to the task
+      definition it creates, so the task runs on the given CPU architecture and operating system. The property can be
+      set on the construct itself or in \`scheduledFargateTaskImageOptions\`, which takes precedence.
 
-      When this feature flag is disabled, the property is ignored and the task always runs on Linux with the
-      X86_64 architecture. If another platform is set, CDK shows a warning, which makes \`cdk synth --strict\` fail.
-      Enable the flag, remove the property, or acknowledge the warning
+      When this feature flag is disabled, the property is ignored in both places and the task always runs on Linux
+      with the X86_64 architecture. If \`scheduledFargateTaskImageOptions\` sets another platform, CDK shows a warning,
+      which makes \`cdk synth --strict\` fail. Enable the flag, remove the property, or acknowledge the warning
       \`@aws-cdk/aws-ecs-patterns:scheduledFargateTaskRuntimePlatformIgnored\`.
 
       The new behavior is not the default for existing projects, because the image might not support the platform

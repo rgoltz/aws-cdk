@@ -126,7 +126,7 @@ Flags come in three types:
 | [@aws-cdk/aws-events-targets:awsApiDedicatedFunction](#aws-cdkaws-events-targetsawsapidedicatedfunction) | When enabled, each AwsApi event rule target gets its own Lambda function and execution role | 2.279.0 | fix |
 | [@aws-cdk/aws-s3-deployment:modernResource](#aws-cdkaws-s3-deploymentmodernresource) | Use the new BucketDeployment resource | 2.279.0 | temporary |
 | [@aws-cdk/aws-stepfunctions-tasks:callAwsServiceCrossRegionDedicatedFunction](#aws-cdkaws-stepfunctions-taskscallawsservicecrossregiondedicatedfunction) | When enabled, each CallAwsServiceCrossRegion task gets its own Lambda function and execution role | 2.279.0 | fix |
-| [@aws-cdk/aws-ecs-patterns:useRuntimePlatformInScheduledFargateTask](#aws-cdkaws-ecs-patternsuseruntimeplatforminscheduledfargatetask) | When enabled, ScheduledFargateTask uses the runtimePlatform from scheduledFargateTaskImageOptions | V2NEXT | fix |
+| [@aws-cdk/aws-ecs-patterns:useRuntimePlatformInScheduledFargateTask](#aws-cdkaws-ecs-patternsuseruntimeplatforminscheduledfargatetask) | When enabled, ScheduledFargateTask uses runtimePlatform for the task definition it creates | V2NEXT | fix |
 
 <!-- END table -->
 
@@ -2786,17 +2786,17 @@ deployment, so let running executions finish first.
 
 ### @aws-cdk/aws-ecs-patterns:useRuntimePlatformInScheduledFargateTask
 
-*When enabled, ScheduledFargateTask uses the runtimePlatform from scheduledFargateTaskImageOptions*
+*When enabled, ScheduledFargateTask uses runtimePlatform for the task definition it creates*
 
 Flag type: Backwards incompatible bugfix
 
-When this feature flag is enabled, `ScheduledFargateTask` passes
-`scheduledFargateTaskImageOptions.runtimePlatform` to the task definition it creates, so the task runs on the
-given CPU architecture and operating system.
+When this feature flag is enabled, `ScheduledFargateTask` passes `runtimePlatform` to the task
+definition it creates, so the task runs on the given CPU architecture and operating system. The property can be
+set on the construct itself or in `scheduledFargateTaskImageOptions`, which takes precedence.
 
-When this feature flag is disabled, the property is ignored and the task always runs on Linux with the
-X86_64 architecture. If another platform is set, CDK shows a warning, which makes `cdk synth --strict` fail.
-Enable the flag, remove the property, or acknowledge the warning
+When this feature flag is disabled, the property is ignored in both places and the task always runs on Linux
+with the X86_64 architecture. If `scheduledFargateTaskImageOptions` sets another platform, CDK shows a warning,
+which makes `cdk synth --strict` fail. Enable the flag, remove the property, or acknowledge the warning
 `@aws-cdk/aws-ecs-patterns:scheduledFargateTaskRuntimePlatformIgnored`.
 
 The new behavior is not the default for existing projects, because the image might not support the platform
