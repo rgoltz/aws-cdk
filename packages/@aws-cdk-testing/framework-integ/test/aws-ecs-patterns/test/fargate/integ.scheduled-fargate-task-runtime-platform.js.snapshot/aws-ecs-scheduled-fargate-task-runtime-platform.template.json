@@ -169,7 +169,7 @@
   "FargateCluster7CCD5F93": {
    "Type": "AWS::ECS::Cluster"
   },
-  "ScheduledFargateTaskScheduledEventRule2B79E34F": {
+  "PlatformInImageOptionsScheduledEventRule093C1334": {
    "Type": "AWS::Events::Rule",
    "Properties": {
     "ScheduleExpression": "rate(2 minutes)",
@@ -190,7 +190,7 @@
          "SecurityGroups": [
           {
            "Fn::GetAtt": [
-            "ScheduledFargateTaskScheduledTaskDefSecurityGroupE075BC19",
+            "PlatformInImageOptionsScheduledTaskDefSecurityGroup8FAF8856",
             "GroupId"
            ]
           }
@@ -204,14 +204,14 @@
        },
        "TaskCount": 1,
        "TaskDefinitionArn": {
-        "Ref": "ScheduledFargateTaskScheduledTaskDef521FA675"
+        "Ref": "PlatformInImageOptionsScheduledTaskDef57D71BBD"
        }
       },
       "Id": "Target0",
       "Input": "{}",
       "RoleArn": {
        "Fn::GetAtt": [
-        "ScheduledFargateTaskScheduledTaskDefEventsRole6CE19522",
+        "PlatformInImageOptionsScheduledTaskDefEventsRole36346658",
         "Arn"
        ]
       }
@@ -219,7 +219,7 @@
     ]
    }
   },
-  "ScheduledFargateTaskScheduledTaskDefTaskRoleD0FF16AD": {
+  "PlatformInImageOptionsScheduledTaskDefTaskRole8D5ACB28": {
    "Type": "AWS::IAM::Role",
    "Properties": {
     "AssumeRolePolicyDocument": {
@@ -236,7 +236,7 @@
     }
    }
   },
-  "ScheduledFargateTaskScheduledTaskDef521FA675": {
+  "PlatformInImageOptionsScheduledTaskDef57D71BBD": {
    "Type": "AWS::ECS::TaskDefinition",
    "Properties": {
     "ContainerDefinitions": [
@@ -252,9 +252,9 @@
        "LogDriver": "awslogs",
        "Options": {
         "awslogs-group": {
-         "Ref": "ScheduledFargateTaskScheduledTaskDefScheduledContainerLogGroup4134B16C"
+         "Ref": "PlatformInImageOptionsScheduledTaskDefScheduledContainerLogGroupFF46D5DF"
         },
-        "awslogs-stream-prefix": "ScheduledFargateTask",
+        "awslogs-stream-prefix": "PlatformInImageOptions",
         "awslogs-region": {
          "Ref": "AWS::Region"
         }
@@ -266,11 +266,11 @@
     "Cpu": "256",
     "ExecutionRoleArn": {
      "Fn::GetAtt": [
-      "ScheduledFargateTaskScheduledTaskDefExecutionRoleD37356D5",
+      "PlatformInImageOptionsScheduledTaskDefExecutionRoleE5BFE17B",
       "Arn"
      ]
     },
-    "Family": "awsecsscheduledfargatetaskruntimeplatformScheduledFargateTaskScheduledTaskDefC350D427",
+    "Family": "awsecsscheduledfargatetaskruntimeplatformPlatformInImageOptionsScheduledTaskDef2DF9C205",
     "Memory": "512",
     "NetworkMode": "awsvpc",
     "RequiresCompatibilities": [
@@ -282,18 +282,18 @@
     },
     "TaskRoleArn": {
      "Fn::GetAtt": [
-      "ScheduledFargateTaskScheduledTaskDefTaskRoleD0FF16AD",
+      "PlatformInImageOptionsScheduledTaskDefTaskRole8D5ACB28",
       "Arn"
      ]
     }
    }
   },
-  "ScheduledFargateTaskScheduledTaskDefScheduledContainerLogGroup4134B16C": {
+  "PlatformInImageOptionsScheduledTaskDefScheduledContainerLogGroupFF46D5DF": {
    "Type": "AWS::Logs::LogGroup",
    "UpdateReplacePolicy": "Retain",
    "DeletionPolicy": "Retain"
   },
-  "ScheduledFargateTaskScheduledTaskDefExecutionRoleD37356D5": {
+  "PlatformInImageOptionsScheduledTaskDefExecutionRoleE5BFE17B": {
    "Type": "AWS::IAM::Role",
    "Properties": {
     "AssumeRolePolicyDocument": {
@@ -310,7 +310,7 @@
     }
    }
   },
-  "ScheduledFargateTaskScheduledTaskDefExecutionRoleDefaultPolicy3E3AEE49": {
+  "PlatformInImageOptionsScheduledTaskDefExecutionRoleDefaultPolicy683A3FE6": {
    "Type": "AWS::IAM::Policy",
    "Properties": {
     "PolicyDocument": {
@@ -323,7 +323,7 @@
        "Effect": "Allow",
        "Resource": {
         "Fn::GetAtt": [
-         "ScheduledFargateTaskScheduledTaskDefScheduledContainerLogGroup4134B16C",
+         "PlatformInImageOptionsScheduledTaskDefScheduledContainerLogGroupFF46D5DF",
          "Arn"
         ]
        }
@@ -331,15 +331,15 @@
      ],
      "Version": "2012-10-17"
     },
-    "PolicyName": "ScheduledFargateTaskScheduledTaskDefExecutionRoleDefaultPolicy3E3AEE49",
+    "PolicyName": "PlatformInImageOptionsScheduledTaskDefExecutionRoleDefaultPolicy683A3FE6",
     "Roles": [
      {
-      "Ref": "ScheduledFargateTaskScheduledTaskDefExecutionRoleD37356D5"
+      "Ref": "PlatformInImageOptionsScheduledTaskDefExecutionRoleE5BFE17B"
      }
     ]
    }
   },
-  "ScheduledFargateTaskScheduledTaskDefEventsRole6CE19522": {
+  "PlatformInImageOptionsScheduledTaskDefEventsRole36346658": {
    "Type": "AWS::IAM::Role",
    "Properties": {
     "AssumeRolePolicyDocument": {
@@ -356,7 +356,7 @@
     }
    }
   },
-  "ScheduledFargateTaskScheduledTaskDefEventsRoleDefaultPolicy4903ED72": {
+  "PlatformInImageOptionsScheduledTaskDefEventsRoleDefaultPolicy4254366E": {
    "Type": "AWS::IAM::Policy",
    "Properties": {
     "PolicyDocument": {
@@ -375,7 +375,7 @@
        },
        "Effect": "Allow",
        "Resource": {
-        "Ref": "ScheduledFargateTaskScheduledTaskDef521FA675"
+        "Ref": "PlatformInImageOptionsScheduledTaskDef57D71BBD"
        }
       },
       {
@@ -408,13 +408,13 @@
        "Resource": [
         {
          "Fn::GetAtt": [
-          "ScheduledFargateTaskScheduledTaskDefExecutionRoleD37356D5",
+          "PlatformInImageOptionsScheduledTaskDefExecutionRoleE5BFE17B",
           "Arn"
          ]
         },
         {
          "Fn::GetAtt": [
-          "ScheduledFargateTaskScheduledTaskDefTaskRoleD0FF16AD",
+          "PlatformInImageOptionsScheduledTaskDefTaskRole8D5ACB28",
           "Arn"
          ]
         }
@@ -423,18 +423,296 @@
      ],
      "Version": "2012-10-17"
     },
-    "PolicyName": "ScheduledFargateTaskScheduledTaskDefEventsRoleDefaultPolicy4903ED72",
+    "PolicyName": "PlatformInImageOptionsScheduledTaskDefEventsRoleDefaultPolicy4254366E",
     "Roles": [
      {
-      "Ref": "ScheduledFargateTaskScheduledTaskDefEventsRole6CE19522"
+      "Ref": "PlatformInImageOptionsScheduledTaskDefEventsRole36346658"
      }
     ]
    }
   },
-  "ScheduledFargateTaskScheduledTaskDefSecurityGroupE075BC19": {
+  "PlatformInImageOptionsScheduledTaskDefSecurityGroup8FAF8856": {
    "Type": "AWS::EC2::SecurityGroup",
    "Properties": {
-    "GroupDescription": "aws-ecs-scheduled-fargate-task-runtime-platform/ScheduledFargateTask/ScheduledTaskDef/SecurityGroup",
+    "GroupDescription": "aws-ecs-scheduled-fargate-task-runtime-platform/PlatformInImageOptions/ScheduledTaskDef/SecurityGroup",
+    "SecurityGroupEgress": [
+     {
+      "CidrIp": "0.0.0.0/0",
+      "Description": "Allow all outbound traffic by default",
+      "IpProtocol": "-1"
+     }
+    ],
+    "VpcId": {
+     "Ref": "Vpc8378EB38"
+    }
+   }
+  },
+  "PlatformOnConstructScheduledEventRuleC1263BDA": {
+   "Type": "AWS::Events::Rule",
+   "Properties": {
+    "ScheduleExpression": "rate(2 minutes)",
+    "State": "ENABLED",
+    "Targets": [
+     {
+      "Arn": {
+       "Fn::GetAtt": [
+        "FargateCluster7CCD5F93",
+        "Arn"
+       ]
+      },
+      "EcsParameters": {
+       "LaunchType": "FARGATE",
+       "NetworkConfiguration": {
+        "AwsVpcConfiguration": {
+         "AssignPublicIp": "ENABLED",
+         "SecurityGroups": [
+          {
+           "Fn::GetAtt": [
+            "PlatformOnConstructScheduledTaskDefSecurityGroupC2A49256",
+            "GroupId"
+           ]
+          }
+         ],
+         "Subnets": [
+          {
+           "Ref": "VpcPublicSubnet1Subnet5C2D37C4"
+          }
+         ]
+        }
+       },
+       "TaskCount": 1,
+       "TaskDefinitionArn": {
+        "Ref": "PlatformOnConstructScheduledTaskDef42C8D67C"
+       }
+      },
+      "Id": "Target0",
+      "Input": "{}",
+      "RoleArn": {
+       "Fn::GetAtt": [
+        "PlatformOnConstructScheduledTaskDefEventsRoleB6FF26D9",
+        "Arn"
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "PlatformOnConstructScheduledTaskDefTaskRole5690F00C": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "ecs-tasks.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    }
+   }
+  },
+  "PlatformOnConstructScheduledTaskDef42C8D67C": {
+   "Type": "AWS::ECS::TaskDefinition",
+   "Properties": {
+    "ContainerDefinitions": [
+     {
+      "Command": [
+       "sh",
+       "-c",
+       "uname -m && [ \"$(uname -m)\" = \"aarch64\" ]"
+      ],
+      "Essential": true,
+      "Image": "public.ecr.aws/docker/library/busybox:latest",
+      "LogConfiguration": {
+       "LogDriver": "awslogs",
+       "Options": {
+        "awslogs-group": {
+         "Ref": "PlatformOnConstructScheduledTaskDefScheduledContainerLogGroupAF13DD80"
+        },
+        "awslogs-stream-prefix": "PlatformOnConstruct",
+        "awslogs-region": {
+         "Ref": "AWS::Region"
+        }
+       }
+      },
+      "Name": "ScheduledContainer"
+     }
+    ],
+    "Cpu": "256",
+    "ExecutionRoleArn": {
+     "Fn::GetAtt": [
+      "PlatformOnConstructScheduledTaskDefExecutionRole6C336854",
+      "Arn"
+     ]
+    },
+    "Family": "awsecsscheduledfargatetaskruntimeplatformPlatformOnConstructScheduledTaskDef0824EBD8",
+    "Memory": "512",
+    "NetworkMode": "awsvpc",
+    "RequiresCompatibilities": [
+     "FARGATE"
+    ],
+    "RuntimePlatform": {
+     "CpuArchitecture": "ARM64",
+     "OperatingSystemFamily": "LINUX"
+    },
+    "TaskRoleArn": {
+     "Fn::GetAtt": [
+      "PlatformOnConstructScheduledTaskDefTaskRole5690F00C",
+      "Arn"
+     ]
+    }
+   }
+  },
+  "PlatformOnConstructScheduledTaskDefScheduledContainerLogGroupAF13DD80": {
+   "Type": "AWS::Logs::LogGroup",
+   "UpdateReplacePolicy": "Retain",
+   "DeletionPolicy": "Retain"
+  },
+  "PlatformOnConstructScheduledTaskDefExecutionRole6C336854": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "ecs-tasks.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    }
+   }
+  },
+  "PlatformOnConstructScheduledTaskDefExecutionRoleDefaultPolicyAB24CC9F": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "logs:CreateLogStream",
+        "logs:PutLogEvents"
+       ],
+       "Effect": "Allow",
+       "Resource": {
+        "Fn::GetAtt": [
+         "PlatformOnConstructScheduledTaskDefScheduledContainerLogGroupAF13DD80",
+         "Arn"
+        ]
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "PlatformOnConstructScheduledTaskDefExecutionRoleDefaultPolicyAB24CC9F",
+    "Roles": [
+     {
+      "Ref": "PlatformOnConstructScheduledTaskDefExecutionRole6C336854"
+     }
+    ]
+   }
+  },
+  "PlatformOnConstructScheduledTaskDefEventsRoleB6FF26D9": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "events.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    }
+   }
+  },
+  "PlatformOnConstructScheduledTaskDefEventsRoleDefaultPolicy6BE569AA": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": "ecs:RunTask",
+       "Condition": {
+        "ArnEquals": {
+         "ecs:cluster": {
+          "Fn::GetAtt": [
+           "FargateCluster7CCD5F93",
+           "Arn"
+          ]
+         }
+        }
+       },
+       "Effect": "Allow",
+       "Resource": {
+        "Ref": "PlatformOnConstructScheduledTaskDef42C8D67C"
+       }
+      },
+      {
+       "Action": "ecs:TagResource",
+       "Effect": "Allow",
+       "Resource": {
+        "Fn::Join": [
+         "",
+         [
+          "arn:",
+          {
+           "Ref": "AWS::Partition"
+          },
+          ":ecs:",
+          {
+           "Ref": "AWS::Region"
+          },
+          ":*:task/",
+          {
+           "Ref": "FargateCluster7CCD5F93"
+          },
+          "/*"
+         ]
+        ]
+       }
+      },
+      {
+       "Action": "iam:PassRole",
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "PlatformOnConstructScheduledTaskDefExecutionRole6C336854",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::GetAtt": [
+          "PlatformOnConstructScheduledTaskDefTaskRole5690F00C",
+          "Arn"
+         ]
+        }
+       ]
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "PlatformOnConstructScheduledTaskDefEventsRoleDefaultPolicy6BE569AA",
+    "Roles": [
+     {
+      "Ref": "PlatformOnConstructScheduledTaskDefEventsRoleB6FF26D9"
+     }
+    ]
+   }
+  },
+  "PlatformOnConstructScheduledTaskDefSecurityGroupC2A49256": {
+   "Type": "AWS::EC2::SecurityGroup",
+   "Properties": {
+    "GroupDescription": "aws-ecs-scheduled-fargate-task-runtime-platform/PlatformOnConstruct/ScheduledTaskDef/SecurityGroup",
     "SecurityGroupEgress": [
      {
       "CidrIp": "0.0.0.0/0",
@@ -460,12 +738,20 @@
     "Name": "aws-ecs-scheduled-fargate-task-runtime-platform:ExportsOutputFnGetAttFargateCluster7CCD5F93Arn6DE36182"
    }
   },
-  "ExportsOutputRefScheduledFargateTaskScheduledEventRule2B79E34F077F3C36": {
+  "ExportsOutputRefPlatformInImageOptionsScheduledEventRule093C13341174CD21": {
    "Value": {
-    "Ref": "ScheduledFargateTaskScheduledEventRule2B79E34F"
+    "Ref": "PlatformInImageOptionsScheduledEventRule093C1334"
    },
    "Export": {
-    "Name": "aws-ecs-scheduled-fargate-task-runtime-platform:ExportsOutputRefScheduledFargateTaskScheduledEventRule2B79E34F077F3C36"
+    "Name": "aws-ecs-scheduled-fargate-task-runtime-platform:ExportsOutputRefPlatformInImageOptionsScheduledEventRule093C13341174CD21"
+   }
+  },
+  "ExportsOutputRefPlatformOnConstructScheduledEventRuleC1263BDACF1DF896": {
+   "Value": {
+    "Ref": "PlatformOnConstructScheduledEventRuleC1263BDA"
+   },
+   "Export": {
+    "Name": "aws-ecs-scheduled-fargate-task-runtime-platform:ExportsOutputRefPlatformOnConstructScheduledEventRuleC1263BDACF1DF896"
    }
   }
  },

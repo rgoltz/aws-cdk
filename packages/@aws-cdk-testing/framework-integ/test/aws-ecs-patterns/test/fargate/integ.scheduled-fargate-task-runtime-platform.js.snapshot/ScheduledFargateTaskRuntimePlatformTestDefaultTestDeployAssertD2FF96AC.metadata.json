@@ -16,7 +16,7 @@
         "synthesize (/home/user/aws-cdk/packages/aws-cdk-lib/core/lib/private/synthesis.js:72:36)",
         "App.synth (/home/user/aws-cdk/packages/aws-cdk-lib/core/lib/stage.js:230:96)",
         "App.synth (/home/user/aws-cdk/packages/aws-cdk-lib/core/lib/app.js:234:27)",
-        "Object.<anonymous> (/home/user/aws-cdk/packages/@aws-cdk-testing/framework-integ/test/aws-ecs-patterns/test/fargate/integ.scheduled-fargate-task-runtime-platform.js:101:5)",
+        "Object.<anonymous> (/home/user/aws-cdk/packages/@aws-cdk-testing/framework-integ/test/aws-ecs-patterns/test/fargate/integ.scheduled-fargate-task-runtime-platform.js:111:5)",
         "Module._compile (node:internal/modules/cjs/loader:1781:14)",
         "Object..js (node:internal/modules/cjs/loader:1913:10)",
         "Module.load (node:internal/modules/cjs/loader:1505:32)",
@@ -43,7 +43,7 @@
       "data": "CheckBootstrapVersion"
     }
   ],
-  "/ScheduledFargateTaskRuntimePlatformTest/DefaultTest/DeployAssert/AwsApiCallECSlistTasks9c1131913e1099beab0bb2611ca783c3/Default": [
+  "/ScheduledFargateTaskRuntimePlatformTest/DefaultTest/DeployAssert/AwsApiCallECSlistTasksca3cb4d6c27f67942a2547d839b73f36/Default": [
     {
       "type": "aws:cdk:analytics:construct",
       "data": "*"
@@ -65,10 +65,10 @@
       "data": "*"
     }
   ],
-  "/ScheduledFargateTaskRuntimePlatformTest/DefaultTest/DeployAssert/AwsApiCallECSlistTasks9c1131913e1099beab0bb2611ca783c3/AssertionResults": [
+  "/ScheduledFargateTaskRuntimePlatformTest/DefaultTest/DeployAssert/AwsApiCallECSlistTasksca3cb4d6c27f67942a2547d839b73f36/AssertionResults": [
     {
       "type": "aws:cdk:logicalId",
-      "data": "AssertionResultsAwsApiCallECSlistTasks9c1131913e1099beab0bb2611ca783c3"
+      "data": "AssertionResultsAwsApiCallECSlistTasksca3cb4d6c27f67942a2547d839b73f36"
     }
   ],
   "/ScheduledFargateTaskRuntimePlatformTest/DefaultTest/DeployAssert/SingletonFunction1488541a7b23466481b69b4408076b81/Role": [
@@ -107,7 +107,7 @@
       "data": "SingletonFunction5c1898e096fb4e3e95d5f6c67f3ce41aHandlerADF3E6EA"
     }
   ],
-  "/ScheduledFargateTaskRuntimePlatformTest/DefaultTest/DeployAssert/AwsApiCallECSdescribeTasks38316b6309c174c5fe8b3150f574af13/Default": [
+  "/ScheduledFargateTaskRuntimePlatformTest/DefaultTest/DeployAssert/AwsApiCallECSdescribeTasks837235cc5465893a25e87c656edfd8f3/Default": [
     {
       "type": "aws:cdk:analytics:construct",
       "data": "*"
@@ -121,13 +121,67 @@
       "data": "*"
     }
   ],
-  "/ScheduledFargateTaskRuntimePlatformTest/DefaultTest/DeployAssert/AwsApiCallECSdescribeTasks38316b6309c174c5fe8b3150f574af13/AssertionResults": [
+  "/ScheduledFargateTaskRuntimePlatformTest/DefaultTest/DeployAssert/AwsApiCallECSdescribeTasks837235cc5465893a25e87c656edfd8f3/AssertionResults": [
     {
       "type": "aws:cdk:logicalId",
-      "data": "AssertionResultsAwsApiCallECSdescribeTasks38316b6309c174c5fe8b3150f574af13"
+      "data": "AssertionResultsAwsApiCallECSdescribeTasks837235cc5465893a25e87c656edfd8f3"
     }
   ],
-  "/ScheduledFargateTaskRuntimePlatformTest/DefaultTest/DeployAssert/AwsApiCallEventBridgedisableRuledcbb4393e596785aa4b878314277a906/Default": [
+  "/ScheduledFargateTaskRuntimePlatformTest/DefaultTest/DeployAssert/AwsApiCallECSlistTasks11d4eb66248663892d1e863975f8f7e8/Default": [
+    {
+      "type": "aws:cdk:analytics:construct",
+      "data": "*"
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": "*"
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": "*"
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": "*"
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": "*"
+    }
+  ],
+  "/ScheduledFargateTaskRuntimePlatformTest/DefaultTest/DeployAssert/AwsApiCallECSlistTasks11d4eb66248663892d1e863975f8f7e8/AssertionResults": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "AssertionResultsAwsApiCallECSlistTasks11d4eb66248663892d1e863975f8f7e8"
+    }
+  ],
+  "/ScheduledFargateTaskRuntimePlatformTest/DefaultTest/DeployAssert/AwsApiCallECSdescribeTasks891c288ee8d8def0e5b9d5952a6ce4f4/Default": [
+    {
+      "type": "aws:cdk:analytics:construct",
+      "data": "*"
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": "*"
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": "*"
+    }
+  ],
+  "/ScheduledFargateTaskRuntimePlatformTest/DefaultTest/DeployAssert/AwsApiCallECSdescribeTasks891c288ee8d8def0e5b9d5952a6ce4f4/AssertionResults": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "AssertionResultsAwsApiCallECSdescribeTasks891c288ee8d8def0e5b9d5952a6ce4f4"
+    }
+  ],
+  "/ScheduledFargateTaskRuntimePlatformTest/DefaultTest/DeployAssert/AwsApiCallEventBridgedisableRuleb324aa687c5136eda0c8e80767b472ed/Default": [
+    {
+      "type": "aws:cdk:analytics:construct",
+      "data": "*"
+    }
+  ],
+  "/ScheduledFargateTaskRuntimePlatformTest/DefaultTest/DeployAssert/AwsApiCallEventBridgedisableRulef16ceb1d788df66305b3a5ec00f3f338/Default": [
     {
       "type": "aws:cdk:analytics:construct",
       "data": "*"
@@ -153,46 +207,88 @@
       "data": "AssertionResultsAwsApiCallECSlistTasks226ea54e70b75abc6df2794afd52f384"
     }
   ],
-  "/ScheduledFargateTaskRuntimePlatformTest/DefaultTest/DeployAssert/AwsApiCallECSlistTasks9c1131913e1099beab0bb2611ca783c3/Default/Default": [
+  "/ScheduledFargateTaskRuntimePlatformTest/DefaultTest/DeployAssert/AwsApiCallECSlistTasksca3cb4d6c27f67942a2547d839b73f36/Default/Default": [
     {
       "type": "aws:cdk:logicalId",
-      "data": "AwsApiCallECSlistTasks9c1131913e1099beab0bb2611ca783c3"
+      "data": "AwsApiCallECSlistTasksca3cb4d6c27f67942a2547d839b73f36"
     }
   ],
-  "/ScheduledFargateTaskRuntimePlatformTest/DefaultTest/DeployAssert/AwsApiCallECSlistTasks9c1131913e1099beab0bb2611ca783c3/WaitFor/Role": [
+  "/ScheduledFargateTaskRuntimePlatformTest/DefaultTest/DeployAssert/AwsApiCallECSlistTasksca3cb4d6c27f67942a2547d839b73f36/WaitFor/Role": [
     {
       "type": "aws:cdk:logicalId",
-      "data": "AwsApiCallECSlistTasks9c1131913e1099beab0bb2611ca783c3WaitForRole61369F62"
+      "data": "AwsApiCallECSlistTasksca3cb4d6c27f67942a2547d839b73f36WaitForRole78EBDE5C"
     }
   ],
-  "/ScheduledFargateTaskRuntimePlatformTest/DefaultTest/DeployAssert/AwsApiCallECSlistTasks9c1131913e1099beab0bb2611ca783c3/WaitFor/Resource": [
+  "/ScheduledFargateTaskRuntimePlatformTest/DefaultTest/DeployAssert/AwsApiCallECSlistTasksca3cb4d6c27f67942a2547d839b73f36/WaitFor/Resource": [
     {
       "type": "aws:cdk:logicalId",
-      "data": "AwsApiCallECSlistTasks9c1131913e1099beab0bb2611ca783c3WaitFor2E0BD9F5"
+      "data": "AwsApiCallECSlistTasksca3cb4d6c27f67942a2547d839b73f36WaitForB685BF88"
     }
   ],
-  "/ScheduledFargateTaskRuntimePlatformTest/DefaultTest/DeployAssert/AwsApiCallECSdescribeTasks38316b6309c174c5fe8b3150f574af13/Default/Default": [
+  "/ScheduledFargateTaskRuntimePlatformTest/DefaultTest/DeployAssert/AwsApiCallECSdescribeTasks837235cc5465893a25e87c656edfd8f3/Default/Default": [
     {
       "type": "aws:cdk:logicalId",
-      "data": "AwsApiCallECSdescribeTasks38316b6309c174c5fe8b3150f574af13"
+      "data": "AwsApiCallECSdescribeTasks837235cc5465893a25e87c656edfd8f3"
     }
   ],
-  "/ScheduledFargateTaskRuntimePlatformTest/DefaultTest/DeployAssert/AwsApiCallECSdescribeTasks38316b6309c174c5fe8b3150f574af13/WaitFor/Role": [
+  "/ScheduledFargateTaskRuntimePlatformTest/DefaultTest/DeployAssert/AwsApiCallECSdescribeTasks837235cc5465893a25e87c656edfd8f3/WaitFor/Role": [
     {
       "type": "aws:cdk:logicalId",
-      "data": "AwsApiCallECSdescribeTasks38316b6309c174c5fe8b3150f574af13WaitForRoleC4A854C7"
+      "data": "AwsApiCallECSdescribeTasks837235cc5465893a25e87c656edfd8f3WaitForRole95031FA6"
     }
   ],
-  "/ScheduledFargateTaskRuntimePlatformTest/DefaultTest/DeployAssert/AwsApiCallECSdescribeTasks38316b6309c174c5fe8b3150f574af13/WaitFor/Resource": [
+  "/ScheduledFargateTaskRuntimePlatformTest/DefaultTest/DeployAssert/AwsApiCallECSdescribeTasks837235cc5465893a25e87c656edfd8f3/WaitFor/Resource": [
     {
       "type": "aws:cdk:logicalId",
-      "data": "AwsApiCallECSdescribeTasks38316b6309c174c5fe8b3150f574af13WaitFor1C4F22D4"
+      "data": "AwsApiCallECSdescribeTasks837235cc5465893a25e87c656edfd8f3WaitFor018738B5"
     }
   ],
-  "/ScheduledFargateTaskRuntimePlatformTest/DefaultTest/DeployAssert/AwsApiCallEventBridgedisableRuledcbb4393e596785aa4b878314277a906/Default/Default": [
+  "/ScheduledFargateTaskRuntimePlatformTest/DefaultTest/DeployAssert/AwsApiCallECSlistTasks11d4eb66248663892d1e863975f8f7e8/Default/Default": [
     {
       "type": "aws:cdk:logicalId",
-      "data": "AwsApiCallEventBridgedisableRuledcbb4393e596785aa4b878314277a906"
+      "data": "AwsApiCallECSlistTasks11d4eb66248663892d1e863975f8f7e8"
+    }
+  ],
+  "/ScheduledFargateTaskRuntimePlatformTest/DefaultTest/DeployAssert/AwsApiCallECSlistTasks11d4eb66248663892d1e863975f8f7e8/WaitFor/Role": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "AwsApiCallECSlistTasks11d4eb66248663892d1e863975f8f7e8WaitForRole135A6B84"
+    }
+  ],
+  "/ScheduledFargateTaskRuntimePlatformTest/DefaultTest/DeployAssert/AwsApiCallECSlistTasks11d4eb66248663892d1e863975f8f7e8/WaitFor/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "AwsApiCallECSlistTasks11d4eb66248663892d1e863975f8f7e8WaitFor631B3E3E"
+    }
+  ],
+  "/ScheduledFargateTaskRuntimePlatformTest/DefaultTest/DeployAssert/AwsApiCallECSdescribeTasks891c288ee8d8def0e5b9d5952a6ce4f4/Default/Default": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "AwsApiCallECSdescribeTasks891c288ee8d8def0e5b9d5952a6ce4f4"
+    }
+  ],
+  "/ScheduledFargateTaskRuntimePlatformTest/DefaultTest/DeployAssert/AwsApiCallECSdescribeTasks891c288ee8d8def0e5b9d5952a6ce4f4/WaitFor/Role": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "AwsApiCallECSdescribeTasks891c288ee8d8def0e5b9d5952a6ce4f4WaitForRole6811E4B5"
+    }
+  ],
+  "/ScheduledFargateTaskRuntimePlatformTest/DefaultTest/DeployAssert/AwsApiCallECSdescribeTasks891c288ee8d8def0e5b9d5952a6ce4f4/WaitFor/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "AwsApiCallECSdescribeTasks891c288ee8d8def0e5b9d5952a6ce4f4WaitFor7A64542E"
+    }
+  ],
+  "/ScheduledFargateTaskRuntimePlatformTest/DefaultTest/DeployAssert/AwsApiCallEventBridgedisableRuleb324aa687c5136eda0c8e80767b472ed/Default/Default": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "AwsApiCallEventBridgedisableRuleb324aa687c5136eda0c8e80767b472ed"
+    }
+  ],
+  "/ScheduledFargateTaskRuntimePlatformTest/DefaultTest/DeployAssert/AwsApiCallEventBridgedisableRulef16ceb1d788df66305b3a5ec00f3f338/Default/Default": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "AwsApiCallEventBridgedisableRulef16ceb1d788df66305b3a5ec00f3f338"
     }
   ],
   "/ScheduledFargateTaskRuntimePlatformTest/DefaultTest/DeployAssert/AwsApiCallECSlistTasks226ea54e70b75abc6df2794afd52f384/Default/Default": [
@@ -213,28 +309,52 @@
       "data": "AwsApiCallECSlistTasks226ea54e70b75abc6df2794afd52f384WaitForD272E103"
     }
   ],
-  "/ScheduledFargateTaskRuntimePlatformTest/DefaultTest/DeployAssert/AwsApiCallECSlistTasks9c1131913e1099beab0bb2611ca783c3/WaitFor/IsCompleteProvider/Invoke": [
+  "/ScheduledFargateTaskRuntimePlatformTest/DefaultTest/DeployAssert/AwsApiCallECSlistTasksca3cb4d6c27f67942a2547d839b73f36/WaitFor/IsCompleteProvider/Invoke": [
     {
       "type": "aws:cdk:logicalId",
-      "data": "AwsApiCallECSlistTasks9c1131913e1099beab0bb2611ca783c3WaitForIsCompleteProviderInvoke74752640"
+      "data": "AwsApiCallECSlistTasksca3cb4d6c27f67942a2547d839b73f36WaitForIsCompleteProviderInvoke187DA952"
     }
   ],
-  "/ScheduledFargateTaskRuntimePlatformTest/DefaultTest/DeployAssert/AwsApiCallECSlistTasks9c1131913e1099beab0bb2611ca783c3/WaitFor/TimeoutProvider/Invoke": [
+  "/ScheduledFargateTaskRuntimePlatformTest/DefaultTest/DeployAssert/AwsApiCallECSlistTasksca3cb4d6c27f67942a2547d839b73f36/WaitFor/TimeoutProvider/Invoke": [
     {
       "type": "aws:cdk:logicalId",
-      "data": "AwsApiCallECSlistTasks9c1131913e1099beab0bb2611ca783c3WaitForTimeoutProviderInvokeE696809B"
+      "data": "AwsApiCallECSlistTasksca3cb4d6c27f67942a2547d839b73f36WaitForTimeoutProviderInvokeC0226EEA"
     }
   ],
-  "/ScheduledFargateTaskRuntimePlatformTest/DefaultTest/DeployAssert/AwsApiCallECSdescribeTasks38316b6309c174c5fe8b3150f574af13/WaitFor/IsCompleteProvider/Invoke": [
+  "/ScheduledFargateTaskRuntimePlatformTest/DefaultTest/DeployAssert/AwsApiCallECSdescribeTasks837235cc5465893a25e87c656edfd8f3/WaitFor/IsCompleteProvider/Invoke": [
     {
       "type": "aws:cdk:logicalId",
-      "data": "AwsApiCallECSdescribeTasks38316b6309c174c5fe8b3150f574af13WaitForIsCompleteProviderInvoke13446BFF"
+      "data": "AwsApiCallECSdescribeTasks837235cc5465893a25e87c656edfd8f3WaitForIsCompleteProviderInvoke26CD5D50"
     }
   ],
-  "/ScheduledFargateTaskRuntimePlatformTest/DefaultTest/DeployAssert/AwsApiCallECSdescribeTasks38316b6309c174c5fe8b3150f574af13/WaitFor/TimeoutProvider/Invoke": [
+  "/ScheduledFargateTaskRuntimePlatformTest/DefaultTest/DeployAssert/AwsApiCallECSdescribeTasks837235cc5465893a25e87c656edfd8f3/WaitFor/TimeoutProvider/Invoke": [
     {
       "type": "aws:cdk:logicalId",
-      "data": "AwsApiCallECSdescribeTasks38316b6309c174c5fe8b3150f574af13WaitForTimeoutProviderInvoke2EE1A01B"
+      "data": "AwsApiCallECSdescribeTasks837235cc5465893a25e87c656edfd8f3WaitForTimeoutProviderInvoke3B03A4A5"
+    }
+  ],
+  "/ScheduledFargateTaskRuntimePlatformTest/DefaultTest/DeployAssert/AwsApiCallECSlistTasks11d4eb66248663892d1e863975f8f7e8/WaitFor/IsCompleteProvider/Invoke": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "AwsApiCallECSlistTasks11d4eb66248663892d1e863975f8f7e8WaitForIsCompleteProviderInvokeFE0EF061"
+    }
+  ],
+  "/ScheduledFargateTaskRuntimePlatformTest/DefaultTest/DeployAssert/AwsApiCallECSlistTasks11d4eb66248663892d1e863975f8f7e8/WaitFor/TimeoutProvider/Invoke": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "AwsApiCallECSlistTasks11d4eb66248663892d1e863975f8f7e8WaitForTimeoutProviderInvoke327781A3"
+    }
+  ],
+  "/ScheduledFargateTaskRuntimePlatformTest/DefaultTest/DeployAssert/AwsApiCallECSdescribeTasks891c288ee8d8def0e5b9d5952a6ce4f4/WaitFor/IsCompleteProvider/Invoke": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "AwsApiCallECSdescribeTasks891c288ee8d8def0e5b9d5952a6ce4f4WaitForIsCompleteProviderInvokeD0AB7EE0"
+    }
+  ],
+  "/ScheduledFargateTaskRuntimePlatformTest/DefaultTest/DeployAssert/AwsApiCallECSdescribeTasks891c288ee8d8def0e5b9d5952a6ce4f4/WaitFor/TimeoutProvider/Invoke": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "AwsApiCallECSdescribeTasks891c288ee8d8def0e5b9d5952a6ce4f4WaitForTimeoutProviderInvokeDA9BA6C3"
     }
   ],
   "/ScheduledFargateTaskRuntimePlatformTest/DefaultTest/DeployAssert/AwsApiCallECSlistTasks226ea54e70b75abc6df2794afd52f384/WaitFor/IsCompleteProvider/Invoke": [
