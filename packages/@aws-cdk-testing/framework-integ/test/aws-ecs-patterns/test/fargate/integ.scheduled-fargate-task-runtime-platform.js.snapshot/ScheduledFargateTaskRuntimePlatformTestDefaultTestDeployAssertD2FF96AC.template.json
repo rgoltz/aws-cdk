@@ -1,0 +1,874 @@
+{
+ "Resources": {
+  "AwsApiCallECSlistTasks9c1131913e1099beab0bb2611ca783c3": {
+   "Type": "Custom::DeployAssert@SdkCallECSlistTasks",
+   "Properties": {
+    "ServiceToken": {
+     "Fn::GetAtt": [
+      "SingletonFunction1488541a7b23466481b69b4408076b81HandlerCD40AE9F",
+      "Arn"
+     ]
+    },
+    "service": "ECS",
+    "api": "listTasks",
+    "expected": "{\"$StringLike\":\"arn:aws:ecs:.*:task/.*/.*\"}",
+    "actualPath": "taskArns.0",
+    "stateMachineArn": {
+     "Ref": "AwsApiCallECSlistTasks9c1131913e1099beab0bb2611ca783c3WaitFor2E0BD9F5"
+    },
+    "parameters": {
+     "cluster": {
+      "Fn::Join": [
+       "",
+       [
+        "\"",
+        {
+         "Fn::ImportValue": "aws-ecs-scheduled-fargate-task-runtime-platform:ExportsOutputFnGetAttFargateCluster7CCD5F93Arn6DE36182"
+        },
+        "\""
+       ]
+      ]
+     },
+     "family": "\"awsecsscheduledfargatetaskruntimeplatformScheduledFargateTaskScheduledTaskDefC350D427\"",
+     "desiredStatus": "\"STOPPED\""
+    },
+    "flattenResponse": "true",
+    "outputPaths": [
+     "taskArns.0",
+     "taskArns.0"
+    ],
+    "salt": "1798720899091"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete"
+  },
+  "AwsApiCallECSlistTasks9c1131913e1099beab0bb2611ca783c3WaitForIsCompleteProviderInvoke74752640": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "SingletonFunction76b3e830a873425f8453eddd85c86925Handler81461ECE",
+      "Arn"
+     ]
+    },
+    "Principal": {
+     "Fn::GetAtt": [
+      "AwsApiCallECSlistTasks9c1131913e1099beab0bb2611ca783c3WaitForRole61369F62",
+      "Arn"
+     ]
+    }
+   }
+  },
+  "AwsApiCallECSlistTasks9c1131913e1099beab0bb2611ca783c3WaitForTimeoutProviderInvokeE696809B": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "SingletonFunction5c1898e096fb4e3e95d5f6c67f3ce41aHandlerADF3E6EA",
+      "Arn"
+     ]
+    },
+    "Principal": {
+     "Fn::GetAtt": [
+      "AwsApiCallECSlistTasks9c1131913e1099beab0bb2611ca783c3WaitForRole61369F62",
+      "Arn"
+     ]
+    }
+   }
+  },
+  "AwsApiCallECSlistTasks9c1131913e1099beab0bb2611ca783c3WaitForRole61369F62": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Version": "2012-10-17",
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "states.amazonaws.com"
+       }
+      }
+     ]
+    },
+    "Policies": [
+     {
+      "PolicyName": "InlineInvokeFunctions",
+      "PolicyDocument": {
+       "Version": "2012-10-17",
+       "Statement": [
+        {
+         "Action": "lambda:InvokeFunction",
+         "Effect": "Allow",
+         "Resource": [
+          {
+           "Fn::GetAtt": [
+            "SingletonFunction76b3e830a873425f8453eddd85c86925Handler81461ECE",
+            "Arn"
+           ]
+          },
+          {
+           "Fn::GetAtt": [
+            "SingletonFunction5c1898e096fb4e3e95d5f6c67f3ce41aHandlerADF3E6EA",
+            "Arn"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "AwsApiCallECSlistTasks9c1131913e1099beab0bb2611ca783c3WaitFor2E0BD9F5": {
+   "Type": "AWS::StepFunctions::StateMachine",
+   "Properties": {
+    "DefinitionString": {
+     "Fn::Join": [
+      "",
+      [
+       "{\"StartAt\":\"framework-isComplete-task\",\"States\":{\"framework-isComplete-task\":{\"End\":true,\"Retry\":[{\"ErrorEquals\":[\"States.ALL\"],\"IntervalSeconds\":30,\"MaxAttempts\":20,\"BackoffRate\":1}],\"Catch\":[{\"ErrorEquals\":[\"States.ALL\"],\"Next\":\"framework-onTimeout-task\"}],\"Type\":\"Task\",\"Resource\":\"",
+       {
+        "Fn::GetAtt": [
+         "SingletonFunction76b3e830a873425f8453eddd85c86925Handler81461ECE",
+         "Arn"
+        ]
+       },
+       "\"},\"framework-onTimeout-task\":{\"End\":true,\"Type\":\"Task\",\"Resource\":\"",
+       {
+        "Fn::GetAtt": [
+         "SingletonFunction5c1898e096fb4e3e95d5f6c67f3ce41aHandlerADF3E6EA",
+         "Arn"
+        ]
+       },
+       "\"}}}"
+      ]
+     ]
+    },
+    "RoleArn": {
+     "Fn::GetAtt": [
+      "AwsApiCallECSlistTasks9c1131913e1099beab0bb2611ca783c3WaitForRole61369F62",
+      "Arn"
+     ]
+    }
+   },
+   "DependsOn": [
+    "AwsApiCallECSlistTasks9c1131913e1099beab0bb2611ca783c3WaitForRole61369F62"
+   ]
+  },
+  "SingletonFunction1488541a7b23466481b69b4408076b81Role37ABCE73": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Version": "2012-10-17",
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ]
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Sub": "arn:${AWS::Partition}:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+     }
+    ],
+    "Policies": [
+     {
+      "PolicyName": "Inline",
+      "PolicyDocument": {
+       "Version": "2012-10-17",
+       "Statement": [
+        {
+         "Action": [
+          "ecs:ListTasks"
+         ],
+         "Effect": "Allow",
+         "Resource": [
+          "*"
+         ]
+        },
+        {
+         "Action": [
+          "states:StartExecution"
+         ],
+         "Effect": "Allow",
+         "Resource": [
+          "*"
+         ]
+        },
+        {
+         "Action": [
+          "ecs:DescribeTasks"
+         ],
+         "Effect": "Allow",
+         "Resource": [
+          "*"
+         ]
+        },
+        {
+         "Action": [
+          "states:StartExecution"
+         ],
+         "Effect": "Allow",
+         "Resource": [
+          "*"
+         ]
+        },
+        {
+         "Action": [
+          "events:DisableRule"
+         ],
+         "Effect": "Allow",
+         "Resource": [
+          "*"
+         ]
+        },
+        {
+         "Action": [
+          "ecs:ListTasks"
+         ],
+         "Effect": "Allow",
+         "Resource": [
+          "*"
+         ]
+        },
+        {
+         "Action": [
+          "states:StartExecution"
+         ],
+         "Effect": "Allow",
+         "Resource": [
+          "*"
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "SingletonFunction1488541a7b23466481b69b4408076b81HandlerCD40AE9F": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Runtime": "nodejs24.x",
+    "Code": {
+     "S3Bucket": {
+      "Fn::Sub": "cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}"
+     },
+     "S3Key": "86e8ec53be4fff9d41f58213ca54291a05ae8e0a4bbbd695d7af960b57a3ed51.zip"
+    },
+    "Timeout": 120,
+    "Handler": "index.handler",
+    "Role": {
+     "Fn::GetAtt": [
+      "SingletonFunction1488541a7b23466481b69b4408076b81Role37ABCE73",
+      "Arn"
+     ]
+    },
+    "LoggingConfig": {
+     "LogFormat": "JSON",
+     "ApplicationLogLevel": "FATAL"
+    }
+   }
+  },
+  "SingletonFunction76b3e830a873425f8453eddd85c86925Role918961BB": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Version": "2012-10-17",
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ]
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Sub": "arn:${AWS::Partition}:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+     }
+    ],
+    "Policies": [
+     {
+      "PolicyName": "Inline",
+      "PolicyDocument": {
+       "Version": "2012-10-17",
+       "Statement": [
+        {
+         "Action": [
+          "ecs:ListTasks"
+         ],
+         "Effect": "Allow",
+         "Resource": [
+          "*"
+         ]
+        },
+        {
+         "Action": [
+          "ecs:DescribeTasks"
+         ],
+         "Effect": "Allow",
+         "Resource": [
+          "*"
+         ]
+        },
+        {
+         "Action": [
+          "ecs:ListTasks"
+         ],
+         "Effect": "Allow",
+         "Resource": [
+          "*"
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "SingletonFunction76b3e830a873425f8453eddd85c86925Handler81461ECE": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Runtime": "nodejs24.x",
+    "Code": {
+     "S3Bucket": {
+      "Fn::Sub": "cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}"
+     },
+     "S3Key": "86e8ec53be4fff9d41f58213ca54291a05ae8e0a4bbbd695d7af960b57a3ed51.zip"
+    },
+    "Timeout": 120,
+    "Handler": "index.isComplete",
+    "Role": {
+     "Fn::GetAtt": [
+      "SingletonFunction76b3e830a873425f8453eddd85c86925Role918961BB",
+      "Arn"
+     ]
+    },
+    "LoggingConfig": {
+     "LogFormat": "JSON",
+     "ApplicationLogLevel": "FATAL"
+    }
+   }
+  },
+  "SingletonFunction5c1898e096fb4e3e95d5f6c67f3ce41aRoleB84BD8CE": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Version": "2012-10-17",
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ]
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Sub": "arn:${AWS::Partition}:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+     }
+    ]
+   }
+  },
+  "SingletonFunction5c1898e096fb4e3e95d5f6c67f3ce41aHandlerADF3E6EA": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Runtime": "nodejs24.x",
+    "Code": {
+     "S3Bucket": {
+      "Fn::Sub": "cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}"
+     },
+     "S3Key": "86e8ec53be4fff9d41f58213ca54291a05ae8e0a4bbbd695d7af960b57a3ed51.zip"
+    },
+    "Timeout": 120,
+    "Handler": "index.onTimeout",
+    "Role": {
+     "Fn::GetAtt": [
+      "SingletonFunction5c1898e096fb4e3e95d5f6c67f3ce41aRoleB84BD8CE",
+      "Arn"
+     ]
+    },
+    "LoggingConfig": {
+     "LogFormat": "JSON",
+     "ApplicationLogLevel": "FATAL"
+    }
+   }
+  },
+  "AwsApiCallECSdescribeTasks38316b6309c174c5fe8b3150f574af13": {
+   "Type": "Custom::DeployAssert@SdkCallECSdescribeTasks",
+   "Properties": {
+    "ServiceToken": {
+     "Fn::GetAtt": [
+      "SingletonFunction1488541a7b23466481b69b4408076b81HandlerCD40AE9F",
+      "Arn"
+     ]
+    },
+    "service": "ECS",
+    "api": "describeTasks",
+    "expected": "{\"$ObjectLike\":{\"tasks\":[{\"attributes\":[{\"name\":\"ecs.cpu-architecture\",\"value\":\"arm64\"}],\"containers\":[{\"exitCode\":0}]}]}}",
+    "stateMachineArn": {
+     "Ref": "AwsApiCallECSdescribeTasks38316b6309c174c5fe8b3150f574af13WaitFor1C4F22D4"
+    },
+    "parameters": {
+     "cluster": {
+      "Fn::Join": [
+       "",
+       [
+        "\"",
+        {
+         "Fn::ImportValue": "aws-ecs-scheduled-fargate-task-runtime-platform:ExportsOutputFnGetAttFargateCluster7CCD5F93Arn6DE36182"
+        },
+        "\""
+       ]
+      ]
+     },
+     "tasks": {
+      "Fn::Join": [
+       "",
+       [
+        "[\"",
+        {
+         "Fn::GetAtt": [
+          "AwsApiCallECSlistTasks9c1131913e1099beab0bb2611ca783c3",
+          "apiCallResponse.taskArns.0"
+         ]
+        },
+        "\"]"
+       ]
+      ]
+     }
+    },
+    "flattenResponse": "false",
+    "salt": "1798720899093"
+   },
+   "DependsOn": [
+    "AwsApiCallECSlistTasks9c1131913e1099beab0bb2611ca783c3",
+    "AwsApiCallECSlistTasks9c1131913e1099beab0bb2611ca783c3WaitForIsCompleteProviderInvoke74752640",
+    "AwsApiCallECSlistTasks9c1131913e1099beab0bb2611ca783c3WaitFor2E0BD9F5",
+    "AwsApiCallECSlistTasks9c1131913e1099beab0bb2611ca783c3WaitForRole61369F62",
+    "AwsApiCallECSlistTasks9c1131913e1099beab0bb2611ca783c3WaitForTimeoutProviderInvokeE696809B"
+   ],
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete"
+  },
+  "AwsApiCallECSdescribeTasks38316b6309c174c5fe8b3150f574af13WaitForIsCompleteProviderInvoke13446BFF": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "SingletonFunction76b3e830a873425f8453eddd85c86925Handler81461ECE",
+      "Arn"
+     ]
+    },
+    "Principal": {
+     "Fn::GetAtt": [
+      "AwsApiCallECSdescribeTasks38316b6309c174c5fe8b3150f574af13WaitForRoleC4A854C7",
+      "Arn"
+     ]
+    }
+   },
+   "DependsOn": [
+    "AwsApiCallECSlistTasks9c1131913e1099beab0bb2611ca783c3",
+    "AwsApiCallECSlistTasks9c1131913e1099beab0bb2611ca783c3WaitForIsCompleteProviderInvoke74752640",
+    "AwsApiCallECSlistTasks9c1131913e1099beab0bb2611ca783c3WaitFor2E0BD9F5",
+    "AwsApiCallECSlistTasks9c1131913e1099beab0bb2611ca783c3WaitForRole61369F62",
+    "AwsApiCallECSlistTasks9c1131913e1099beab0bb2611ca783c3WaitForTimeoutProviderInvokeE696809B"
+   ]
+  },
+  "AwsApiCallECSdescribeTasks38316b6309c174c5fe8b3150f574af13WaitForTimeoutProviderInvoke2EE1A01B": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "SingletonFunction5c1898e096fb4e3e95d5f6c67f3ce41aHandlerADF3E6EA",
+      "Arn"
+     ]
+    },
+    "Principal": {
+     "Fn::GetAtt": [
+      "AwsApiCallECSdescribeTasks38316b6309c174c5fe8b3150f574af13WaitForRoleC4A854C7",
+      "Arn"
+     ]
+    }
+   },
+   "DependsOn": [
+    "AwsApiCallECSlistTasks9c1131913e1099beab0bb2611ca783c3",
+    "AwsApiCallECSlistTasks9c1131913e1099beab0bb2611ca783c3WaitForIsCompleteProviderInvoke74752640",
+    "AwsApiCallECSlistTasks9c1131913e1099beab0bb2611ca783c3WaitFor2E0BD9F5",
+    "AwsApiCallECSlistTasks9c1131913e1099beab0bb2611ca783c3WaitForRole61369F62",
+    "AwsApiCallECSlistTasks9c1131913e1099beab0bb2611ca783c3WaitForTimeoutProviderInvokeE696809B"
+   ]
+  },
+  "AwsApiCallECSdescribeTasks38316b6309c174c5fe8b3150f574af13WaitForRoleC4A854C7": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Version": "2012-10-17",
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "states.amazonaws.com"
+       }
+      }
+     ]
+    },
+    "Policies": [
+     {
+      "PolicyName": "InlineInvokeFunctions",
+      "PolicyDocument": {
+       "Version": "2012-10-17",
+       "Statement": [
+        {
+         "Action": "lambda:InvokeFunction",
+         "Effect": "Allow",
+         "Resource": [
+          {
+           "Fn::GetAtt": [
+            "SingletonFunction76b3e830a873425f8453eddd85c86925Handler81461ECE",
+            "Arn"
+           ]
+          },
+          {
+           "Fn::GetAtt": [
+            "SingletonFunction5c1898e096fb4e3e95d5f6c67f3ce41aHandlerADF3E6EA",
+            "Arn"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "DependsOn": [
+    "AwsApiCallECSlistTasks9c1131913e1099beab0bb2611ca783c3",
+    "AwsApiCallECSlistTasks9c1131913e1099beab0bb2611ca783c3WaitForIsCompleteProviderInvoke74752640",
+    "AwsApiCallECSlistTasks9c1131913e1099beab0bb2611ca783c3WaitFor2E0BD9F5",
+    "AwsApiCallECSlistTasks9c1131913e1099beab0bb2611ca783c3WaitForRole61369F62",
+    "AwsApiCallECSlistTasks9c1131913e1099beab0bb2611ca783c3WaitForTimeoutProviderInvokeE696809B"
+   ]
+  },
+  "AwsApiCallECSdescribeTasks38316b6309c174c5fe8b3150f574af13WaitFor1C4F22D4": {
+   "Type": "AWS::StepFunctions::StateMachine",
+   "Properties": {
+    "DefinitionString": {
+     "Fn::Join": [
+      "",
+      [
+       "{\"StartAt\":\"framework-isComplete-task\",\"States\":{\"framework-isComplete-task\":{\"End\":true,\"Retry\":[{\"ErrorEquals\":[\"States.ALL\"],\"IntervalSeconds\":15,\"MaxAttempts\":20,\"BackoffRate\":1}],\"Catch\":[{\"ErrorEquals\":[\"States.ALL\"],\"Next\":\"framework-onTimeout-task\"}],\"Type\":\"Task\",\"Resource\":\"",
+       {
+        "Fn::GetAtt": [
+         "SingletonFunction76b3e830a873425f8453eddd85c86925Handler81461ECE",
+         "Arn"
+        ]
+       },
+       "\"},\"framework-onTimeout-task\":{\"End\":true,\"Type\":\"Task\",\"Resource\":\"",
+       {
+        "Fn::GetAtt": [
+         "SingletonFunction5c1898e096fb4e3e95d5f6c67f3ce41aHandlerADF3E6EA",
+         "Arn"
+        ]
+       },
+       "\"}}}"
+      ]
+     ]
+    },
+    "RoleArn": {
+     "Fn::GetAtt": [
+      "AwsApiCallECSdescribeTasks38316b6309c174c5fe8b3150f574af13WaitForRoleC4A854C7",
+      "Arn"
+     ]
+    }
+   },
+   "DependsOn": [
+    "AwsApiCallECSdescribeTasks38316b6309c174c5fe8b3150f574af13WaitForRoleC4A854C7",
+    "AwsApiCallECSlistTasks9c1131913e1099beab0bb2611ca783c3",
+    "AwsApiCallECSlistTasks9c1131913e1099beab0bb2611ca783c3WaitForIsCompleteProviderInvoke74752640",
+    "AwsApiCallECSlistTasks9c1131913e1099beab0bb2611ca783c3WaitFor2E0BD9F5",
+    "AwsApiCallECSlistTasks9c1131913e1099beab0bb2611ca783c3WaitForRole61369F62",
+    "AwsApiCallECSlistTasks9c1131913e1099beab0bb2611ca783c3WaitForTimeoutProviderInvokeE696809B"
+   ]
+  },
+  "AwsApiCallEventBridgedisableRuledcbb4393e596785aa4b878314277a906": {
+   "Type": "Custom::DeployAssert@SdkCallEventBridgedisableRule",
+   "Properties": {
+    "ServiceToken": {
+     "Fn::GetAtt": [
+      "SingletonFunction1488541a7b23466481b69b4408076b81HandlerCD40AE9F",
+      "Arn"
+     ]
+    },
+    "service": "EventBridge",
+    "api": "disableRule",
+    "parameters": {
+     "Name": {
+      "Fn::Join": [
+       "",
+       [
+        "\"",
+        {
+         "Fn::ImportValue": "aws-ecs-scheduled-fargate-task-runtime-platform:ExportsOutputRefScheduledFargateTaskScheduledEventRule2B79E34F077F3C36"
+        },
+        "\""
+       ]
+      ]
+     }
+    },
+    "flattenResponse": "false",
+    "salt": "1798720899094"
+   },
+   "DependsOn": [
+    "AwsApiCallECSdescribeTasks38316b6309c174c5fe8b3150f574af13",
+    "AwsApiCallECSdescribeTasks38316b6309c174c5fe8b3150f574af13WaitForIsCompleteProviderInvoke13446BFF",
+    "AwsApiCallECSdescribeTasks38316b6309c174c5fe8b3150f574af13WaitFor1C4F22D4",
+    "AwsApiCallECSdescribeTasks38316b6309c174c5fe8b3150f574af13WaitForRoleC4A854C7",
+    "AwsApiCallECSdescribeTasks38316b6309c174c5fe8b3150f574af13WaitForTimeoutProviderInvoke2EE1A01B"
+   ],
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete"
+  },
+  "AwsApiCallECSlistTasks226ea54e70b75abc6df2794afd52f384": {
+   "Type": "Custom::DeployAssert@SdkCallECSlistTasks",
+   "Properties": {
+    "ServiceToken": {
+     "Fn::GetAtt": [
+      "SingletonFunction1488541a7b23466481b69b4408076b81HandlerCD40AE9F",
+      "Arn"
+     ]
+    },
+    "service": "ECS",
+    "api": "listTasks",
+    "expected": "{\"$ObjectLike\":{\"taskArns\":[]}}",
+    "stateMachineArn": {
+     "Ref": "AwsApiCallECSlistTasks226ea54e70b75abc6df2794afd52f384WaitForD272E103"
+    },
+    "parameters": {
+     "cluster": {
+      "Fn::Join": [
+       "",
+       [
+        "\"",
+        {
+         "Fn::ImportValue": "aws-ecs-scheduled-fargate-task-runtime-platform:ExportsOutputFnGetAttFargateCluster7CCD5F93Arn6DE36182"
+        },
+        "\""
+       ]
+      ]
+     }
+    },
+    "flattenResponse": "false",
+    "salt": "1798720899095"
+   },
+   "DependsOn": [
+    "AwsApiCallEventBridgedisableRuledcbb4393e596785aa4b878314277a906"
+   ],
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete"
+  },
+  "AwsApiCallECSlistTasks226ea54e70b75abc6df2794afd52f384WaitForIsCompleteProviderInvoke7DE99A99": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "SingletonFunction76b3e830a873425f8453eddd85c86925Handler81461ECE",
+      "Arn"
+     ]
+    },
+    "Principal": {
+     "Fn::GetAtt": [
+      "AwsApiCallECSlistTasks226ea54e70b75abc6df2794afd52f384WaitForRole40DED3CF",
+      "Arn"
+     ]
+    }
+   },
+   "DependsOn": [
+    "AwsApiCallEventBridgedisableRuledcbb4393e596785aa4b878314277a906"
+   ]
+  },
+  "AwsApiCallECSlistTasks226ea54e70b75abc6df2794afd52f384WaitForTimeoutProviderInvoke7C0F7F50": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "SingletonFunction5c1898e096fb4e3e95d5f6c67f3ce41aHandlerADF3E6EA",
+      "Arn"
+     ]
+    },
+    "Principal": {
+     "Fn::GetAtt": [
+      "AwsApiCallECSlistTasks226ea54e70b75abc6df2794afd52f384WaitForRole40DED3CF",
+      "Arn"
+     ]
+    }
+   },
+   "DependsOn": [
+    "AwsApiCallEventBridgedisableRuledcbb4393e596785aa4b878314277a906"
+   ]
+  },
+  "AwsApiCallECSlistTasks226ea54e70b75abc6df2794afd52f384WaitForRole40DED3CF": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Version": "2012-10-17",
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "states.amazonaws.com"
+       }
+      }
+     ]
+    },
+    "Policies": [
+     {
+      "PolicyName": "InlineInvokeFunctions",
+      "PolicyDocument": {
+       "Version": "2012-10-17",
+       "Statement": [
+        {
+         "Action": "lambda:InvokeFunction",
+         "Effect": "Allow",
+         "Resource": [
+          {
+           "Fn::GetAtt": [
+            "SingletonFunction76b3e830a873425f8453eddd85c86925Handler81461ECE",
+            "Arn"
+           ]
+          },
+          {
+           "Fn::GetAtt": [
+            "SingletonFunction5c1898e096fb4e3e95d5f6c67f3ce41aHandlerADF3E6EA",
+            "Arn"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "DependsOn": [
+    "AwsApiCallEventBridgedisableRuledcbb4393e596785aa4b878314277a906"
+   ]
+  },
+  "AwsApiCallECSlistTasks226ea54e70b75abc6df2794afd52f384WaitForD272E103": {
+   "Type": "AWS::StepFunctions::StateMachine",
+   "Properties": {
+    "DefinitionString": {
+     "Fn::Join": [
+      "",
+      [
+       "{\"StartAt\":\"framework-isComplete-task\",\"States\":{\"framework-isComplete-task\":{\"End\":true,\"Retry\":[{\"ErrorEquals\":[\"States.ALL\"],\"IntervalSeconds\":30,\"MaxAttempts\":20,\"BackoffRate\":1}],\"Catch\":[{\"ErrorEquals\":[\"States.ALL\"],\"Next\":\"framework-onTimeout-task\"}],\"Type\":\"Task\",\"Resource\":\"",
+       {
+        "Fn::GetAtt": [
+         "SingletonFunction76b3e830a873425f8453eddd85c86925Handler81461ECE",
+         "Arn"
+        ]
+       },
+       "\"},\"framework-onTimeout-task\":{\"End\":true,\"Type\":\"Task\",\"Resource\":\"",
+       {
+        "Fn::GetAtt": [
+         "SingletonFunction5c1898e096fb4e3e95d5f6c67f3ce41aHandlerADF3E6EA",
+         "Arn"
+        ]
+       },
+       "\"}}}"
+      ]
+     ]
+    },
+    "RoleArn": {
+     "Fn::GetAtt": [
+      "AwsApiCallECSlistTasks226ea54e70b75abc6df2794afd52f384WaitForRole40DED3CF",
+      "Arn"
+     ]
+    }
+   },
+   "DependsOn": [
+    "AwsApiCallECSlistTasks226ea54e70b75abc6df2794afd52f384WaitForRole40DED3CF",
+    "AwsApiCallEventBridgedisableRuledcbb4393e596785aa4b878314277a906"
+   ]
+  }
+ },
+ "Outputs": {
+  "AssertionResultsAwsApiCallECSlistTasks9c1131913e1099beab0bb2611ca783c3": {
+   "Value": {
+    "Fn::GetAtt": [
+     "AwsApiCallECSlistTasks9c1131913e1099beab0bb2611ca783c3",
+     "assertion"
+    ]
+   }
+  },
+  "AssertionResultsAwsApiCallECSdescribeTasks38316b6309c174c5fe8b3150f574af13": {
+   "Value": {
+    "Fn::GetAtt": [
+     "AwsApiCallECSdescribeTasks38316b6309c174c5fe8b3150f574af13",
+     "assertion"
+    ]
+   }
+  },
+  "AssertionResultsAwsApiCallECSlistTasks226ea54e70b75abc6df2794afd52f384": {
+   "Value": {
+    "Fn::GetAtt": [
+     "AwsApiCallECSlistTasks226ea54e70b75abc6df2794afd52f384",
+     "assertion"
+    ]
+   }
+  }
+ },
+ "Parameters": {
+  "BootstrapVersion": {
+   "Type": "AWS::SSM::Parameter::Value<String>",
+   "Default": "/cdk-bootstrap/hnb659fds/version",
+   "Description": "Version of the CDK Bootstrap resources in this environment, automatically retrieved from SSM Parameter Store. [cdk:skip]"
+  }
+ },
+ "Rules": {
+  "CheckBootstrapVersion": {
+   "Assertions": [
+    {
+     "Assert": {
+      "Fn::Not": [
+       {
+        "Fn::Contains": [
+         [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+         ],
+         {
+          "Ref": "BootstrapVersion"
+         }
+        ]
+       }
+      ]
+     },
+     "AssertDescription": "CDK bootstrap stack version 6 required. Please run 'cdk bootstrap' with a recent version of the CDK CLI."
+    }
+   ]
+  }
+ }
+}
