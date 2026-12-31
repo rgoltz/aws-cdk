@@ -2794,9 +2794,9 @@ When this feature flag is enabled, `ScheduledFargateTask` passes
 `scheduledFargateTaskImageOptions.runtimePlatform` to the task definition it creates, so the task runs on the
 given CPU architecture and operating system.
 
-When this feature flag is disabled, the property is ignored with a warning and the task always runs on Linux
-with the X86_64 architecture. `cdk synth --strict` fails because of this warning. Enable the flag,
-remove the property, or acknowledge the warning
+When this feature flag is disabled, the property is ignored and the task always runs on Linux with the
+X86_64 architecture. If another platform is set, CDK shows a warning, which makes `cdk synth --strict` fail.
+Enable the flag, remove the property, or acknowledge the warning
 `@aws-cdk/aws-ecs-patterns:scheduledFargateTaskRuntimePlatformIgnored`.
 
 The new behavior is not the default for existing projects, because the image might not support the platform
