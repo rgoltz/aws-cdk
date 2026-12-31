@@ -1,8 +1,9 @@
 import type { Construct } from 'constructs';
 import { FargateTaskDefinition } from '../../../aws-ecs';
 import { EcsTask } from '../../../aws-events-targets';
-import { Annotations, ValidationError } from '../../../core';
+import { Annotations, FeatureFlags, ValidationError } from '../../../core';
 import { lit } from '../../../core/lib/private/literal-string';
+import { ECS_PATTERNS_USE_RUNTIME_PLATFORM_IN_SCHEDULED_FARGATE_TASK } from '../../../cx-api';
 import type { FargateServiceBaseProps } from '../base/fargate-service-base';
 import type { ScheduledTaskBaseProps, ScheduledTaskImageProps } from '../base/scheduled-task-base';
 import { ScheduledTaskBase } from '../base/scheduled-task-base';
@@ -74,10 +75,18 @@ export class ScheduledFargateTask extends ScheduledTaskBase {
     } else if (props.scheduledFargateTaskImageOptions) {
       const taskImageOptions = props.scheduledFargateTaskImageOptions;
       const containerName = taskImageOptions.containerName ?? 'ScheduledContainer';
+      const usesRuntimePlatform = FeatureFlags.of(this).isEnabled(ECS_PATTERNS_USE_RUNTIME_PLATFORM_IN_SCHEDULED_FARGATE_TASK);
+      if (taskImageOptions.runtimePlatform && !usesRuntimePlatform) {
+        Annotations.of(this).addWarningV2(
+          '@aws-cdk/aws-ecs-patterns:scheduledFargateTaskRuntimePlatformIgnored',
+          `Property 'scheduledFargateTaskImageOptions.runtimePlatform' is ignored, enable the feature flag '${ECS_PATTERNS_USE_RUNTIME_PLATFORM_IN_SCHEDULED_FARGATE_TASK}' to use it.`,
+        );
+      }
       this.taskDefinition = new FargateTaskDefinition(this, 'ScheduledTaskDef', {
         memoryLimitMiB: taskImageOptions.memoryLimitMiB || 512,
         cpu: taskImageOptions.cpu || 256,
         ephemeralStorageGiB: taskImageOptions.ephemeralStorageGiB,
+        runtimePlatform: usesRuntimePlatform ? taskImageOptions.runtimePlatform : undefined,
       });
       this.taskDefinition.addContainer(containerName, {
         image: taskImageOptions.image,
@@ -103,7 +112,7 @@ export class ScheduledFargateTask extends ScheduledTaskBase {
       Annotations.of(this).addWarningV2('@aws-cdk/aws-ecs-patterns:propertyIgnored', 'Property \'ephemeralStorageGiB\' is ignored, use \'scheduledFargateTaskImageOptions.ephemeralStorageGiB\' instead.');
     }
     if (props.runtimePlatform) {
-      Annotations.of(this).addWarningV2('@aws-cdk/aws-ecs-patterns:propertyIgnored', 'Property \'runtimePlatform\' is ignored.');
+      Annotations.of(this).addWarningV2('@aws-cdk/aws-ecs-patterns:propertyIgnored', 'Property \'runtimePlatform\' is ignored, use \'scheduledFargateTaskImageOptions.runtimePlatform\' instead.');
     }
 
     // Use the EcsTask as the target of the EventRule

@@ -794,3 +794,21 @@ _cdk.json_
   }
 }
 ```
+
+* `@aws-cdk/aws-ecs-patterns:useRuntimePlatformInScheduledFargateTask`
+
+When enabled, `ScheduledFargateTask` passes `scheduledFargateTaskImageOptions.runtimePlatform` to the task definition it creates, so the task runs on the given CPU architecture and operating system.
+
+When disabled, the property is ignored with a warning and the task always runs on Linux with the X86_64 architecture.
+
+Before you enable this flag, check that the images of your scheduled tasks support the platform you set. An image built only for X86_64 fails to start on ARM64.
+
+_cdk.json_
+
+```json
+{
+  "context": {
+    "@aws-cdk/aws-ecs-patterns:useRuntimePlatformInScheduledFargateTask": true
+  }
+}
+```
