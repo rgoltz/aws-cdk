@@ -980,11 +980,9 @@ const ecsScheduledTask = new ecsPatterns.ScheduledEc2Task(this, 'ScheduledTask',
 
 ### Set runtimePlatform for ScheduledFargateTask
 
-Set `runtimePlatform` to run the task on another CPU architecture or operating system, for example on AWS Graviton. The image must support this platform. You can set the property on the construct or in `scheduledFargateTaskImageOptions`. If both are set, the one in `scheduledFargateTaskImageOptions` is used.
+Set `runtimePlatform` to run the task on another CPU architecture or operating system, for example on `ARM64` to use AWS Graviton. The image must support this platform. You can set the property on the construct or in `scheduledFargateTaskImageOptions`. If both are set, the one in `scheduledFargateTaskImageOptions` is used.
 
 This requires the feature flag `@aws-cdk/aws-ecs-patterns:useRuntimePlatformInScheduledFargateTask`. Without it, the property is ignored and the task runs on Linux with the X86_64 architecture.
-
-If you use your own task definition with `scheduledFargateTaskDefinitionOptions`, set `runtimePlatform` on that task definition. This works without the feature flag.
 
 ```ts
 declare const cluster: ecs.Cluster;
@@ -1002,6 +1000,8 @@ const scheduledFargateTask = new ecsPatterns.ScheduledFargateTask(this, 'Schedul
   schedule: appscaling.Schedule.expression('rate(1 minute)'),
 });
 ```
+
+If you use your own task definition with `scheduledFargateTaskDefinitionOptions`, set `runtimePlatform` on that task definition. This works without the feature flag.
 
 ### Set PlatformVersion for ScheduledFargateTask
 
